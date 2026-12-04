@@ -214,7 +214,7 @@ def snapshot_picker(page, latest, archives, current=None):
         items.append(
             f'<li><a href="/analytics/{e(page)}/{e(entry["month"])}/"{attrs}'
             f' title="{archive_title}">'
-            f'{month}</a>{suffix}</li>'
+            f'<time datetime="{e(entry["month"])}">{month}</time></a>{suffix}</li>'
         )
     return (
         '<nav class="snapshot-picker" aria-label="Snapshot months">'
