@@ -1,0 +1,1413 @@
+{
+  "activities": [
+    {
+      "activity_id": "implement_one",
+      "invocation_count": 9001,
+      "job_run_count": 8823,
+      "role": "step"
+    },
+    {
+      "activity_id": "pilot",
+      "invocation_count": 5742,
+      "job_run_count": 5054,
+      "role": "step"
+    },
+    {
+      "activity_id": "landing_review",
+      "invocation_count": 779,
+      "job_run_count": 763,
+      "role": "step"
+    },
+    {
+      "activity_id": "step_failure_recovery",
+      "invocation_count": 533,
+      "job_run_count": 493,
+      "role": "recovery"
+    },
+    {
+      "activity_id": "repair_pilot",
+      "invocation_count": 468,
+      "job_run_count": 414,
+      "role": "step"
+    },
+    {
+      "activity_id": "final_recovery",
+      "invocation_count": 325,
+      "job_run_count": 325,
+      "role": "step"
+    },
+    {
+      "activity_id": "pr_conflict_recovery",
+      "invocation_count": 254,
+      "job_run_count": 224,
+      "role": "recovery"
+    },
+    {
+      "activity_id": "cycle",
+      "invocation_count": 173,
+      "job_run_count": 173,
+      "role": "step"
+    },
+    {
+      "activity_id": "re_review",
+      "invocation_count": 35,
+      "job_run_count": 35,
+      "role": "step"
+    },
+    {
+      "activity_id": "explore",
+      "invocation_count": 15,
+      "job_run_count": 15,
+      "role": "unknown"
+    },
+    {
+      "activity_id": "recover",
+      "invocation_count": 13,
+      "job_run_count": 13,
+      "role": "step"
+    },
+    {
+      "activity_id": "re_review_2",
+      "invocation_count": 5,
+      "job_run_count": 5,
+      "role": "step"
+    },
+    {
+      "activity_id": "probe",
+      "invocation_count": 4,
+      "job_run_count": 4,
+      "role": "step"
+    },
+    {
+      "activity_id": "triager",
+      "invocation_count": 4,
+      "job_run_count": 4,
+      "role": "step"
+    }
+  ],
+  "by_job": [
+    {
+      "counts": {
+        "cancelled": 33,
+        "cascaded": 0,
+        "failed": 442,
+        "held": 585,
+        "in_flight": 16,
+        "skipped": 0,
+        "succeeded": 7951,
+        "total": 9029,
+        "unknown": 0,
+        "upgrade_paused": 2
+      },
+      "failure_rate": {
+        "denominator": 8393,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 442,
+        "value": 0.05266293339687835
+      },
+      "job_id": "task_pr_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 38,
+        "cascaded": 409,
+        "failed": 109,
+        "held": 0,
+        "in_flight": 16,
+        "skipped": 0,
+        "succeeded": 9461,
+        "total": 10035,
+        "unknown": 0,
+        "upgrade_paused": 2
+      },
+      "failure_rate": {
+        "denominator": 9570,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 109,
+        "value": 0.011389759665621734
+      },
+      "job_id": "task_auto_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 3,
+        "failed": 93,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 7202,
+        "total": 7298,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 7295,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 93,
+        "value": 0.012748457847840986
+      },
+      "job_id": "ci_failure_sweep_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 73,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 1296,
+        "total": 1369,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 1369,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 73,
+        "value": 0.053323593864134405
+      },
+      "job_id": "standards_work_intake"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 73,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 1295,
+        "total": 1368,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 1368,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 73,
+        "value": 0.0533625730994152
+      },
+      "job_id": "standards_intake"
+    },
+    {
+      "counts": {
+        "cancelled": 1,
+        "cascaded": 0,
+        "failed": 45,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 5873,
+        "total": 5919,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 5918,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 45,
+        "value": 0.007603920243325448
+      },
+      "job_id": "task_pilot_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 42,
+        "held": 65,
+        "in_flight": 3,
+        "skipped": 0,
+        "succeeded": 467,
+        "total": 577,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 509,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 42,
+        "value": 0.0825147347740668
+      },
+      "job_id": "task_landing_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 37,
+        "cascaded": 407,
+        "failed": 19,
+        "held": 0,
+        "in_flight": 16,
+        "skipped": 0,
+        "succeeded": 9466,
+        "total": 9947,
+        "unknown": 0,
+        "upgrade_paused": 2
+      },
+      "failure_rate": {
+        "denominator": 9485,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 19,
+        "value": 0.0020031628887717447
+      },
+      "job_id": "task_gate_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 14,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 207,
+        "total": 221,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 221,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 14,
+        "value": 0.06334841628959276
+      },
+      "job_id": "task_pr_watch_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 11,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 175,
+        "total": 186,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 186,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 11,
+        "value": 0.05913978494623656
+      },
+      "job_id": "resident_cycle_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 4,
+        "cascaded": 0,
+        "failed": 9,
+        "held": 940,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 167,
+        "total": 1120,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 176,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 9,
+        "value": 0.05113636363636364
+      },
+      "job_id": "task_local_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 6,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 1001,
+        "total": 1007,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 1007,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 6,
+        "value": 0.005958291956305859
+      },
+      "job_id": "standards_drift"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 5,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 90,
+        "total": 95,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 95,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 5,
+        "value": 0.05263157894736842
+      },
+      "job_id": "store_gc_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 4,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 6832,
+        "total": 6836,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 6836,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 4,
+        "value": 0.0005851375073142189
+      },
+      "job_id": "worktree_gc_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 7,
+        "cascaded": 0,
+        "failed": 4,
+        "held": 0,
+        "in_flight": 4,
+        "skipped": 0,
+        "succeeded": 292,
+        "total": 307,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 296,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 4,
+        "value": 0.013513513513513514
+      },
+      "job_id": "workspace_auto_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 2,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 15,
+        "total": 17,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 17,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": true,
+        "numerator": 2,
+        "value": 0.11764705882352941
+      },
+      "job_id": "agent_explore_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 0,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 330,
+        "total": 330,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 330,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "job_id": "crew_performance_refresh_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 0,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 210,
+        "total": 210,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 210,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "job_id": "dependabot_alert_sweep_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 0,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 13,
+        "total": 13,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 13,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": true,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "job_id": "blocked_task_recovery_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 0,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 6,
+        "total": 6,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 6,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": true,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "job_id": "crew_memory_dream_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 0,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 4,
+        "total": 4,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 4,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": true,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "job_id": "escalation_triage_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 0,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 4,
+        "total": 4,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 4,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": true,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "job_id": "image_input_probe_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 0,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 4,
+        "total": 4,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 4,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": true,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "job_id": "task_publication_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 0,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 2,
+        "total": 2,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 2,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": true,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "job_id": "workspace_pull_pipeline"
+    },
+    {
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 0,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 1,
+        "total": 1,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 1,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": true,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "job_id": "baseline_hold_refresh_pipeline"
+    }
+  ],
+  "observed_states": {
+    "cancelled": 120,
+    "failed": 1707,
+    "held": 1590,
+    "interrupted": 69,
+    "running": 55,
+    "success": 52364
+  },
+  "over_time": [
+    {
+      "bucket_end": "2026-11-06T00:00:00Z",
+      "bucket_start": "2026-11-05T00:00:00Z",
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 6,
+        "failed": 76,
+        "held": 1,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 514,
+        "total": 597,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 590,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 76,
+        "value": 0.1288135593220339
+      }
+    },
+    {
+      "bucket_end": "2026-11-07T00:00:00Z",
+      "bucket_start": "2026-11-06T00:00:00Z",
+      "counts": {
+        "cancelled": 3,
+        "cascaded": 14,
+        "failed": 18,
+        "held": 2,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 1129,
+        "total": 1166,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 1147,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 18,
+        "value": 0.015693112467306015
+      }
+    },
+    {
+      "bucket_end": "2026-11-08T00:00:00Z",
+      "bucket_start": "2026-11-07T00:00:00Z",
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 14,
+        "failed": 14,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 1581,
+        "total": 1609,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 1595,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 14,
+        "value": 0.00877742946708464
+      }
+    },
+    {
+      "bucket_end": "2026-11-09T00:00:00Z",
+      "bucket_start": "2026-11-08T00:00:00Z",
+      "counts": {
+        "cancelled": 22,
+        "cascaded": 71,
+        "failed": 156,
+        "held": 23,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 2348,
+        "total": 2620,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 2504,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 156,
+        "value": 0.06230031948881789
+      }
+    },
+    {
+      "bucket_end": "2026-11-10T00:00:00Z",
+      "bucket_start": "2026-11-09T00:00:00Z",
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 26,
+        "failed": 22,
+        "held": 6,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 1406,
+        "total": 1460,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 1428,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 22,
+        "value": 0.015406162464985995
+      }
+    },
+    {
+      "bucket_end": "2026-11-11T00:00:00Z",
+      "bucket_start": "2026-11-10T00:00:00Z",
+      "counts": {
+        "cancelled": 6,
+        "cascaded": 85,
+        "failed": 47,
+        "held": 15,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 1058,
+        "total": 1211,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 1105,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 47,
+        "value": 0.04253393665158371
+      }
+    },
+    {
+      "bucket_end": "2026-11-12T00:00:00Z",
+      "bucket_start": "2026-11-11T00:00:00Z",
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 1,
+        "held": 8,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 794,
+        "total": 803,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 795,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 1,
+        "value": 0.0012578616352201257
+      }
+    },
+    {
+      "bucket_end": "2026-11-13T00:00:00Z",
+      "bucket_start": "2026-11-12T00:00:00Z",
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 6,
+        "failed": 16,
+        "held": 6,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 850,
+        "total": 878,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 866,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 16,
+        "value": 0.018475750577367205
+      }
+    },
+    {
+      "bucket_end": "2026-11-14T00:00:00Z",
+      "bucket_start": "2026-11-13T00:00:00Z",
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 2,
+        "failed": 21,
+        "held": 6,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 433,
+        "total": 462,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 454,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 21,
+        "value": 0.046255506607929514
+      }
+    },
+    {
+      "bucket_end": "2026-11-15T00:00:00Z",
+      "bucket_start": "2026-11-14T00:00:00Z",
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 32,
+        "failed": 60,
+        "held": 124,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 1822,
+        "total": 2038,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 1882,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 60,
+        "value": 0.031880977683315624
+      }
+    },
+    {
+      "bucket_end": "2026-11-16T00:00:00Z",
+      "bucket_start": "2026-11-15T00:00:00Z",
+      "counts": {
+        "cancelled": 6,
+        "cascaded": 36,
+        "failed": 26,
+        "held": 13,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 1902,
+        "total": 1983,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 1928,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 26,
+        "value": 0.013485477178423237
+      }
+    },
+    {
+      "bucket_end": "2026-11-17T00:00:00Z",
+      "bucket_start": "2026-11-16T00:00:00Z",
+      "counts": {
+        "cancelled": 1,
+        "cascaded": 14,
+        "failed": 7,
+        "held": 11,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 1254,
+        "total": 1287,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 1261,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 7,
+        "value": 0.0055511498810467885
+      }
+    },
+    {
+      "bucket_end": "2026-11-18T00:00:00Z",
+      "bucket_start": "2026-11-17T00:00:00Z",
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 6,
+        "failed": 5,
+        "held": 19,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 945,
+        "total": 975,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 950,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 5,
+        "value": 0.005263157894736842
+      }
+    },
+    {
+      "bucket_end": "2026-11-19T00:00:00Z",
+      "bucket_start": "2026-11-18T00:00:00Z",
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 10,
+        "failed": 5,
+        "held": 16,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 1391,
+        "total": 1422,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 1396,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 5,
+        "value": 0.0035816618911174787
+      }
+    },
+    {
+      "bucket_end": "2026-11-20T00:00:00Z",
+      "bucket_start": "2026-11-19T00:00:00Z",
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 0,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 499,
+        "total": 499,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 499,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 0,
+        "value": 0.0
+      }
+    },
+    {
+      "bucket_end": "2026-11-21T00:00:00Z",
+      "bucket_start": "2026-11-20T00:00:00Z",
+      "counts": {
+        "cancelled": 12,
+        "cascaded": 42,
+        "failed": 29,
+        "held": 15,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 1626,
+        "total": 1724,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 1655,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 29,
+        "value": 0.017522658610271902
+      }
+    },
+    {
+      "bucket_end": "2026-11-22T00:00:00Z",
+      "bucket_start": "2026-11-21T00:00:00Z",
+      "counts": {
+        "cancelled": 9,
+        "cascaded": 4,
+        "failed": 4,
+        "held": 40,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 2020,
+        "total": 2077,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 2024,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 4,
+        "value": 0.001976284584980237
+      }
+    },
+    {
+      "bucket_end": "2026-11-23T00:00:00Z",
+      "bucket_start": "2026-11-22T00:00:00Z",
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 12,
+        "failed": 13,
+        "held": 22,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 1660,
+        "total": 1707,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 1673,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 13,
+        "value": 0.007770472205618649
+      }
+    },
+    {
+      "bucket_end": "2026-11-24T00:00:00Z",
+      "bucket_start": "2026-11-23T00:00:00Z",
+      "counts": {
+        "cancelled": 13,
+        "cascaded": 18,
+        "failed": 12,
+        "held": 55,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 3013,
+        "total": 3111,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 3025,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 12,
+        "value": 0.003966942148760331
+      }
+    },
+    {
+      "bucket_end": "2026-11-25T00:00:00Z",
+      "bucket_start": "2026-11-24T00:00:00Z",
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 6,
+        "failed": 33,
+        "held": 21,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 1875,
+        "total": 1935,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 1908,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 33,
+        "value": 0.01729559748427673
+      }
+    },
+    {
+      "bucket_end": "2026-11-26T00:00:00Z",
+      "bucket_start": "2026-11-25T00:00:00Z",
+      "counts": {
+        "cancelled": 15,
+        "cascaded": 18,
+        "failed": 29,
+        "held": 58,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 2762,
+        "total": 2882,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 2791,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 29,
+        "value": 0.010390541024722321
+      }
+    },
+    {
+      "bucket_end": "2026-11-27T00:00:00Z",
+      "bucket_start": "2026-11-26T00:00:00Z",
+      "counts": {
+        "cancelled": 4,
+        "cascaded": 11,
+        "failed": 8,
+        "held": 417,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 3511,
+        "total": 3951,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 3519,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 8,
+        "value": 0.002273373117362887
+      }
+    },
+    {
+      "bucket_end": "2026-11-28T00:00:00Z",
+      "bucket_start": "2026-11-27T00:00:00Z",
+      "counts": {
+        "cancelled": 3,
+        "cascaded": 67,
+        "failed": 38,
+        "held": 20,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 2795,
+        "total": 2923,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 2833,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 38,
+        "value": 0.013413342746205436
+      }
+    },
+    {
+      "bucket_end": "2026-11-29T00:00:00Z",
+      "bucket_start": "2026-11-28T00:00:00Z",
+      "counts": {
+        "cancelled": 1,
+        "cascaded": 12,
+        "failed": 29,
+        "held": 36,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 2855,
+        "total": 2933,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 2884,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 29,
+        "value": 0.010055478502080445
+      }
+    },
+    {
+      "bucket_end": "2026-11-30T00:00:00Z",
+      "bucket_start": "2026-11-29T00:00:00Z",
+      "counts": {
+        "cancelled": 15,
+        "cascaded": 34,
+        "failed": 37,
+        "held": 569,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 4185,
+        "total": 4840,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 4222,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 37,
+        "value": 0.00876361913784936
+      }
+    },
+    {
+      "bucket_end": "2026-12-01T00:00:00Z",
+      "bucket_start": "2026-11-30T00:00:00Z",
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 81,
+        "failed": 62,
+        "held": 18,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 2605,
+        "total": 2766,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 2667,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 62,
+        "value": 0.023247094113235847
+      }
+    },
+    {
+      "bucket_end": "2026-12-02T00:00:00Z",
+      "bucket_start": "2026-12-01T00:00:00Z",
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 4,
+        "failed": 14,
+        "held": 6,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 803,
+        "total": 827,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 817,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 14,
+        "value": 0.017135862913096694
+      }
+    },
+    {
+      "bucket_end": "2026-12-03T00:00:00Z",
+      "bucket_start": "2026-12-02T00:00:00Z",
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 12,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 692,
+        "total": 704,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 704,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 12,
+        "value": 0.017045454545454544
+      }
+    },
+    {
+      "bucket_end": "2026-12-04T00:00:00Z",
+      "bucket_start": "2026-12-03T00:00:00Z",
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 12,
+        "held": 0,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 692,
+        "total": 704,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 704,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 12,
+        "value": 0.017045454545454544
+      }
+    },
+    {
+      "bucket_end": "2026-12-05T00:00:00Z",
+      "bucket_start": "2026-12-04T00:00:00Z",
+      "counts": {
+        "cancelled": 10,
+        "cascaded": 188,
+        "failed": 136,
+        "held": 58,
+        "in_flight": 0,
+        "skipped": 0,
+        "succeeded": 2946,
+        "total": 3338,
+        "unknown": 0,
+        "upgrade_paused": 0
+      },
+      "failure_rate": {
+        "denominator": 3082,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 136,
+        "value": 0.04412719013627515
+      }
+    },
+    {
+      "bucket_end": "2026-12-06T00:00:00Z",
+      "bucket_start": "2026-12-05T00:00:00Z",
+      "counts": {
+        "cancelled": 0,
+        "cascaded": 0,
+        "failed": 9,
+        "held": 5,
+        "in_flight": 55,
+        "skipped": 0,
+        "succeeded": 398,
+        "total": 473,
+        "unknown": 0,
+        "upgrade_paused": 6
+      },
+      "failure_rate": {
+        "denominator": 407,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 9,
+        "value": 0.022113022113022112
+      }
+    }
+  ],
+  "schema_version": 1,
+  "scope": "fleet",
+  "source": "GET /api/metrics/reliability?window=30d",
+  "totals": {
+    "job_runs": {
+      "counts": {
+        "cancelled": 120,
+        "cascaded": 819,
+        "failed": 951,
+        "held": 1590,
+        "in_flight": 55,
+        "skipped": 0,
+        "succeeded": 52364,
+        "total": 55905,
+        "unknown": 0,
+        "upgrade_paused": 6
+      },
+      "failure_rate": {
+        "denominator": 53315,
+        "denominator_label": "settled deliveries (success + one count per failed delivery; wrapper echoes rolled into the leaf)",
+        "low_sample": false,
+        "numerator": 951,
+        "value": 0.017837381599924974
+      },
+      "truncated": false
+    },
+    "recovery": {
+      "per_job_run": {
+        "denominator": 14195,
+        "denominator_label": "job runs with any recorded invocation",
+        "low_sample": false,
+        "numerator": 669,
+        "value": 0.04712927087002466
+      },
+      "per_step_invocation": {
+        "denominator": 16549,
+        "denominator_label": "step-activity invocations",
+        "low_sample": false,
+        "numerator": 787,
+        "value": 0.047555743549459184
+      }
+    }
+  },
+  "unreadable_workspace_count": 0,
+  "window": {
+    "bucket": "day",
+    "label": "30d",
+    "since": "2026-11-05T05:17:20.111600245Z",
+    "until": "2026-12-05T05:17:20.111600245Z"
+  }
+}
