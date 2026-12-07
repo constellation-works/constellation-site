@@ -1,0 +1,2513 @@
+{
+ "computed_at": "2026-12-07T05:16:14.296Z",
+ "eligibility_rule": "At least 30 implemented tasks, with at least 5 in one assessed tier. The board needs 3 such models.",
+ "eligible_models": 12,
+ "execution": "managed",
+ "live": false,
+ "measures": [
+  {
+   "definition": "The implementer scorecard's escaped regressions at severity weight, deduplicated against pre-landing review charges, compared with its size-adjusted expectation.",
+   "key": "escaped_regressions",
+   "label": "Escaped regressions",
+   "pillar": "quality",
+   "reason": null,
+   "sign": -1.0,
+   "status": "measured",
+   "units": "implemented tasks",
+   "weight": 30.0
+  },
+  {
+   "definition": "+1 per first-pass accept, -1 per reject and -0.5 per accept-with-fixes on the row's candidates, summed per reviewed delivery and compared with the same combination of the scorecard's tier expectations.",
+   "key": "review_outcome",
+   "label": "Review outcome",
+   "pillar": "quality",
+   "reason": null,
+   "sign": 1.0,
+   "status": "measured",
+   "units": "reviewed deliveries",
+   "weight": 20.0
+  },
+  {
+   "definition": "Required-check failures on the row's candidate heads classed code.",
+   "key": "ci_failures",
+   "label": "Implementer CI failures",
+   "pillar": "reliability",
+   "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+   "sign": -1.0,
+   "status": "unmeasured",
+   "units": "implemented tasks",
+   "weight": 10.0
+  },
+  {
+   "definition": "Final-recovery decisions whose fault is implementer.",
+   "key": "final_recoveries",
+   "label": "Implementer-fault final recoveries",
+   "pillar": "reliability",
+   "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+   "sign": -1.0,
+   "status": "unmeasured",
+   "units": "implemented tasks",
+   "weight": 10.0
+  },
+  {
+   "definition": "The implementer scorecard's crew-caused rework, which excludes review verdicts. Required-check failure causes are recorded, but CI is not yet integrated into Rank, so those failures are not subtracted here; final-recovery faults are not computed as a ranking measure and are not subtracted.",
+   "key": "crew_rework",
+   "label": "Crew-caused rework",
+   "pillar": "reliability",
+   "reason": null,
+   "sign": -1.0,
+   "status": "measured",
+   "units": "implemented tasks",
+   "weight": 5.0
+  },
+  {
+   "definition": "Orbit tool calls in the row's implementing activities classed expected or denied.",
+   "key": "tool_call_errors",
+   "label": "Tool-call errors",
+   "pillar": "reliability",
+   "reason": "tool audit attribution is not available to the ranking yet",
+   "sign": -1.0,
+   "status": "unmeasured",
+   "units": "tool calls",
+   "weight": 5.0
+  }
+ ],
+ "not_scored": {
+  "count": 1449,
+  "reasons": {
+   "contract_drift": 572,
+   "infrastructure": 73,
+   "merge_reintroduced": 3,
+   "no_cause": 295,
+   "no_diff_expected": 22,
+   "no_review": 50,
+   "no_run": 2,
+   "nondeterministic": 36,
+   "platform_only": 31,
+   "spec": 261,
+   "test_not_selected": 48,
+   "unclassified": 56
+  }
+ },
+ "provisional": false,
+ "qualified": true,
+ "role": "implementers",
+ "rows": [
+  {
+   "band_size": 1,
+   "cost": {
+    "cost_unknown": true,
+    "coverage": 0.7013,
+    "expected_per_task": 2.941,
+    "per_task": 1.5316,
+    "ratio": 0.5208
+   },
+   "crews": [
+    {
+     "crew": "sol",
+     "tasks": 420
+    },
+    {
+     "crew": "sol@high",
+     "tasks": 64
+    },
+    {
+     "crew": "sol@xhigh",
+     "tasks": 35
+    }
+   ],
+   "eligible": true,
+   "ineligible_reason": null,
+   "interval": {
+    "p10": 126.82,
+    "p90": 139.56
+   },
+   "landed_rate": 0.9364,
+   "landed_tasks": 486.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 23.0,
+     "contribution": -0.34,
+     "expected": 15.56,
+     "reason": null,
+     "residual": -0.01,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 519,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 180.25,
+     "contribution": 32.21,
+     "expected": 362.72,
+     "reason": null,
+     "residual": 0.35,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 519,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": 30.5,
+     "contribution": 4.03,
+     "expected": 20.93,
+     "reason": null,
+     "residual": 0.14,
+     "status": "measured",
+     "unit": "reviewed deliveries",
+     "units": 67,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "gpt-6.1-sol",
+   "rank": 1,
+   "rank_label": "1",
+   "raw_score": 135.9,
+   "score": 133.54,
+   "tasks_by_tier": {
+    "hard": 131,
+    "low": 8,
+    "medium": 375,
+    "unassessed": 1,
+    "xhard": 4
+   },
+   "tiers": [
+    {
+     "cost_coverage": 0.6031,
+     "cost_per_task": 2.4706,
+     "cost_unknown": true,
+     "score": 164.2,
+     "tasks": 131,
+     "tier": "hard"
+    },
+    {
+     "cost_coverage": 0.625,
+     "cost_per_task": 0.5638,
+     "cost_unknown": true,
+     "score": 112.2,
+     "tasks": 8,
+     "tier": "low"
+    },
+    {
+     "cost_coverage": 0.7387,
+     "cost_per_task": 1.265,
+     "cost_unknown": true,
+     "score": 129.44,
+     "tasks": 375,
+     "tier": "medium"
+    },
+    {
+     "cost_coverage": 0.0,
+     "cost_per_task": null,
+     "cost_unknown": true,
+     "score": 162.76,
+     "tasks": 1,
+     "tier": "unassessed"
+    },
+    {
+     "cost_coverage": 0.75,
+     "cost_per_task": 3.0316,
+     "cost_unknown": true,
+     "score": 896.66,
+     "tasks": 4,
+     "tier": "xhard"
+    }
+   ],
+   "units": 519,
+   "weights_measured": 55.0
+  },
+  {
+   "band_size": 10,
+   "cost": {
+    "cost_unknown": true,
+    "coverage": 0.7466,
+    "expected_per_task": 1.5477,
+    "per_task": 0.647,
+    "ratio": 0.418
+   },
+   "crews": [
+    {
+     "crew": "terra",
+     "tasks": 212
+    },
+    {
+     "crew": "terra@high",
+     "tasks": 84
+    }
+   ],
+   "eligible": true,
+   "ineligible_reason": null,
+   "interval": {
+    "p10": 102.42,
+    "p90": 115.42
+   },
+   "landed_rate": 0.9459,
+   "landed_tasks": 280.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 15.0,
+     "contribution": -0.81,
+     "expected": 4.86,
+     "reason": null,
+     "residual": -0.03,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 296,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 64.25,
+     "contribution": 13.59,
+     "expected": 108.15,
+     "reason": null,
+     "residual": 0.15,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 296,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": 11.0,
+     "contribution": -2.23,
+     "expected": 13.45,
+     "reason": null,
+     "residual": -0.08,
+     "status": "measured",
+     "unit": "reviewed deliveries",
+     "units": 31,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "gpt-6.1-terra",
+   "rank": 2,
+   "rank_label": "2=",
+   "raw_score": 110.54,
+   "score": 109.25,
+   "tasks_by_tier": {
+    "hard": 5,
+    "low": 106,
+    "medium": 185
+   },
+   "tiers": [
+    {
+     "cost_coverage": 0.2,
+     "cost_per_task": 0.853,
+     "cost_unknown": true,
+     "score": 92.23,
+     "tasks": 5,
+     "tier": "hard"
+    },
+    {
+     "cost_coverage": 0.7547,
+     "cost_per_task": 0.2341,
+     "cost_unknown": true,
+     "score": 107.23,
+     "tasks": 106,
+     "tier": "low"
+    },
+    {
+     "cost_coverage": 0.7568,
+     "cost_per_task": 0.8814,
+     "cost_unknown": true,
+     "score": 128.19,
+     "tasks": 185,
+     "tier": "medium"
+    }
+   ],
+   "units": 296,
+   "weights_measured": 55.0
+  },
+  {
+   "band_size": 10,
+   "cost": {
+    "cost_unknown": false,
+    "coverage": 0.8259,
+    "expected_per_task": 0.3991,
+    "per_task": 0.3184,
+    "ratio": 0.7977
+   },
+   "crews": [
+    {
+     "crew": "haiku",
+     "tasks": 458
+    },
+    {
+     "crew": "haiku@high",
+     "tasks": 29
+    },
+    {
+     "crew": "haiku@xhigh",
+     "tasks": 340
+    }
+   ],
+   "eligible": true,
+   "ineligible_reason": null,
+   "interval": {
+    "p10": 104.95,
+    "p90": 109.97
+   },
+   "landed_rate": 0.9855,
+   "landed_tasks": 815.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 2.0,
+     "contribution": 0.1,
+     "expected": 5.48,
+     "reason": null,
+     "residual": 0.0,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 827,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 67.5,
+     "contribution": 3.43,
+     "expected": 98.48,
+     "reason": null,
+     "residual": 0.04,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 827,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": 74.0,
+     "contribution": 4.43,
+     "expected": 55.8,
+     "reason": null,
+     "residual": 0.16,
+     "status": "measured",
+     "unit": "reviewed deliveries",
+     "units": 116,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "claude-haiku-5-5",
+   "rank": 2,
+   "rank_label": "2=",
+   "raw_score": 107.96,
+   "score": 107.51,
+   "tasks_by_tier": {
+    "low": 750,
+    "medium": 77
+   },
+   "tiers": [
+    {
+     "cost_coverage": 0.8253,
+     "cost_per_task": 0.2796,
+     "cost_unknown": false,
+     "score": 109.17,
+     "tasks": 750,
+     "tier": "low"
+    },
+    {
+     "cost_coverage": 0.8312,
+     "cost_per_task": 0.6938,
+     "cost_unknown": false,
+     "score": 127.2,
+     "tasks": 77,
+     "tier": "medium"
+    }
+   ],
+   "units": 827,
+   "weights_measured": 55.0
+  },
+  {
+   "band_size": 10,
+   "cost": {
+    "cost_unknown": true,
+    "coverage": 0.7807,
+    "expected_per_task": 2.3613,
+    "per_task": 6.5457,
+    "ratio": 2.7721
+   },
+   "crews": [
+    {
+     "crew": "grok",
+     "tasks": 149
+    },
+    {
+     "crew": "grok@high",
+     "tasks": 152
+    }
+   ],
+   "eligible": true,
+   "ineligible_reason": null,
+   "interval": {
+    "p10": 89.24,
+    "p90": 106.79
+   },
+   "landed_rate": 0.9734,
+   "landed_tasks": 293.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 3.0,
+     "contribution": 0.3,
+     "expected": 6.79,
+     "reason": null,
+     "residual": 0.01,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 301,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 174.75,
+     "contribution": -4.51,
+     "expected": 159.92,
+     "reason": null,
+     "residual": -0.05,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 301,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": 32.5,
+     "contribution": 2.26,
+     "expected": 27.13,
+     "reason": null,
+     "residual": 0.08,
+     "status": "measured",
+     "unit": "reviewed deliveries",
+     "units": 67,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "grok-4.7",
+   "rank": 2,
+   "rank_label": "2=",
+   "raw_score": 98.05,
+   "score": 97.98,
+   "tasks_by_tier": {
+    "hard": 6,
+    "medium": 295
+   },
+   "tiers": [
+    {
+     "cost_coverage": 1.0,
+     "cost_per_task": 11.6907,
+     "cost_unknown": false,
+     "score": -428.13,
+     "tasks": 6,
+     "tier": "hard"
+    },
+    {
+     "cost_coverage": 0.7763,
+     "cost_per_task": 6.4108,
+     "cost_unknown": true,
+     "score": 104.8,
+     "tasks": 295,
+     "tier": "medium"
+    }
+   ],
+   "units": 301,
+   "weights_measured": 55.0
+  },
+  {
+   "band_size": 10,
+   "cost": {
+    "cost_unknown": false,
+    "coverage": 0.8158,
+    "expected_per_task": 0.3152,
+    "per_task": 0.1205,
+    "ratio": 0.3822
+   },
+   "crews": [
+    {
+     "crew": "luna",
+     "tasks": 493
+    },
+    {
+     "crew": "luna@xhigh",
+     "tasks": 202
+    }
+   ],
+   "eligible": true,
+   "ineligible_reason": null,
+   "interval": {
+    "p10": 93.44,
+    "p90": 100.85
+   },
+   "landed_rate": 0.9813,
+   "landed_tasks": 682.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 8.0,
+     "contribution": -0.13,
+     "expected": 4.13,
+     "reason": null,
+     "residual": -0.01,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 695,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 77.25,
+     "contribution": -1.43,
+     "expected": 66.43,
+     "reason": null,
+     "residual": -0.02,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 695,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": 33.0,
+     "contribution": -1.14,
+     "expected": 35.96,
+     "reason": null,
+     "residual": -0.04,
+     "status": "measured",
+     "unit": "reviewed deliveries",
+     "units": 73,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "gpt-6-luna",
+   "rank": 2,
+   "rank_label": "2=",
+   "raw_score": 97.3,
+   "score": 97.3,
+   "tasks_by_tier": {
+    "hard": 1,
+    "low": 660,
+    "medium": 34
+   },
+   "tiers": [
+    {
+     "cost_coverage": 1.0,
+     "cost_per_task": 0.6016,
+     "cost_unknown": false,
+     "score": -55.0,
+     "tasks": 1,
+     "tier": "hard"
+    },
+    {
+     "cost_coverage": 0.8152,
+     "cost_per_task": 0.0895,
+     "cost_unknown": false,
+     "score": 99.4,
+     "tasks": 660,
+     "tier": "low"
+    },
+    {
+     "cost_coverage": 0.8235,
+     "cost_per_task": 0.6977,
+     "cost_unknown": false,
+     "score": 46.7,
+     "tasks": 34,
+     "tier": "medium"
+    }
+   ],
+   "units": 695,
+   "weights_measured": 55.0
+  },
+  {
+   "band_size": 10,
+   "cost": {
+    "cost_unknown": true,
+    "coverage": 0.7756,
+    "expected_per_task": 2.3157,
+    "per_task": 0.9506,
+    "ratio": 0.4105
+   },
+   "crews": [
+    {
+     "crew": "sonnet",
+     "tasks": 144
+    },
+    {
+     "crew": "sonnet@high",
+     "tasks": 208
+    }
+   ],
+   "eligible": true,
+   "ineligible_reason": null,
+   "interval": {
+    "p10": 82.29,
+    "p90": 104.89
+   },
+   "landed_rate": 0.983,
+   "landed_tasks": 346.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 8.0,
+     "contribution": -0.01,
+     "expected": 7.91,
+     "reason": null,
+     "residual": 0.0,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 352,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 220.25,
+     "contribution": -10.03,
+     "expected": 181.72,
+     "reason": null,
+     "residual": -0.11,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 352,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": 32.0,
+     "contribution": 4.14,
+     "expected": 23.48,
+     "reason": null,
+     "residual": 0.15,
+     "status": "measured",
+     "unit": "reviewed deliveries",
+     "units": 58,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "claude-sonnet-5-5",
+   "rank": 2,
+   "rank_label": "2=",
+   "raw_score": 94.11,
+   "score": 94.39,
+   "tasks_by_tier": {
+    "hard": 9,
+    "low": 6,
+    "medium": 337
+   },
+   "tiers": [
+    {
+     "cost_coverage": 0.7778,
+     "cost_per_task": 3.5409,
+     "cost_unknown": true,
+     "score": -48.33,
+     "tasks": 9,
+     "tier": "hard"
+    },
+    {
+     "cost_coverage": 1.0,
+     "cost_per_task": 0.4374,
+     "cost_unknown": false,
+     "score": 108.2,
+     "tasks": 6,
+     "tier": "low"
+    },
+    {
+     "cost_coverage": 0.7715,
+     "cost_per_task": 0.8927,
+     "cost_unknown": true,
+     "score": 96.09,
+     "tasks": 337,
+     "tier": "medium"
+    }
+   ],
+   "units": 352,
+   "weights_measured": 55.0
+  },
+  {
+   "band_size": 10,
+   "cost": {
+    "cost_unknown": true,
+    "coverage": 0.0101,
+    "expected_per_task": 0.5514,
+    "per_task": 0.2395,
+    "ratio": 0.4344
+   },
+   "crews": [
+    {
+     "crew": "muse-spark",
+     "tasks": 429
+    },
+    {
+     "crew": "muse-spark@xhigh",
+     "tasks": 163
+    }
+   ],
+   "eligible": true,
+   "ineligible_reason": null,
+   "interval": {
+    "p10": 88.01,
+    "p90": 94.86
+   },
+   "landed_rate": 0.9848,
+   "landed_tasks": 583.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 4.0,
+     "contribution": -0.01,
+     "expected": 3.87,
+     "reason": null,
+     "residual": 0.0,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 592,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 78.25,
+     "contribution": -2.34,
+     "expected": 63.15,
+     "reason": null,
+     "residual": -0.03,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 592,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": 23.0,
+     "contribution": -6.45,
+     "expected": 43.11,
+     "reason": null,
+     "residual": -0.23,
+     "status": "measured",
+     "unit": "reviewed deliveries",
+     "units": 88,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "muse-spark-1.3-contributor",
+   "rank": 2,
+   "rank_label": "2=",
+   "raw_score": 91.21,
+   "score": 91.55,
+   "tasks_by_tier": {
+    "low": 540,
+    "medium": 52
+   },
+   "tiers": [
+    {
+     "cost_coverage": 0.0093,
+     "cost_per_task": 0.2774,
+     "cost_unknown": true,
+     "score": 91.83,
+     "tasks": 540,
+     "tier": "low"
+    },
+    {
+     "cost_coverage": 0.0192,
+     "cost_per_task": 0.0504,
+     "cost_unknown": true,
+     "score": 93.77,
+     "tasks": 52,
+     "tier": "medium"
+    }
+   ],
+   "units": 592,
+   "weights_measured": 55.0
+  },
+  {
+   "band_size": 10,
+   "cost": {
+    "cost_unknown": true,
+    "coverage": 0.79,
+    "expected_per_task": 5.1026,
+    "per_task": 5.8245,
+    "ratio": 1.1415
+   },
+   "crews": [
+    {
+     "crew": "opus",
+     "tasks": 185
+    },
+    {
+     "crew": "opus@high",
+     "tasks": 3
+    },
+    {
+     "crew": "opus@medium",
+     "tasks": 193
+    }
+   ],
+   "eligible": true,
+   "ineligible_reason": null,
+   "interval": {
+    "p10": 73.85,
+    "p90": 108.38
+   },
+   "landed_rate": 0.9869,
+   "landed_tasks": 376.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 11.0,
+     "contribution": 0.52,
+     "expected": 19.38,
+     "reason": null,
+     "residual": 0.02,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 381,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 558.0,
+     "contribution": -7.09,
+     "expected": 528.54,
+     "reason": null,
+     "residual": -0.08,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 381,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": 4.0,
+     "contribution": -2.74,
+     "expected": 7.78,
+     "reason": null,
+     "residual": -0.1,
+     "status": "measured",
+     "unit": "reviewed deliveries",
+     "units": 39,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "claude-opus-5-5",
+   "rank": 2,
+   "rank_label": "2=",
+   "raw_score": 90.7,
+   "score": 91.23,
+   "tasks_by_tier": {
+    "hard": 335,
+    "low": 7,
+    "medium": 19,
+    "xhard": 20
+   },
+   "tiers": [
+    {
+     "cost_coverage": 0.7851,
+     "cost_per_task": 5.5405,
+     "cost_unknown": true,
+     "score": 112.85,
+     "tasks": 335,
+     "tier": "hard"
+    },
+    {
+     "cost_coverage": 1.0,
+     "cost_per_task": 1.3821,
+     "cost_unknown": false,
+     "score": 110.49,
+     "tasks": 7,
+     "tier": "low"
+    },
+    {
+     "cost_coverage": 0.8947,
+     "cost_per_task": 5.5566,
+     "cost_unknown": false,
+     "score": 54.94,
+     "tasks": 19,
+     "tier": "medium"
+    },
+    {
+     "cost_coverage": 0.7,
+     "cost_per_task": 13.7058,
+     "cost_unknown": true,
+     "score": -423.35,
+     "tasks": 20,
+     "tier": "xhard"
+    }
+   ],
+   "units": 381,
+   "weights_measured": 55.0
+  },
+  {
+   "band_size": 10,
+   "cost": {
+    "cost_unknown": true,
+    "coverage": 0.0,
+    "expected_per_task": null,
+    "per_task": null,
+    "ratio": null
+   },
+   "crews": [
+    {
+     "crew": "gemini-flash",
+     "tasks": 27
+    },
+    {
+     "crew": "gemini-flash@high",
+     "tasks": 65
+    }
+   ],
+   "eligible": true,
+   "ineligible_reason": null,
+   "interval": {
+    "p10": 83.0,
+    "p90": 96.79
+   },
+   "landed_rate": 0.9891,
+   "landed_tasks": 91.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 0.0,
+     "contribution": 0.12,
+     "expected": 0.46,
+     "reason": null,
+     "residual": 0.01,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 92,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 16.0,
+     "contribution": -9.24,
+     "expected": 6.72,
+     "reason": null,
+     "residual": -0.1,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 92,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": 15.5,
+     "contribution": -2.76,
+     "expected": 19.31,
+     "reason": null,
+     "residual": -0.1,
+     "status": "measured",
+     "unit": "reviewed deliveries",
+     "units": 39,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "gemini-3.8-flash-high",
+   "rank": 2,
+   "rank_label": "2=",
+   "raw_score": 88.12,
+   "score": 90.44,
+   "single_tier": "low",
+   "tasks_by_tier": {
+    "low": 92
+   },
+   "tiers": [
+    {
+     "cost_coverage": 0.0,
+     "cost_per_task": null,
+     "cost_unknown": true,
+     "score": 88.12,
+     "tasks": 92,
+     "tier": "low"
+    }
+   ],
+   "units": 92,
+   "weights_measured": 55.0
+  },
+  {
+   "band_size": 10,
+   "cost": {
+    "cost_unknown": true,
+    "coverage": 0.0148,
+    "expected_per_task": 2.2907,
+    "per_task": 0.3814,
+    "ratio": 0.1665
+   },
+   "crews": [
+    {
+     "crew": "muse-wonder",
+     "tasks": 344
+    },
+    {
+     "crew": "muse-wonder@high",
+     "tasks": 197
+    }
+   ],
+   "eligible": true,
+   "ineligible_reason": null,
+   "interval": {
+    "p10": 74.92,
+    "p90": 90.9
+   },
+   "landed_rate": 0.9593,
+   "landed_tasks": 519.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 6.0,
+     "contribution": 0.26,
+     "expected": 11.83,
+     "reason": null,
+     "residual": 0.01,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 541,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 338.75,
+     "contribution": -15.48,
+     "expected": 247.35,
+     "reason": null,
+     "residual": -0.17,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 541,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": 31.5,
+     "contribution": -2.63,
+     "expected": 40.9,
+     "reason": null,
+     "residual": -0.09,
+     "status": "measured",
+     "unit": "reviewed deliveries",
+     "units": 101,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "muse-wonder-1.0",
+   "rank": 2,
+   "rank_label": "2=",
+   "raw_score": 82.15,
+   "score": 83.05,
+   "tasks_by_tier": {
+    "hard": 3,
+    "low": 7,
+    "medium": 531
+   },
+   "tiers": [
+    {
+     "cost_coverage": 0.0,
+     "cost_per_task": null,
+     "cost_unknown": true,
+     "score": 134.38,
+     "tasks": 3,
+     "tier": "hard"
+    },
+    {
+     "cost_coverage": 0.0,
+     "cost_per_task": null,
+     "cost_unknown": true,
+     "score": 109.4,
+     "tasks": 7,
+     "tier": "low"
+    },
+    {
+     "cost_coverage": 0.0151,
+     "cost_per_task": 0.3814,
+     "cost_unknown": true,
+     "score": 81.66,
+     "tasks": 531,
+     "tier": "medium"
+    }
+   ],
+   "units": 541,
+   "weights_measured": 55.0
+  },
+  {
+   "band_size": 10,
+   "cost": {
+    "cost_unknown": true,
+    "coverage": 0.0,
+    "expected_per_task": null,
+    "per_task": null,
+    "ratio": null
+   },
+   "crews": [
+    {
+     "crew": "hydrogen",
+     "tasks": 1
+    },
+    {
+     "crew": "hydrogen@high",
+     "tasks": 70
+    }
+   ],
+   "eligible": true,
+   "ineligible_reason": null,
+   "interval": {
+    "p10": 32.53,
+    "p90": 91.61
+   },
+   "landed_rate": 0.9718,
+   "landed_tasks": 69.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 1.0,
+     "contribution": 0.29,
+     "expected": 1.56,
+     "reason": null,
+     "residual": 0.01,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 71,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 63.25,
+     "contribution": -52.38,
+     "expected": 37.42,
+     "reason": null,
+     "residual": -0.36,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 71,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": 1.0,
+     "contribution": null,
+     "expected": 0.4,
+     "reason": "fewer reviewed deliveries than the minimum support",
+     "residual": 0.6,
+     "status": "unmeasured",
+     "unit": "reviewed deliveries",
+     "units": 1,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "gemini-4-hydrogen-high",
+   "rank": 2,
+   "rank_label": "2=",
+   "raw_score": 47.91,
+   "score": 62.83,
+   "single_tier": "medium",
+   "tasks_by_tier": {
+    "medium": 71
+   },
+   "tiers": [
+    {
+     "cost_coverage": 0.0,
+     "cost_per_task": null,
+     "cost_unknown": true,
+     "score": 47.91,
+     "tasks": 71,
+     "tier": "medium"
+    }
+   ],
+   "units": 71,
+   "weights_measured": 35.0
+  },
+  {
+   "band_size": 1,
+   "cost": {
+    "cost_unknown": true,
+    "coverage": 0.0,
+    "expected_per_task": null,
+    "per_task": null,
+    "ratio": null
+   },
+   "crews": [
+    {
+     "crew": "muse-wonder-full",
+     "tasks": 48
+    },
+    {
+     "crew": "muse-wonder-full@high",
+     "tasks": 9
+    }
+   ],
+   "eligible": true,
+   "ineligible_reason": null,
+   "interval": {
+    "p10": -117.75,
+    "p90": 22.36
+   },
+   "landed_rate": 0.9825,
+   "landed_tasks": 56.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 0.0,
+     "contribution": 2.0,
+     "expected": 3.05,
+     "reason": null,
+     "residual": 0.05,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 57,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 154.5,
+     "contribution": -228.96,
+     "expected": 63.86,
+     "reason": null,
+     "residual": -1.59,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 57,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": 1.0,
+     "contribution": null,
+     "expected": 2.16,
+     "reason": "fewer reviewed deliveries than the minimum support",
+     "residual": -0.1,
+     "status": "unmeasured",
+     "unit": "reviewed deliveries",
+     "units": 12,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "muse-wonder-full-1.0",
+   "rank": 3,
+   "rank_label": "3",
+   "raw_score": -126.96,
+   "score": -48.66,
+   "single_tier": "hard",
+   "tasks_by_tier": {
+    "hard": 55,
+    "medium": 2
+   },
+   "tiers": [
+    {
+     "cost_coverage": 0.0,
+     "cost_per_task": null,
+     "cost_unknown": true,
+     "score": -127.58,
+     "tasks": 55,
+     "tier": "hard"
+    },
+    {
+     "cost_coverage": 0.0,
+     "cost_per_task": null,
+     "cost_unknown": true,
+     "score": -110.06,
+     "tasks": 2,
+     "tier": "medium"
+    }
+   ],
+   "units": 57,
+   "weights_measured": 35.0
+  },
+  {
+   "band_size": null,
+   "cost": {
+    "cost_unknown": true,
+    "coverage": 0.625,
+    "expected_per_task": 3.5817,
+    "per_task": 2.5149,
+    "ratio": 0.7021
+   },
+   "crews": [
+    {
+     "crew": "sol@high",
+     "tasks": 23
+    },
+    {
+     "crew": "sol@xhigh",
+     "tasks": 1
+    }
+   ],
+   "eligible": false,
+   "ineligible_reason": "24 implemented tasks; 30 needed",
+   "interval": null,
+   "landed_rate": 0.875,
+   "landed_tasks": 21.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 0.0,
+     "contribution": 1.33,
+     "expected": 0.85,
+     "reason": null,
+     "residual": 0.04,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 24,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 10.0,
+     "contribution": 57.53,
+     "expected": 19.59,
+     "reason": null,
+     "residual": 0.4,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 24,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": 8.5,
+     "contribution": null,
+     "expected": 5.62,
+     "reason": "fewer reviewed deliveries than the minimum support",
+     "residual": 0.19,
+     "status": "unmeasured",
+     "unit": "reviewed deliveries",
+     "units": 15,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "gpt-6.2-sol",
+   "rank": null,
+   "rank_label": null,
+   "raw_score": 158.86,
+   "score": 124.71,
+   "tasks_by_tier": {
+    "hard": 10,
+    "medium": 14
+   },
+   "tiers": [
+    {
+     "cost_coverage": 0.7,
+     "cost_per_task": 3.5627,
+     "cost_unknown": true,
+     "score": 160.04,
+     "tasks": 10,
+     "tier": "hard"
+    },
+    {
+     "cost_coverage": 0.5714,
+     "cost_per_task": 1.598,
+     "cost_unknown": true,
+     "score": 158.01,
+     "tasks": 14,
+     "tier": "medium"
+    }
+   ],
+   "units": 24,
+   "weights_measured": 35.0
+  },
+  {
+   "band_size": null,
+   "cost": {
+    "cost_unknown": true,
+    "coverage": 0.5556,
+    "expected_per_task": 5.0571,
+    "per_task": 10.8322,
+    "ratio": 2.142
+   },
+   "crews": [
+    {
+     "crew": "astra",
+     "tasks": 4
+    },
+    {
+     "crew": "astra@medium",
+     "tasks": 5
+    }
+   ],
+   "eligible": false,
+   "ineligible_reason": "9 implemented tasks; 30 needed",
+   "interval": null,
+   "landed_rate": 0.8889,
+   "landed_tasks": 8.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 0.0,
+     "contribution": 2.04,
+     "expected": 0.49,
+     "reason": null,
+     "residual": 0.05,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 9,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 4.25,
+     "contribution": 109.37,
+     "expected": 11.09,
+     "reason": null,
+     "residual": 0.76,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 9,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": -1.0,
+     "contribution": null,
+     "expected": 0.36,
+     "reason": "fewer reviewed deliveries than the minimum support",
+     "residual": -0.68,
+     "status": "unmeasured",
+     "unit": "reviewed deliveries",
+     "units": 2,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "gpt-6-astra",
+   "rank": null,
+   "rank_label": null,
+   "raw_score": 211.41,
+   "score": 123.7,
+   "tasks_by_tier": {
+    "hard": 9
+   },
+   "tiers": [
+    {
+     "cost_coverage": 0.5556,
+     "cost_per_task": 10.8322,
+     "cost_unknown": true,
+     "score": 211.41,
+     "tasks": 9,
+     "tier": "hard"
+    }
+   ],
+   "units": 9,
+   "weights_measured": 35.0
+  },
+  {
+   "band_size": null,
+   "cost": {
+    "cost_unknown": false,
+    "coverage": 1.0,
+    "expected_per_task": 5.0571,
+    "per_task": 7.749,
+    "ratio": 1.5323
+   },
+   "crews": [
+    {
+     "crew": "astra@high",
+     "tasks": 4
+    }
+   ],
+   "eligible": false,
+   "ineligible_reason": "4 implemented tasks; 30 needed",
+   "interval": null,
+   "landed_rate": 1.0,
+   "landed_tasks": 4.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 0.0,
+     "contribution": 2.04,
+     "expected": 0.22,
+     "reason": null,
+     "residual": 0.05,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 4,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 3.0,
+     "contribution": 160.87,
+     "expected": 7.47,
+     "reason": null,
+     "residual": 1.12,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 4,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": -0.5,
+     "contribution": null,
+     "expected": 0.18,
+     "reason": "fewer reviewed deliveries than the minimum support",
+     "residual": -0.68,
+     "status": "unmeasured",
+     "unit": "reviewed deliveries",
+     "units": 1,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "gpt-6.2-astra",
+   "rank": null,
+   "rank_label": null,
+   "raw_score": 262.9,
+   "score": 116.86,
+   "tasks_by_tier": {
+    "hard": 4
+   },
+   "tiers": [
+    {
+     "cost_coverage": 1.0,
+     "cost_per_task": 7.749,
+     "cost_unknown": false,
+     "score": 262.9,
+     "tasks": 4,
+     "tier": "hard"
+    }
+   ],
+   "units": 4,
+   "weights_measured": 35.0
+  },
+  {
+   "band_size": null,
+   "cost": {
+    "cost_unknown": true,
+    "coverage": 0.0,
+    "expected_per_task": null,
+    "per_task": null,
+    "ratio": null
+   },
+   "crews": [
+    {
+     "crew": "neon@high",
+     "tasks": 17
+    }
+   ],
+   "eligible": false,
+   "ineligible_reason": "17 implemented tasks; 30 needed",
+   "interval": null,
+   "landed_rate": 0.9412,
+   "landed_tasks": 16.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 3.0,
+     "contribution": -5.12,
+     "expected": 0.67,
+     "reason": null,
+     "residual": -0.14,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 17,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 8.25,
+     "contribution": 53.03,
+     "expected": 14.51,
+     "reason": null,
+     "residual": 0.37,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 17,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "no units for this model in the window",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "reviewed deliveries",
+     "units": 0,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "gemini-4-neon-high",
+   "rank": null,
+   "rank_label": null,
+   "raw_score": 147.91,
+   "score": 115.66,
+   "tasks_by_tier": {
+    "hard": 9,
+    "medium": 8
+   },
+   "tiers": [
+    {
+     "cost_coverage": 0.0,
+     "cost_per_task": null,
+     "cost_unknown": true,
+     "score": 201.08,
+     "tasks": 9,
+     "tier": "hard"
+    },
+    {
+     "cost_coverage": 0.0,
+     "cost_per_task": null,
+     "cost_unknown": true,
+     "score": 88.09,
+     "tasks": 8,
+     "tier": "medium"
+    }
+   ],
+   "units": 17,
+   "weights_measured": 35.0
+  },
+  {
+   "band_size": null,
+   "cost": {
+    "cost_unknown": false,
+    "coverage": 0.8333,
+    "expected_per_task": 3.3972,
+    "per_task": 12.0287,
+    "ratio": 3.5407
+   },
+   "crews": [
+    {
+     "crew": "fable",
+     "tasks": 6
+    }
+   ],
+   "eligible": false,
+   "ineligible_reason": "6 implemented tasks; 30 needed",
+   "interval": null,
+   "landed_rate": 1.0,
+   "landed_tasks": 6.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 0.0,
+     "contribution": 1.43,
+     "expected": 0.23,
+     "reason": null,
+     "residual": 0.04,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 6,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 4.0,
+     "contribution": 53.32,
+     "expected": 6.22,
+     "reason": null,
+     "residual": 0.37,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 6,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": -0.5,
+     "contribution": null,
+     "expected": 0.18,
+     "reason": "fewer reviewed deliveries than the minimum support",
+     "residual": -0.68,
+     "status": "unmeasured",
+     "unit": "reviewed deliveries",
+     "units": 1,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "claude-fable-5-2",
+   "rank": null,
+   "rank_label": null,
+   "raw_score": 154.75,
+   "score": 106.95,
+   "tasks_by_tier": {
+    "hard": 3,
+    "medium": 3
+   },
+   "tiers": [
+    {
+     "cost_coverage": 0.6667,
+     "cost_per_task": 18.7928,
+     "cost_unknown": true,
+     "score": 131.23,
+     "tasks": 3,
+     "tier": "hard"
+    },
+    {
+     "cost_coverage": 1.0,
+     "cost_per_task": 7.5192,
+     "cost_unknown": false,
+     "score": 178.27,
+     "tasks": 3,
+     "tier": "medium"
+    }
+   ],
+   "units": 6,
+   "weights_measured": 35.0
+  },
+  {
+   "band_size": null,
+   "cost": {
+    "cost_unknown": true,
+    "coverage": 0.0,
+    "expected_per_task": null,
+    "per_task": null,
+    "ratio": null
+   },
+   "crews": [
+    {
+     "crew": "argon",
+     "tasks": 8
+    },
+    {
+     "crew": "argon@high",
+     "tasks": 4
+    }
+   ],
+   "eligible": false,
+   "ineligible_reason": "12 implemented tasks; 30 needed",
+   "interval": null,
+   "landed_rate": 0.6667,
+   "landed_tasks": 8.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 3.0,
+     "contribution": -7.8,
+     "expected": 0.49,
+     "reason": null,
+     "residual": -0.21,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 12,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 7.0,
+     "contribution": 36.35,
+     "expected": 10.03,
+     "reason": null,
+     "residual": 0.25,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 12,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": 2.0,
+     "contribution": null,
+     "expected": 0.72,
+     "reason": "fewer reviewed deliveries than the minimum support",
+     "residual": 0.32,
+     "status": "unmeasured",
+     "unit": "reviewed deliveries",
+     "units": 4,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "gemini-4-argon-high",
+   "rank": null,
+   "rank_label": null,
+   "raw_score": 128.56,
+   "score": 106.29,
+   "tasks_by_tier": {
+    "hard": 7,
+    "medium": 5
+   },
+   "tiers": [
+    {
+     "cost_coverage": 0.0,
+     "cost_per_task": null,
+     "cost_unknown": true,
+     "score": 206.77,
+     "tasks": 7,
+     "tier": "hard"
+    },
+    {
+     "cost_coverage": 0.0,
+     "cost_per_task": null,
+     "cost_unknown": true,
+     "score": 19.05,
+     "tasks": 5,
+     "tier": "medium"
+    }
+   ],
+   "units": 12,
+   "weights_measured": 35.0
+  },
+  {
+   "band_size": null,
+   "cost": {
+    "cost_unknown": true,
+    "coverage": 0.0,
+    "expected_per_task": null,
+    "per_task": null,
+    "ratio": null
+   },
+   "crews": [
+    {
+     "crew": "carbon@high",
+     "tasks": 1
+    }
+   ],
+   "eligible": false,
+   "ineligible_reason": "1 implemented tasks; 30 needed",
+   "interval": null,
+   "landed_rate": 0.0,
+   "landed_tasks": 0.0,
+   "measures": {
+    "ci_failures": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "cause-classified required-check failure records exist, but the CI measure is not yet integrated into Rank",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "crew_rework": {
+     "actual": 1.0,
+     "contribution": -35.27,
+     "expected": 0.05,
+     "reason": null,
+     "residual": -0.95,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 1,
+     "weight": 5.0
+    },
+    "escaped_regressions": {
+     "actual": 0.0,
+     "contribution": 267.22,
+     "expected": 1.86,
+     "reason": null,
+     "residual": 1.86,
+     "status": "measured",
+     "unit": "implemented tasks",
+     "units": 1,
+     "weight": 30.0
+    },
+    "final_recoveries": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "final-recovery fault is recorded but the ranking measure is not yet computed",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "implemented tasks",
+     "units": 0,
+     "weight": 10.0
+    },
+    "review_outcome": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "no units for this model in the window",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "reviewed deliveries",
+     "units": 0,
+     "weight": 20.0
+    },
+    "tool_call_errors": {
+     "actual": null,
+     "contribution": null,
+     "expected": null,
+     "reason": "tool audit attribution is not available to the ranking yet",
+     "residual": null,
+     "status": "unmeasured",
+     "unit": "tool calls",
+     "units": 0,
+     "weight": 5.0
+    }
+   },
+   "model": "gemini-4-carbon-high",
+   "rank": null,
+   "rank_label": null,
+   "raw_score": 331.95,
+   "score": 104.95,
+   "tasks_by_tier": {
+    "hard": 1
+   },
+   "tiers": [
+    {
+     "cost_coverage": 0.0,
+     "cost_per_task": null,
+     "cost_unknown": true,
+     "score": 331.95,
+     "tasks": 1,
+     "tier": "hard"
+    }
+   ],
+   "units": 1,
+   "weights_measured": 35.0
+  }
+ ],
+ "rules": {
+  "band_probability": 0.95,
+  "draws": 1000,
+  "interval_percentiles": [
+   10.0,
+   90.0
+  ],
+  "min_cost_coverage": 0.8,
+  "min_eligible_models": 3,
+  "min_tasks": 30,
+  "min_tier_tasks": 5,
+  "min_tiers": 1,
+  "shrinkage_k": 30.0
+ },
+ "scales_source": "season",
+ "schema_version": 1,
+ "settle_lag": "14d",
+ "source": "GET /api/agents/rank?window=30d&execution=managed",
+ "status": "ok",
+ "tasks_scanned": 19645,
+ "unattributed_tasks": 3,
+ "weights_total": 80.0,
+ "window": {
+  "key": "30d",
+  "since": "2026-10-24T00:00:00Z",
+  "until": "2026-11-23T00:00:00Z"
+ }
+}
