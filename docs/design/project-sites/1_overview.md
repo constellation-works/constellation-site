@@ -5,7 +5,7 @@ created_date: 2026-12-08
 updated_date: 2026-12-08
 status: Draft
 stage: designing
-next: The owner settles the six points in section 4; then stage 1, the kit and canon's site built locally
+next: The owner settles the six open points in section 4; then stage 1, the kit and canon's site built locally
 feature: project-sites
 doc_role: overview
 type: design
@@ -50,21 +50,25 @@ What was observed while designing:
 | Term | Meaning |
 |---|---|
 | **Kit** | The one site project, in `kit/` here: the look, the page chrome, and the build that turns a project checkout into pages. |
-| **Declaration** | `site.toml` at a project's root: its domain, its logo, and the ordered list of docs to publish. |
+| **Declaration** | `site.toml` at a project's root: its domain, its logo, its accent colour, and the ordered list of docs to publish. |
 | **Published doc** | A doc the declaration names. Nothing else in the repository becomes a page. |
 | **Build ref** | The release tag a site is built from. A site describes what a reader can install, not the integration branch. |
 | **Guard** | The build step that refuses to publish a page carrying a private tracker id or a broken link. |
 
 ## 4. Points for the owner
 
-Each has one recommendation. The reasons are in [4_decisions.md](4_decisions.md).
+**Settled.** The owner decided the look on 2026-12-08: every site shares one layout, and
+each project has its own accent colour, logo and favicon.
+
+Six points are open. Each has one recommendation. The reasons are in
+[4_decisions.md](4_decisions.md).
 
 1. **Where the kit lives.** Recommended: this repository, under `kit/`. It already owns
    constellation-works.com and already holds the Cloudflare credentials. The alternatives
    are a new repository, or the shared-crates repository.
-2. **The look.** Recommended: one family look for every site, taken from Orbit's site, with
-   the same accent colour everywhere. A project differs only by its name, logo and favicon.
-   The alternatives are an accent per project, or a separate look per project.
+2. **Each project's accent.** Recommended: amber for canon, teal for scribe, violet for
+   formation. The logos alone do not give three colours: canon's and formation's use the
+   same amber, and scribe's gold sits five degrees of hue from it.
 3. **Cloudflare and DNS, which only the owner can do.** Recommended: one Pages project per
    site, named `<project>-site`, each with its subdomain attached as a custom domain. The
    existing deploy token must be allowed to deploy to the new projects.

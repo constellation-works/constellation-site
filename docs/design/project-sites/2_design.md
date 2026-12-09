@@ -56,6 +56,7 @@ A project declares its site in `site.toml` at its root:
 ```toml
 domain = "canon.constellation-works.com"
 logo = "docs/assets/logo.svg"
+accent = { dark = "#FCA311", light = "#8F5600" }
 
 [[page]]
 source = "docs/usage.md"
@@ -64,7 +65,8 @@ source = "docs/usage.md"
 source = "docs/format.md"
 ```
 
-That is the whole schema. Everything else is read from the docs:
+That is the whole schema; the favicon is the logo unless the project names one. Everything
+else is read from the docs:
 
 | Site needs | Read from |
 |---|---|
@@ -116,17 +118,40 @@ Not built, each until a project needs it:
 
 ## 4. The look
 
-One look for every site, declared here once: dark by default with a light theme, one accent
-colour, one type family for text and one for code, an 8px radius, no shadows, no cards.
-These are the rules in Orbit's site design, which the main site's home page already
-follows by hand.
+The owner decided on 2026-12-08 that every site shares one layout and each project has its
+own accent colour, logo and favicon.
 
-A project sets only its name, its logo and its favicon. The accent is a token, so giving a
-project its own accent later is a change to one value per theme, each checked for 4.5:1
-contrast.
+**Shared, declared here once.** Dark by default with a light theme, one type family for
+text and one for code, the neutral colours, the spacing scale, an 8px radius, no shadows,
+no cards. These are the rules in Orbit's site design, which the main site's home page
+already follows by hand.
+
+**Per project.** The name, the logo, the favicon and the accent. The accent marks what a
+reader can follow or what is current: links, the active page, focus, the primary button.
+It is two values, one per theme, each at least 4.5:1 against that theme's background and
+surface.
+
+Proposed accents:
+
+| Site | Accent | Dark | Light | From |
+|---|---|---|---|---|
+| Orbit (today) | Blue | `#6E9FFF` | `#2F67D8` | Its site. |
+| canon | Amber | `#FCA311` (8.9:1) | `#8F5600` (5.5:1) | Its logo's amber, darkened for the light theme. |
+| scribe | Teal | `#4FD1C5` (9.6:1) | `#0B6E66` (5.6:1) | Its logo's deep blue, moved toward green to stay clear of Orbit's blue. |
+| formation | Violet | `#B197FC` (7.4:1) | `#6741D9` (5.8:1) | Chosen, not taken from its logo. |
+
+The logos do not give three accents by themselves. Canon's and formation's logos use the
+same amber on the same navy. Scribe's gold is five degrees of hue from that amber, and its
+other colour is a blue fifteen degrees from Orbit's. So scribe's accent leans on its blue
+and formation's is picked from outside its logo. Formation's logo and accent will not
+match until its logo is redrawn, which is the owner's call.
+
+Orbit's site reserves amber for the breaking-changes panel of a changelog. With amber as
+canon's accent, the kit marks that panel in red on every site, so a colour still means one
+thing within a site.
 
 The UI standard applies to the kit. A new view starts from a mock the owner approves, so
-stage 1 opens with a mock of the home page and of a doc page.
+stage 1 opens with a mock of the home page and of a doc page, in each accent.
 
 ## 5. The guard
 

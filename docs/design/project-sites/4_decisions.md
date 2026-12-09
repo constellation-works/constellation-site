@@ -13,7 +13,8 @@ tags: [project-sites]
 
 # Project sites — Decisions
 
-Every entry is proposed. None is settled until the owner approves the design.
+Every entry is proposed unless it says decided. A proposed entry is not settled until the
+owner approves the design.
 
 ## A site renders the project's docs and adds none
 
@@ -60,14 +61,14 @@ Every entry is proposed. None is settled until the owner approves the design.
 **Consequences:** No workflow or secret in the project repositories.
 **Cost:** A release can ship with its site left stale. Automatic publishing is added when that is seen to happen.
 
-## One family look, one accent
+## One layout, an accent per project
 
-**Recorded:** 2026-12-08, proposed.
-**Principles:** CP-3: same kind, same shape.
-**Context:** Orbit's site and the main site already share a palette and type family, kept in two places with one value drifted. The UI standard asks that a colour mean one thing and that each product declare its default theme.
-**Decision:** Every project site uses the same tokens, dark by default. A project sets its name, logo and favicon only.
-**Consequences:** A reader moving between the sites sees one family. A new site needs no visual design.
-**Cost:** The sites are told apart by name and logo alone. A per-project accent is a later change to one token per theme.
+**Recorded:** 2026-12-08, decided by the owner.
+**Principles:** CP-3: one layout for every site; the accent is the one thing that varies.
+**Context:** Orbit's site and the main site already share a palette and type family, kept in two places with one value drifted. The draft of this design proposed the same accent on every site. The owner chose a shared layout with an accent for each project.
+**Decision:** Every project site uses the kit's layout, type and neutral colours, dark by default. A project sets its name, logo, favicon and accent in its declaration.
+**Consequences:** A reader moving between the sites sees one family and can tell the sites apart at a glance. A new site needs an accent chosen, and nothing else designed.
+**Cost:** Each accent is two values to pick and check for contrast. Amber is no longer free for the breaking-changes panel, which becomes red on every site. Formation's accent cannot come from its logo, which shares canon's colours.
 
 ## Orbit's site stays on its own code for now
 
