@@ -1,0 +1,156 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import ThemeSelect from './ThemeSelect.astro';
+import { navLinks as links } from './navLink';
+import project from '../project.json';
+
+const menuLabel = Astro.locals.t('menuButton.accessibleLabel');
+
+// Splash pages have no Starlight sidebar, so they never get MobileMenuToggle.
+// This disclosure is the homepage stand-in: native open/close, no focus trap.
+---
+
+<details class="cw-home-menu print:hidden">
+  <summary
+    class="cw-home-menu-toggle"
+    aria-expanded="false"
+    aria-controls="cw-home-menu-panel"
+    aria-label={menuLabel}
+  >
+    <Icon name="bars" class="open-menu" />
+    <Icon name="close" class="close-menu" />
+  </summary>
+  <div id="cw-home-menu-panel" class="cw-home-menu-panel">
+    <nav class="cw-home-menu-nav" aria-label="Documentation sections">
+      {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+      <a href={project.repository}>GitHub</a>
+    </nav>
+    <div class="cw-home-menu-theme">
+      <ThemeSelect />
+    </div>
+  </div>
+</details>
+
+<style>
+  /* Bare icon, like the header's Search button: no fill, ring or shadow. */
+  .cw-home-menu-toggle {
+    align-items: center;
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+    color: var(--sl-color-gray-1);
+    cursor: pointer;
+    display: flex;
+    height: var(--sl-menu-button-size);
+    inset-inline-end: var(--sl-nav-pad-x);
+    justify-content: center;
+    list-style: none;
+    padding: var(--cw-space-2);
+    position: fixed;
+    top: calc((var(--sl-nav-height) - var(--sl-menu-button-size)) / 2);
+    width: var(--sl-menu-button-size);
+    z-index: var(--sl-z-index-navbar);
+  }
+
+  .cw-home-menu-toggle::-webkit-details-marker,
+  .cw-home-menu-toggle::marker {
+    display: none;
+  }
+
+  .cw-home-menu-toggle:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  .cw-home-menu[open] .open-menu,
+  .cw-home-menu:not([open]) .close-menu {
+    display: none;
+  }
+
+  .cw-home-menu-panel {
+    background-color: var(--sl-color-bg-nav);
+    border-bottom: 1px solid var(--sl-color-hairline);
+    inset-inline: 0;
+    max-height: calc(100dvh - var(--sl-nav-height));
+    overflow: auto;
+    padding: var(--cw-space-3) var(--sl-nav-pad-x) var(--cw-space-4);
+    position: fixed;
+    top: var(--sl-nav-height);
+    z-index: var(--sl-z-index-menu);
+  }
+
+  .cw-home-menu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cw-space-1);
+  }
+
+  .cw-home-menu-nav a {
+    border-radius: var(--cw-radius);
+    color: var(--sl-color-gray-2);
+    font-size: var(--cw-text-ui);
+    min-height: var(--cw-touch-target);
+    padding: var(--cw-space-3) var(--cw-space-2);
+    text-decoration: none;
+  }
+
+  .cw-home-menu-nav a:hover,
+  .cw-home-menu-nav a:focus-visible {
+    color: var(--sl-color-text-accent);
+  }
+
+  .cw-home-menu-nav a:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  .cw-home-menu-theme {
+    align-items: center;
+    border-top: 1px solid var(--sl-color-hairline);
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--cw-space-2);
+    padding-top: var(--cw-space-3);
+  }
+
+  @media (min-width: 50rem) {
+    .cw-home-menu {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const desktopNav = matchMedia('(min-width: 50rem)');
+
+  const closeMenu = (menu: HTMLDetailsElement, restoreFocus: boolean) => {
+    if (!menu.open) return;
+    menu.open = false;
+    if (restoreFocus) {
+      menu.querySelector('summary')?.focus();
+    }
+  };
+
+  const syncExpanded = (menu: HTMLDetailsElement) => {
+    menu.querySelector('summary')?.setAttribute('aria-expanded', String(menu.open));
+  };
+
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>('.cw-home-menu')) {
+    syncExpanded(menu);
+    menu.addEventListener('toggle', () => syncExpanded(menu));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu(menu, true);
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      const target = event.target;
+      if (!(target instanceof Node) || menu.contains(target)) return;
+      closeMenu(menu, false);
+    });
+
+    desktopNav.addEventListener('change', () => {
+      if (desktopNav.matches) closeMenu(menu, false);
+    });
+  }
+</script>

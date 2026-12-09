@@ -1,0 +1,27 @@
+---
+import Default from '@astrojs/starlight/components/SiteTitle.astro';
+import project from '../project.json';
+import { navLinks as links } from './navLink';
+
+const latestRelease = project.latestRelease;
+const pathname = Astro.url.pathname;
+---
+
+<Default />
+{
+  latestRelease && (
+    <a class="cw-version print:hidden" href="/changelog/" aria-label={`v${latestRelease} release notes`}>
+      v{latestRelease}
+    </a>
+  )
+}
+
+<nav class="cw-topnav print:hidden" aria-label="Documentation sections">
+  {
+    links.map(({ href, label, activePaths }) => (
+      <a href={href} aria-current={activePaths.includes(pathname) ? 'true' : undefined}>
+        {label}
+      </a>
+    ))
+  }
+</nav>

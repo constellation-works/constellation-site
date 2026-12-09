@@ -4,8 +4,8 @@ owner: claude
 created_date: 2026-12-08
 updated_date: 2026-12-08
 status: Accepted
-stage: designing
-next: Build stage 1, the kit and canon's site built locally; its task is filed and awaits approval
+stage: building
+next: Review the stage 1 mock screenshots. Publish in stage 2 after mock approval and canon's first release.
 feature: project-sites
 doc_role: overview
 type: design
