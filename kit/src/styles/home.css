@@ -1,0 +1,139 @@
+/* The homepage (src/content/docs/index.md). It runs on the splash template:
+   no sidebar and no table of contents. */
+
+/* Starlight renders the page title in its own panel; the hero carries the
+   page's only <h1>, so that panel and the hairline under it are hidden. */
+.content-panel:has(+ .content-panel .cw-hero) {
+  display: none;
+}
+
+.content-panel:has(+ .content-panel .cw-hero) + .content-panel {
+  border-top: 0;
+}
+
+.sl-container:has(.cw-landing) {
+  max-width: var(--cw-landing-width);
+}
+
+.cw-landing {
+  color: var(--cw-text-2);
+}
+
+.cw-landing a {
+  color: var(--cw-link);
+  text-decoration: none;
+}
+
+.cw-landing a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cw-landing :is(a, button):focus-visible {
+  border-radius: var(--cw-radius-sm);
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+.cw-hero {
+  padding: var(--cw-space-7) 0 var(--cw-space-8);
+}
+
+.cw-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cw-space-5);
+  max-width: var(--cw-hero-width);
+}
+
+.cw-hero-copy > * {
+  margin-block-start: 0;
+}
+
+/* The one heading on the site above the docs type scale. */
+.cw-hero-headline {
+  color: var(--cw-text);
+  font-size: var(--cw-text-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.cw-hero-lede {
+  font-size: var(--cw-text-lede);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.cw-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cw-space-3);
+}
+
+.cw-landing .cw-button {
+  align-items: center;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: var(--cw-radius);
+  color: var(--cw-text);
+  display: inline-flex;
+  font-size: var(--cw-text-body);
+  font-weight: 600;
+  gap: var(--cw-space-2);
+  min-height: var(--cw-touch-target);
+  padding: 0 var(--cw-space-4);
+}
+
+.cw-landing .cw-button:hover {
+  border-color: var(--sl-color-accent);
+  color: var(--cw-link);
+  text-decoration: none;
+}
+
+.cw-landing .cw-button.primary {
+  background: var(--sl-color-accent);
+  border-color: var(--sl-color-accent);
+  color: var(--sl-color-black);
+}
+
+.cw-landing .cw-button.primary:hover {
+  background: var(--sl-color-accent-high);
+  border-color: var(--sl-color-accent-high);
+  color: var(--sl-color-black);
+}
+
+.cw-hero :is(h1, p) {
+  margin-block: 0;
+}
+
+.cw-hero .cw-hero-status p {
+  color: var(--cw-text-muted);
+}
+
+.cw-home-section {
+  border-top: 1px solid var(--cw-line);
+  margin-block: var(--cw-space-6);
+  padding-block-start: var(--cw-space-6);
+  max-width: var(--cw-landing-width);
+}
+
+.cw-home-section > :not(.cw-index) {
+  max-width: var(--cw-hero-width);
+}
+
+.sl-markdown-content .cw-home-section > .sl-heading-wrapper {
+  border: 0;
+  margin-block-start: 0;
+  padding-block-start: 0;
+}
+
+@media (max-width: 54rem) {
+  .cw-hero {
+    padding: var(--cw-space-6) 0 var(--cw-space-5);
+  }
+
+  .cw-hero .cw-hero-headline {
+    font-size: var(--cw-text-h1);
+  }
+}

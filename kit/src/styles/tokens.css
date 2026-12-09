@@ -1,0 +1,121 @@
+/* Design tokens. The project-sites design is the contract; every other stylesheet reads
+   these and declares no colour, type size or spacing step of its own. */
+
+:root {
+  /* Dark is the default theme. The inline script in ThemeProvider.astro only
+     switches to `data-theme='light'` for a visitor who chose it, and a page
+     with no script still renders dark. */
+  color-scheme: dark;
+
+  /* Type scale. */
+  --cw-text-xs: 0.75rem; /* 12px: eyebrows, badges */
+  --cw-text-sm: 0.8125rem; /* 13px: captions, metadata */
+  --cw-text-ui: 0.875rem; /* 14px: navigation, code, tables */
+  --cw-text-body: 1rem; /* 16px: prose */
+  --cw-text-lede: 1.125rem; /* 18px: h3, ledes */
+  --cw-text-h2: 1.375rem; /* 22px */
+  --cw-text-h1: 2rem; /* 32px */
+  --cw-text-display: 2.75rem; /* 44px: the homepage headline only */
+
+  /* Spacing scale. */
+  --cw-space-1: 0.25rem;
+  --cw-space-2: 0.5rem;
+  --cw-space-3: 0.75rem;
+  --cw-space-4: 1rem;
+  --cw-space-5: 1.5rem;
+  --cw-space-6: 2rem;
+  --cw-space-7: 3rem;
+  --cw-space-8: 4.5rem;
+
+  --cw-radius: 8px;
+  --cw-radius-sm: 4px;
+  --cw-radius-pill: 999px;
+  --cw-touch-target: 2.75rem;
+  --cw-scrollbar-size: 10px;
+  --cw-landing-width: 72rem;
+  --cw-hero-width: 46rem;
+  --cw-cell-padding: 0.6rem;
+
+  /* Starlight's own knobs, set from the scales above. */
+  --sl-content-width: 46rem;
+  --sl-sidebar-width: 17rem;
+  --sl-text-h1: var(--cw-text-h1);
+  --sl-text-h2: var(--cw-text-h2);
+  --sl-text-h3: var(--cw-text-lede);
+  --sl-text-h4: var(--cw-text-body);
+  --sl-text-base: var(--cw-text-body);
+  --sl-shadow-sm: none;
+  --sl-shadow-md: none;
+  --sl-shadow-lg: none;
+  /* Geist and Geist Mono are self-hosted from @fontsource-variable (see
+     astro.config.mjs), so the site loads no fonts from other domains. */
+  --sl-font: "Geist Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sl-font-mono: "Geist Mono Variable", "SFMono-Regular", ui-monospace, Consolas, monospace;
+
+  /* Palette. */
+  --sl-color-white: #ededf0;
+  --sl-color-gray-1: #ededf0;
+  --sl-color-gray-2: #c7c7cc;
+  --sl-color-gray-3: #9b9ba3;
+  --sl-color-gray-4: #8e8e98;
+  --sl-color-gray-5: #3b3b42;
+  --sl-color-gray-6: #26262b;
+  --sl-color-black: #0a0a0a;
+  --sl-color-accent-low: color-mix(in srgb, var(--sl-color-accent) 16%, var(--sl-color-bg));
+  --sl-color-accent: var(--cw-accent-dark);
+  --sl-color-accent-high: color-mix(in srgb, var(--sl-color-accent) 72%, var(--sl-color-white));
+  --sl-color-text: #ededf0;
+  --sl-color-text-accent: var(--sl-color-accent);
+  --sl-color-bg: #0a0a0a;
+  --sl-color-bg-nav: #0a0a0a;
+  --sl-color-bg-sidebar: #0a0a0a;
+  --sl-color-bg-inline-code: #17171a;
+  --sl-color-hairline-light: #26262b;
+  --sl-color-hairline: #26262b;
+  --sl-color-hairline-shade: #17171a;
+
+  --cw-link-underline: color-mix(in srgb, var(--sl-color-accent) 45%, transparent);
+  --cw-quote-background: color-mix(in srgb, var(--sl-color-accent) 6%, transparent);
+  --cw-table-heading: color-mix(in srgb, var(--sl-color-gray-6) 40%, transparent);
+
+  /* Role aliases, so component rules name what a colour is for. */
+  --cw-surface: var(--sl-color-bg-inline-code);
+  --cw-line: var(--sl-color-hairline-light);
+  --cw-text: var(--sl-color-text);
+  --cw-text-2: var(--sl-color-gray-2);
+  --cw-text-muted: var(--sl-color-gray-3);
+  --cw-link: var(--sl-color-text-accent);
+
+  /* Caution panels (changelog breaking changes). */
+  --cw-caution-bg: #241417;
+  --cw-caution-line: #683039;
+  --cw-caution-text: #ffb3b8;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --sl-color-white: #0f1014;
+  --sl-color-gray-1: #15161a;
+  --sl-color-gray-2: #30313a;
+  --sl-color-gray-3: #5f606b;
+  --sl-color-gray-4: #666975;
+  --sl-color-gray-5: #d8dbe2;
+  --sl-color-gray-6: #eceef3;
+  --sl-color-black: #ffffff;
+  --sl-color-accent-low: color-mix(in srgb, var(--sl-color-accent) 16%, var(--sl-color-bg));
+  --sl-color-accent: var(--cw-accent-light);
+  --sl-color-accent-high: color-mix(in srgb, var(--sl-color-accent) 72%, var(--sl-color-white));
+  --sl-color-text: #17171a;
+  --sl-color-text-accent: var(--sl-color-accent);
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #ffffff;
+  --sl-color-bg-inline-code: #f4f5f8;
+  --sl-color-hairline-light: #d8dbe2;
+  --sl-color-hairline: #eceef3;
+  --sl-color-hairline-shade: #f4f5f8;
+
+  --cw-caution-bg: #fff1f1;
+  --cw-caution-line: #efb5bb;
+  --cw-caution-text: #8b2029;
+}

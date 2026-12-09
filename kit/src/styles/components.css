@@ -1,0 +1,152 @@
+/* Shared document index, pagination and release disclosures. */
+
+/* ------------------------------------------------------------------------
+   Index list: a page title and one line about it, the whole row a link.
+   Section index pages, the homepage and /tasks/ use it.
+   ------------------------------------------------------------------------ */
+.cw-index {
+  list-style: none;
+  margin: var(--cw-space-4) 0 0;
+  padding: 0;
+}
+
+.cw-index > li {
+  margin: 0;
+}
+
+.cw-index > li + li {
+  border-top: 1px solid var(--cw-line);
+}
+
+.cw-index a {
+  align-items: baseline;
+  color: var(--cw-text);
+  column-gap: var(--cw-space-5);
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  /* The row's text shares the left edge of the heading above it; the hover
+     surface extends one step past it on each side. */
+  margin-inline: calc(var(--cw-space-2) * -1);
+  padding: var(--cw-space-3) var(--cw-space-2);
+  text-decoration: none;
+}
+
+.cw-index a:hover,
+.cw-index a:focus-visible {
+  background: var(--cw-surface);
+}
+
+.cw-index a:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: -2px;
+}
+
+.cw-index-title {
+  font-size: var(--cw-text-body);
+  font-weight: 600;
+}
+
+.cw-index a:hover .cw-index-title,
+.cw-index a:focus-visible .cw-index-title {
+  color: var(--cw-link);
+}
+
+.cw-index-desc {
+  color: var(--cw-text-muted);
+  font-size: var(--cw-text-ui);
+  line-height: 1.5;
+}
+
+@media (max-width: 40rem) {
+  .cw-index a {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--cw-space-1);
+  }
+}
+
+/* ------------------------------------------------------------------------
+   Previous/Next pagination. Starlight's default title size sits above the
+   site scale and outweighs the page's own h2. Cap it at the h2 token.
+   The extra element in the selector outranks Starlight's
+   scoped rule regardless of stylesheet order.
+   ------------------------------------------------------------------------ */
+.pagination-links a .link-title {
+  font-size: var(--cw-text-h2);
+}
+
+.sl-markdown-content .cw-release {
+  border-inline-start: 0;
+  border-top: 1px solid var(--cw-line);
+  margin-top: 0;
+  padding-inline-start: 0;
+  scroll-margin-top: var(--cw-space-4);
+}
+
+.cw-release:first-of-type {
+  border-top: 0;
+}
+
+.cw-release > summary {
+  cursor: pointer;
+  padding: var(--cw-space-4) 0;
+  margin: 0;
+}
+
+.cw-release > summary::before {
+  color: var(--cw-link);
+  margin-inline: 0 var(--cw-space-2);
+}
+
+.cw-release > summary:focus-visible {
+  border-radius: var(--cw-radius-sm);
+  outline: 2px solid var(--cw-link);
+  outline-offset: var(--cw-space-1);
+}
+
+.cw-release-heading {
+  display: inline;
+  font-family: var(--sl-font-mono);
+  font-size: var(--cw-text-h2);
+}
+
+.cw-release-heading time {
+  color: var(--cw-text-muted);
+  display: inline-block;
+  font-size: var(--cw-text-sm);
+  font-weight: 400;
+  margin-inline-start: var(--cw-space-3);
+}
+
+.cw-release-latest {
+  background: var(--sl-color-accent);
+  border-radius: var(--cw-radius-pill);
+  color: var(--sl-color-black);
+  font-family: var(--sl-font);
+  font-size: var(--cw-text-xs);
+  font-weight: 500;
+  line-height: 1;
+  margin-inline-start: var(--cw-space-3);
+  padding: var(--cw-space-1) var(--cw-space-2);
+  vertical-align: middle;
+}
+
+.cw-release-body {
+  margin-top: 0;
+  padding-bottom: var(--cw-space-5);
+}
+
+.cw-breaking {
+  background: var(--cw-caution-bg);
+  border: 1px solid var(--cw-caution-line);
+  border-radius: var(--cw-radius);
+  margin-block: var(--cw-space-5);
+  padding: var(--cw-space-3) var(--cw-space-4);
+}
+
+.cw-breaking :is(h3, p, li) {
+  color: var(--cw-caution-text);
+}
+
+.sl-markdown-content .cw-breaking > :first-child {
+  margin-block-start: 0;
+}

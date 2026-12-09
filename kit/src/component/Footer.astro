@@ -1,0 +1,15 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import project from '../project.json';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+{hasSidebar && <Default><slot /></Default>}
+<footer class="cw-footer">
+  <nav class="cw-footer-nav" aria-label="Footer">
+    {project.licence && <a href={project.licence.href}>{project.licence.label}</a>}
+    <a href={project.repository}>GitHub</a>
+    <a href="https://constellation-works.com">constellation-works.com</a>
+  </nav>
+</footer>
