@@ -3,7 +3,7 @@ title: Project sites — Design
 owner: claude
 created_date: 2026-12-08
 updated_date: 2026-12-08
-status: Draft
+status: Accepted
 feature: project-sites
 doc_role: design
 type: design
@@ -131,20 +131,24 @@ reader can follow or what is current: links, the active page, focus, the primary
 It is two values, one per theme, each at least 4.5:1 against that theme's background and
 surface.
 
-Proposed accents:
+The accents:
 
 | Site | Accent | Dark | Light | From |
 |---|---|---|---|---|
 | Orbit (today) | Blue | `#6E9FFF` | `#2F67D8` | Its site. |
 | canon | Amber | `#FCA311` (8.9:1) | `#8F5600` (5.5:1) | Its logo's amber, darkened for the light theme. |
-| scribe | Teal | `#4FD1C5` (9.6:1) | `#0B6E66` (5.6:1) | Its logo's deep blue, moved toward green to stay clear of Orbit's blue. |
-| formation | Violet | `#B197FC` (7.4:1) | `#6741D9` (5.8:1) | Chosen, not taken from its logo. |
+| scribe | Teal | `#4FD1C5` (9.6:1) | `#0B6E66` (5.6:1) | Its logo's deep blue, moved toward green to stay clear of Orbit's blue; its logo is redrawn to match. |
+| formation | Violet | `#B197FC` (7.4:1) | `#6741D9` (5.8:1) | Chosen; its logo is redrawn to match. |
 
 The logos do not give three accents by themselves. Canon's and formation's logos use the
 same amber on the same navy. Scribe's gold is five degrees of hue from that amber, and its
 other colour is a blue fifteen degrees from Orbit's. So scribe's accent leans on its blue
-and formation's is picked from outside its logo. Formation's logo and accent will not
-match until its logo is redrawn, which is the owner's call.
+and formation's is picked from outside its logo.
+
+Scribe's and formation's logos are redrawn in their accents, by their own projects. The
+mark takes the dark-theme value (`#4FD1C5` for scribe, `#B197FC` for formation), as
+canon's logo carries its amber `#FCA311`. The light-theme value (`#0B6E66`, `#6741D9`) is
+for links and text on a light background, not for the logo.
 
 Orbit's site reserves amber for the breaking-changes panel of a changelog. With amber as
 canon's accent, the kit marks that panel in red on every site, so a colour still means one
@@ -198,8 +202,9 @@ checkout and serve the output.
 2. **Canon published.** The publish workflow. Needs the owner's Pages project and
    subdomain, and canon's first release.
 3. **Scribe.** First, in scribe: `type` and `summary` on its guide, the contributor
-   sections moved out of the guide, and the tracker ids out of its changelog.
-4. **Formation.**
+   sections moved out of the guide, the tracker ids out of its changelog, and its logo
+   redrawn in teal.
+4. **Formation.** First, in formation: its logo redrawn in violet.
 5. **The main site links the three sites** where it links GitHub today.
 
 ## 8. Limits and what was not checked

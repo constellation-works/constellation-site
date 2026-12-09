@@ -3,9 +3,9 @@ title: Project sites — Overview
 owner: claude
 created_date: 2026-12-08
 updated_date: 2026-12-08
-status: Draft
+status: Accepted
 stage: designing
-next: The owner settles the six open points in section 4; then stage 1, the kit and canon's site built locally
+next: Build stage 1, the kit and canon's site built locally; its task is filed and awaits approval
 feature: project-sites
 doc_role: overview
 type: design
@@ -55,33 +55,27 @@ What was observed while designing:
 | **Build ref** | The release tag a site is built from. A site describes what a reader can install, not the integration branch. |
 | **Guard** | The build step that refuses to publish a page carrying a private tracker id or a broken link. |
 
-## 4. Points for the owner
+## 4. Points the owner settled
 
-**Settled.** The owner decided the look on 2026-12-08: every site shares one layout, and
-each project has its own accent colour, logo and favicon.
+The owner approved this design on 2026-12-08, with these points as recommended. The
+reasons are in [4_decisions.md](4_decisions.md).
 
-Six points are open. Each has one recommendation. The reasons are in
-[4_decisions.md](4_decisions.md).
-
-1. **Where the kit lives.** Recommended: this repository, under `kit/`. It already owns
-   constellation-works.com and already holds the Cloudflare credentials. The alternatives
-   are a new repository, or the shared-crates repository.
-2. **Each project's accent.** Recommended: amber for canon, teal for scribe, violet for
-   formation. The logos alone do not give three colours: canon's and formation's use the
-   same amber, and scribe's gold sits five degrees of hue from it.
-3. **Cloudflare and DNS, which only the owner can do.** Recommended: one Pages project per
-   site, named `<project>-site`, each with its subdomain attached as a custom domain. The
-   existing deploy token must be allowed to deploy to the new projects.
-4. **How a site is published.** Recommended: by one command at release time, run by whoever
-   cuts the release. Publishing automatically on every release needs a credential that lets
-   one repository start a workflow in another, and is left out until the manual step is
+1. **Where the kit lives.** This repository, under `kit/`.
+2. **The look.** Every site shares one layout. Each project has its own accent colour, logo
+   and favicon: amber for canon, teal for scribe, violet for formation. Scribe's and
+   formation's logos are redrawn in their accents.
+3. **Cloudflare and DNS.** One Pages project per site, named `<project>-site`, each with
+   its subdomain attached as a custom domain. Creating them, and allowing the existing
+   deploy token to deploy to them, is the owner's to do.
+4. **How a site is published.** By one command at release time, run by whoever cuts the
+   release. Publishing automatically on every release is left out until the manual step is
    felt as a cost.
-5. **What a site must not publish.** Recommended: only the docs a declaration names, plus
-   the README-derived home page and the changelog. Design docs, runbooks, standards and
-   architecture pages are never published. The build fails on a private tracker id. Scribe's
-   changelog has them on 26 lines today and is cleaned at its source.
-6. **Orbit's own site.** Recommended: leave it as it is for now. Revisit moving its look onto
-   the kit once three sites run on it.
+5. **What a site must not publish.** Only the docs a declaration names, plus the
+   README-derived home page and the changelog. Design docs, runbooks, standards and
+   architecture pages are never published. The build fails on a private tracker id.
+   Scribe's changelog has them on 26 lines today and is cleaned at its source.
+6. **Orbit's own site.** Left as it is. Moving its look onto the kit is revisited once
+   three sites run on the kit.
 
 ## 5. At a glance
 
