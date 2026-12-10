@@ -12,7 +12,7 @@ updated_date: 2026-12-10
 | Path | Holds |
 |---|---|
 | `website/` | The site build (`build.py` and its `build_*.py` modules, `analytics_page/`), `public/` (the deployed output), `wrangler.toml` and the project-site `kit/` |
-| `operations/` | Scripts run on the Orbit owner host: the analytics snapshot and the crew-ranking generator |
+| `operations/` | Operational scripts: the analytics snapshot and the crew-ranking generator, run on the Orbit owner host, and `make cleanup-branches` |
 | `data/` | Committed inputs: `analytics/<date>/` snapshots, `crew-rankings/<date>/` frozen boards and `notes/<slug>/` notes |
 | `tests/` | The unittest suite (`make test`) |
 | `docs/` | These docs and the feature designs |
