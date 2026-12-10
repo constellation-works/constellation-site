@@ -15,7 +15,7 @@ tags: [project-sites]
 
 ## 1. The kit
 
-The kit is one Astro and Starlight project in `kit/`, the stack Orbit's site already uses.
+The kit is one Astro and Starlight project in `website/kit/`, the stack Orbit's site already uses.
 It holds three things:
 
 | Part | Holds |
@@ -189,7 +189,7 @@ README on its integration branch names a version newer than its latest release, 
 built from the branch would document commands a reader cannot install. Canon has no
 release yet, so its site waits for its first.
 
-**Pull requests here.** A change under `kit/` builds every registered project at its latest
+**Pull requests here.** A change under `website/kit/` builds every registered project at its latest
 release, the way a change to a note builds the notes today.
 
 **Preview.** From a checkout of this repository, run the build against a local project

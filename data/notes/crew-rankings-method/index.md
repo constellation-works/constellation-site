@@ -178,7 +178,7 @@ repository, and the note publishes the boards as CSVs.
 - **No cost column.** Several providers don't report dollars per run, and the plans here are
   flat-rate subscriptions, so per-task cost can't be compared fairly.
 
-The script that builds each note is `scripts/crew_rankings.py` in the site's repository.
+The script that builds each note is `operations/crew_rankings.py` in the site's repository.
 The first notes in the series, [Crew rankings by tier](../crew-rankings-2026-11-03/) and
 [the 2026-11-08 rankings](../crew-rankings-2026-11-08/), used earlier versions of this
 method, with a 7-day window and an award score that pooled crews by model.

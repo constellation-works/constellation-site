@@ -17,7 +17,7 @@ from .common import (
 )
 
 def asset(root, name):
-    digest = hashlib.sha256((root / "public" / "assets" / name).read_bytes()).hexdigest()
+    digest = hashlib.sha256((root / "website" / "public" / "assets" / name).read_bytes()).hexdigest()
     return f"/assets/{name}?v={digest[:10]}"
 
 

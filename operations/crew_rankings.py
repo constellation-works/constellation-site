@@ -10,14 +10,14 @@ window. The settled reviewer board is the 30 days before that.
 It writes:
 
 - data/crew-rankings/<date>/scorecards.json: the frozen input, projected exactly
-  as scripts/analytics_snapshot.py projects the Ranking page's scorecards.json
+  as operations/analytics_snapshot.py projects the Ranking page's scorecards.json
   (gap rows dropped, crew, model and recorded effort per row), so the note's
   Crews by role section is drawn by the page's own renderer
   (build.render_crews_by_role) from this directory;
 - data/crew-rankings/<date>/rank.json: the settled model rank for the note's date,
   projected as the analytics snapshot projects rank.json. The MVP is read from it;
 - data/crew-rankings/<date>/facts.json: the windows, the MVP band and the writer;
-- notes/crew-rankings-<date>/: a draft index.md and the CSVs it publishes
+- data/notes/crew-rankings-<date>/: a draft index.md and the CSVs it publishes
   (all-tiers.csv, by-tier.csv, reviewers.csv, pilots.csv).
 
 On the first Monday UTC each month the weekly note awards the MVP. Other weeks publish
@@ -31,16 +31,16 @@ fallback crew writes it.
 
 The band's first model, in Orbit's own band order (cheapest first), writes the
 victory address, through its crew with the most implemented tasks in the window.
-The crew boards stay in the note for the record and earn nothing. build.py
+The crew boards stay in the note for the record and earn nothing. website/build.py
 refuses to publish a note while the placeholder remains.
 
 Usage, on the Orbit owner host:
 
-    python3 scripts/crew_rankings.py [<date>] [--workspace orbit]
+    python3 operations/crew_rankings.py [<date>] [--workspace orbit]
         # <date> is YYYY-MM-DD, default today (UTC)
-    python3 scripts/crew_rankings.py <date> --from data/crew-rankings/<date>
+    python3 operations/crew_rankings.py <date> --from data/crew-rankings/<date>
         # regenerate from the frozen scorecards.json and rank.json, without calling orbit
-    python3 scripts/crew_rankings.py <date> --writer-only [--crews a,b,...]
+    python3 operations/crew_rankings.py <date> --writer-only [--crews a,b,...]
         # print only the writer JSON (the MVP band's writer); write no files
 
 --force overwrites an existing note's index.md (the writer's address is lost).
@@ -54,7 +54,7 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "operations"))
 from ranking_cadence import award_period
 import analytics_snapshot as snap  # noqa: E402  (shared scorecard and rank projection)
 
@@ -337,7 +337,7 @@ def main():
     ap.add_argument("date", nargs="?", help="the note's date, YYYY-MM-DD (default today, UTC)")
     ap.add_argument("--workspace", default="orbit")
     ap.add_argument("--from", dest="source", help="read a frozen data/crew-rankings/<date>/ instead of orbit")
-    ap.add_argument("--notes-dir", default=str(ROOT / "notes"))
+    ap.add_argument("--notes-dir", default=str(ROOT / "data" / "notes"))
     ap.add_argument("--data-dir", default=str(ROOT / "data" / "crew-rankings"))
     ap.add_argument("--fallback-crew", default="opus",
                     help="crew that writes the note when no MVP is named, or the MVP's crew is not configured (default opus)")

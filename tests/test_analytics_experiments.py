@@ -8,9 +8,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import site_paths  # noqa: F401  (puts website/ and the repo root on sys.path)
 import build
 import build_common
 import build_experiments
+
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -261,7 +263,7 @@ class ExperimentsPageTest(unittest.TestCase):
         self.assertEqual(len(re.findall(r"\shidden[\s>]", doc)), len(concluded) + 1)
         self.assertIn('<script src="/assets/analytics.js?v=', doc)
         self.assertIn('href="/assets/analytics.css?v=', doc)
-        script = (build.ROOT / "public" / "assets" / "analytics.js").read_text()
+        script = (build.ROOT / "website" / "public" / "assets" / "analytics.js").read_text()
         self.assertNotIn("fetch(", script)
         # Each card reports the arms, tasks and the same clear-signal counts as its section.
         for experiment, anchor in zip(concluded, sections):
@@ -444,7 +446,7 @@ class ExperimentsPageTest(unittest.TestCase):
         SCRATCH.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=SCRATCH) as temp:
             root = Path(temp)
-            shutil.copytree(ROOT / "public" / "assets", root / "public" / "assets")
+            shutil.copytree(ROOT / "website" / "public" / "assets", root / "website" / "public" / "assets")
             for day in ("2026-11-07", "2026-11-08"):
                 directory = root / "data" / "analytics" / day
                 directory.mkdir(parents=True)
@@ -455,7 +457,7 @@ class ExperimentsPageTest(unittest.TestCase):
             with patch.object(build, "ROOT", root), patch.object(build_common, "ROOT", root), \
                     patch.object(build_experiments, "ROOT", root):
                 build.build_experiments()
-                output = root / "public" / "analytics" / "experiments" / "index.html"
+                output = root / "website" / "public" / "analytics" / "experiments" / "index.html"
                 self.assertIn("Experiment from 2026-11-08", output.read_text())
                 self.assertNotIn("Experiment from 2026-11-07", output.read_text())
                 latest = directory / "experiments.json"

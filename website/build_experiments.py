@@ -711,7 +711,7 @@ def build_experiments(root=None):
         sys.exit("build.py: no data/analytics/<YYYY-MM-DD>/ snapshot to render")
     data = _load_experiments(directory)
     rendered = render_experiments_page(data, directory.name, root=base_root)
-    dest = base_root / "public" / "analytics" / "experiments"
+    dest = base_root / "website" / "public" / "analytics" / "experiments"
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)

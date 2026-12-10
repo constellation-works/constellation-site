@@ -10,9 +10,11 @@ import subprocess
 import tempfile
 import unittest
 
+import site_paths  # noqa: F401  (puts website/ and the repo root on sys.path)
+
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("site_build", ROOT / "build.py")
+spec = importlib.util.spec_from_file_location("site_build", ROOT / "website" / "build.py")
 build = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build)
 
@@ -411,10 +413,10 @@ class RankingPageTest(unittest.TestCase):
             "data/analytics/2026-11-08/reliability.json",
         )
         existing_inputs = (
-            "public/index.html",
-            "notes/example/index.md",
-            "build.py",
-            "wrangler.toml",
+            "website/public/index.html",
+            "data/notes/example/index.md",
+            "website/build.py",
+            "website/wrangler.toml",
             ".github/workflows/website.yml",
             ".github/requirements/website.txt",
         )
@@ -808,7 +810,7 @@ class RankingPageTest(unittest.TestCase):
         self.assertEqual(ranking.count('aria-current="page"'), 1)
 
     def test_nav_reads_notes_ranking_analytics_orbit_github(self):
-        index = (ROOT / "public" / "index.html").read_text(encoding="utf-8")
+        index = (ROOT / "website" / "public" / "index.html").read_text(encoding="utf-8")
         for source in (build.HEADER, build.analytics_page.HEADER, index):
             nav = re.search(r"<nav>(.*?)</nav>", source, re.S).group(1)
             labels = re.findall(r"<a [^>]*>([^<]+)</a>", nav)
@@ -1356,7 +1358,7 @@ class RankingPageTest(unittest.TestCase):
         # ORB-23658: between 561px and desktop the Overall table squeezed its Model
         # column to a few letters. Every ranking board now collapses on its own box
         # (a container query), at a width measured to keep names on one line.
-        css = (ROOT / "public" / "assets" / "analytics-ranking.css").read_text(encoding="utf-8")
+        css = (ROOT / "website" / "public" / "assets" / "analytics-ranking.css").read_text(encoding="utf-8")
         self.assertIn(".ranking-page .role-group, .crews-by-role { container: ranking / inline-size; }", css)
         blocks = {
             int(width): body
@@ -1384,7 +1386,7 @@ class RankingPageTest(unittest.TestCase):
         self.assertIn('class="model-board"', doc)
 
     def test_old_agents_urls_redirect_to_ranking(self):
-        rules = (ROOT / "public" / "_redirects").read_text(encoding="utf-8").splitlines()
+        rules = (ROOT / "website" / "public" / "_redirects").read_text(encoding="utf-8").splitlines()
         for line in ("/analytics/agents /ranking/ 301", "/analytics/agents/ /ranking/ 301",
                      "/analytics/agents/* /ranking/ 301"):
             self.assertIn(line, rules)
@@ -1393,7 +1395,7 @@ class RankingPageTest(unittest.TestCase):
         env = os.environ.copy()
         env["UV_CACHE_DIR"] = str(ROOT / ".orbit" / "tmp" / "uv-cache")
         proc = subprocess.run(
-            ["uv", "run", "--with", "markdown==3.8.2", "python3", "build.py"],
+            ["uv", "run", "--with", "markdown==3.8.2", "python3", "website/build.py"],
             cwd=ROOT,
             env=env,
             check=True,
@@ -1402,16 +1404,16 @@ class RankingPageTest(unittest.TestCase):
         )
         directory = build.latest_analytics_dir()
         self.assertIn(f"from {directory.name}", proc.stdout)
-        page = (ROOT / "public" / "ranking" / "index.html").read_text(encoding="utf-8")
+        page = (ROOT / "website" / "public" / "ranking" / "index.html").read_text(encoding="utf-8")
         self.assertIn(f'Snapshot <time datetime="{directory.name}">{directory.name}</time>', page)
         for label in ("Overall", "Implementers", "Reviewers", "Pilots"):
             self.assertIn(f'data-tab="{label.lower()}"', page)
         self.assert_one_role_navigation(page[page.index('<article class="analytics ranking-page">'):page.index("</article>")])
         # No archive: the old agents pages are gone and redirected.
-        self.assertFalse((ROOT / "public" / "analytics" / "agents").exists())
-        self.assertFalse(any((ROOT / "public" / "ranking").glob("*/")))
+        self.assertFalse((ROOT / "website" / "public" / "analytics" / "agents").exists())
+        self.assertFalse(any((ROOT / "website" / "public" / "ranking").glob("*/")))
         ignored = subprocess.run(
-            ["git", "check-ignore", "-q", "public/ranking/index.html"],
+            ["git", "check-ignore", "-q", "website/public/ranking/index.html"],
             cwd=ROOT,
         )
         self.assertEqual(ignored.returncode, 0)

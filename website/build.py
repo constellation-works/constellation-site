@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Build the Notes section and the public analytics pages.
 
-Each note is a directory under notes/ holding index.md (front matter plus Markdown)
+Each note is a directory under data/notes/ holding index.md (front matter plus Markdown)
 and any files the note links to (data, images). Output is a page per note, a
-/notes/ index and an Atom feed. public/notes/ is generated: do not edit or commit it.
+/notes/ index and an Atom feed. website/public/notes/ is generated: do not edit or commit it.
 
 /ranking/ is rendered from the newest data/analytics/<YYYY-MM-DD>/ snapshot only (its
 scorecards.json, and rank.json when the snapshot has one); it has no archive. It replaced
-/analytics/agents/, whose URLs public/_redirects sends to /ranking/.
+/analytics/agents/, whose URLs website/public/_redirects sends to /ranking/.
 /analytics/metrics/ is rendered from the newest data/analytics/<YYYY-MM-DD>/metrics.json
-via the analytics_page package. public/analytics/ and public/ranking/ are generated too: do not
+via the analytics_page package. website/public/analytics/ and website/public/ranking/ are generated too: do not
 edit or commit them.
 /analytics/reliability/ uses the newest snapshot's reliability.json aggregates.
 /analytics/experiments/ uses the newest snapshot's concluded experiments.json entries.
@@ -35,7 +35,7 @@ Front matter is `key: value` lines between `---` fences:
 
 Author, created and updated dates and tags are shown under the page title.
 
-A weekly crew-ranking note (scripts/crew_rankings.py) carries two markers in its body:
+A weekly crew-ranking note (operations/crew_rankings.py) carries two markers in its body:
 
 - `<!-- crews-by-role: data/crew-rankings/<YYYY-MM-DD> -->` on its own line is replaced by
   the /ranking/ page's Crews by role component, every role stacked, rendered by the same
@@ -46,7 +46,7 @@ A weekly crew-ranking note (scripts/crew_rankings.py) carries two markers in its
 Drafts are skipped unless --drafts is passed, so merging a draft never publishes it.
 With --drafts they build marked as drafts and noindex, for local review.
 
-Usage:  python3 build.py [--drafts]     (needs `markdown`; see README.md)
+Usage:  python3 website/build.py [--drafts]     (needs `markdown`; see README.md)
 """
 
 import argparse
@@ -56,6 +56,10 @@ import json
 import pathlib
 import shutil
 import sys
+
+# The entry point runs from website/; the repo root makes operations/ importable.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+
 import analytics_page
 import markdown
 from build_common import ROOT, SITE, asset, HEADER, FOOTER, header_html, page, DATE_DIR, GAP_CREWS, RANK_NON_CREW, GAP_MODELS, latest_analytics_dir, gap_identity, as_number, fmt_num, fmt_count, plural, lower_first, join_words, render_window, friendly_window, _analytics_base, UTC_STAMP
@@ -150,7 +154,7 @@ def build_analytics_index(root=None):
     directory = latest_analytics_dir(base_root)
     if directory is None:
         sys.exit("build.py: no analytics snapshot to render")
-    dest = base_root / "public" / "analytics"
+    dest = base_root / "website" / "public" / "analytics"
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "index.html").write_text(render_analytics_index(directory), encoding="utf-8")
     print(f"built analytics index -> {dest} from {directory.name}")

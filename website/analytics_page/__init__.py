@@ -4,7 +4,7 @@ The page is static HTML. Charts are inline SVG computed here. Nothing in the
 output calls an Orbit host. Every measured figure is a span with data-format
 and data-field so a test can recompute it from metrics.json.
 
-build.py calls build() after the notes build. public/analytics/ is generated.
+website/build.py calls build() after the notes build. website/public/analytics/ is generated.
 """
 
 import datetime

@@ -11,7 +11,7 @@ import tempfile
 import unittest
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "notes/failed-agent-runs/measure.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "data/notes/failed-agent-runs/measure.py"
 spec = importlib.util.spec_from_file_location("failed_run_measure", SCRIPT)
 measure = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(measure)

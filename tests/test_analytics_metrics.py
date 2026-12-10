@@ -7,7 +7,9 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 
+import site_paths  # noqa: F401  (puts website/ and the repo root on sys.path)
 import analytics_page
+
 
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN = (
@@ -528,7 +530,7 @@ class MetricsPageTest(unittest.TestCase):
         scripts = re.findall(r'<script[^>]*src="([^"]+)"', self.html)
         self.assertTrue(scripts)
         self.assertTrue(all("theme" in src or "analytics.js" in src for src in scripts))
-        script = (ROOT / "public" / "assets" / "analytics.js").read_text(encoding="utf-8")
+        script = (ROOT / "website" / "public" / "assets" / "analytics.js").read_text(encoding="utf-8")
         for pattern in (r"fetch\s*\(", "XMLHttpRequest", "/api/", "localhost"):
             self.assertIsNone(re.search(pattern, script), pattern)
         problems = []
@@ -553,7 +555,7 @@ class MetricsPageTest(unittest.TestCase):
 
     def test_build_writes_the_newest_snapshot_page(self):
         analytics_page.build(ROOT)
-        page = ROOT / "public" / "analytics" / "metrics" / "index.html"
+        page = ROOT / "website" / "public" / "analytics" / "metrics" / "index.html"
         self.assertTrue(page.is_file())
         text = page.read_text(encoding="utf-8")
         self.assertIn(self.metrics["durations"]["window"]["since"], text)
@@ -587,7 +589,7 @@ class MetricsPageTest(unittest.TestCase):
         # The "other" crew row lists every pooled crew name in its row header. In the
         # stacked layout that header must wrap inside the column (it overflowed to 590px
         # at 375px when it did not), and the figures beside it must wrap too.
-        css = (ROOT / "public" / "assets" / "analytics.css").read_text(encoding="utf-8")
+        css = (ROOT / "website" / "public" / "assets" / "analytics.css").read_text(encoding="utf-8")
         phone = [
             block
             for block in re.findall(r"@media \(max-width: 560px\) \{(.*?)\n\}", css, re.S)
