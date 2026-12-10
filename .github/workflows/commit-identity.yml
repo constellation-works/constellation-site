@@ -1,0 +1,51 @@
+name: commit-identity
+
+# Refuses a pull request whose commits carry a GitHub account's noreply identity
+# other than the owner's. GitHub resolves `<login>@users.noreply.github.com` to
+# the account `<login>`, and a squash merge turns every commit author into a
+# `Co-authored-by` trailer, so a tool that commits as `dot` or `codex` credits a
+# stranger's account on main. Orbit's identities (`*.invalid`, `*.local`) and
+# ordinary email addresses resolve to no stranger and pass.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions: {}
+
+jobs:
+  identity:
+    name: Commit identity
+    runs-on: ubuntu-latest
+    # Reads no secrets and runs no repository code: no checkout, only the gh CLI.
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      # The owner's own noreply identity; the only one allowed.
+      OWNER_NOREPLY: 33708658+danieljhkim@users.noreply.github.com
+    steps:
+      - name: Check commit authors, committers and co-author trailers
+        shell: bash
+        run: |
+          set -euo pipefail
+          identities="$(gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/commits" \
+            --jq '.[] | .sha[0:7] as $s
+              | ($s + " author " + .commit.author.email),
+                ($s + " committer " + .commit.committer.email),
+                (.commit.message | [scan("(?im)^co-authored-by:.*<([^>]+)>")[0]][]
+                  | $s + " co-author " + .)')"
+          bad=0
+          while read -r sha role email; do
+            [[ -n "${email:-}" ]] || continue
+            lower="${email,,}"
+            if [[ "$lower" == *@users.noreply.github.com && "$lower" != "${OWNER_NOREPLY,,}" ]]; then
+              echo "::error::$sha $role $email resolves to another GitHub account; commit with the owner's or Orbit's identity"
+              bad=1
+            fi
+          done <<< "$identities"
+          exit "$bad"
