@@ -15,13 +15,13 @@ This repository builds [constellation-works.com](https://constellation-works.com
 ## Highlights
 
 - **Notes:** research and operating write-ups, published only when their front matter says so.
-- **Ranking:** crew and model boards for the last 30 days, frozen weekly into Crew Ranking notes.
+- **Ranking:** crew and model boards for the last 30 days, frozen weekly into Crew Ranking notes. A crew is a model, an effort level and a provider CLI working together.
 - **Analytics:** metrics, reliability and experiment pages, each with a monthly archive.
 - **No runtime calls:** every page is generated at build time from committed data.
 
 ## Quick start
 
-Prerequisites: Python 3 and [uv](https://docs.astral.sh/uv/); Node.js 22 only for the project-site kit.
+Prerequisites: Python 3 and [uv](https://docs.astral.sh/uv/); Node.js 22.23.4 or newer only for the project-site kit.
 
 ```sh
 git clone https://github.com/constellation-works/constellation-site.git
@@ -34,12 +34,17 @@ Open <http://localhost:8000/>. `make test` runs the suite and `make help` lists 
 
 ## Learn more
 
-- [Development](docs/development.md): the repository layout, the build, local preview and deploy.
-- [Notes](docs/notes.md): how a note is approved and published, and how Crew Ranking notes are generated.
-- [Ranking page](docs/ranking.md): what each `/ranking/` tab shows and where its data comes from.
-- [Analytics pages](docs/analytics.md): the metrics, reliability and experiments pages and their archives.
-- [Project-site kit](docs/project-sites.md): building a project's documentation site locally.
-- [Feature designs](docs/design/): the designs behind larger features.
+Find the guide by what you want to do.
+
+| If you want to | Read |
+|---|---|
+| Write, approve or publish a note, or see how Crew Ranking notes are generated | [Notes](docs/notes.md) |
+| Understand a number or board on the `/ranking/` page, and where its data comes from | [Ranking page](docs/ranking.md) |
+| Understand a number on the metrics, reliability or experiments pages, or find their monthly archives | [Analytics pages](docs/analytics.md) |
+| Change the site, preview it locally or deploy it, or find where a file lives and how the build works | [Development](docs/development.md) |
+| Build and preview a project's documentation site locally | [Project-site kit](docs/project-sites.md) |
+| Publish a project's documentation site | [Development: Project sites](docs/development.md#project-sites) |
+| Read the designs behind larger features | [Feature designs](docs/design/) |
 
 ## Contributing
 
