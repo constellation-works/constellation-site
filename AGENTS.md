@@ -4,8 +4,8 @@ This repository builds the static site for constellation-works.com. `CLAUDE.md` 
 
 ## Rules
 
-- Follow [README.md#constellation-site](README.md#constellation-site) for repository scope and generated brand assets.
-- Follow [README.md#notes](README.md#notes) for note approval and publication.
+- Follow [docs/development.md](docs/development.md#layout) for repository layout and generated brand assets.
+- Follow [docs/notes.md](docs/notes.md) for note approval and publication.
 
 ## Branching
 
@@ -17,7 +17,7 @@ This repository builds the static site for constellation-works.com. `CLAUDE.md` 
 
 ## Code
 
-- Follow [README.md#local-preview](README.md#local-preview) to preview the site and [README.md#deploy](README.md#deploy) for production deployment details.
+- Follow [docs/development.md#local-preview](docs/development.md#local-preview) to preview the site and [docs/development.md#deploy](docs/development.md#deploy) for production deployment details.
 
 ## Tests
 
