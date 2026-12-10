@@ -49,7 +49,7 @@ What was observed while designing:
 
 | Term | Meaning |
 |---|---|
-| **Kit** | The one site project, in `kit/` here: the look, the page chrome, and the build that turns a project checkout into pages. |
+| **Kit** | The one site project, in `website/kit/` here: the look, the page chrome, and the build that turns a project checkout into pages. |
 | **Declaration** | `site.toml` at a project's root: its domain, its logo, its accent colour, and the ordered list of docs to publish. |
 | **Published doc** | A doc the declaration names. Nothing else in the repository becomes a page. |
 | **Build ref** | The release tag a site is built from. A site describes what a reader can install, not the integration branch. |
@@ -60,7 +60,7 @@ What was observed while designing:
 The owner approved this design on 2026-12-08, with these points as recommended. The
 reasons are in [4_decisions.md](4_decisions.md).
 
-1. **Where the kit lives.** This repository, under `kit/`.
+1. **Where the kit lives.** This repository, under `website/kit/`.
 2. **The look.** Every site shares one layout. Each project has its own accent colour, logo
    and favicon: amber for canon, teal for scribe, violet for formation. Scribe's and
    formation's logos are redrawn in their accents.
@@ -82,7 +82,7 @@ reasons are in [4_decisions.md](4_decisions.md).
 ```text
 project repo, at a release tag             this repository
 ┌──────────────────────────┐               ┌───────────────────────────────┐
-│ README.md                │               │ kit/                          │
+│ README.md                │               │ website/kit/                  │
 │ CHANGELOG.md             │   checkout    │   look, chrome, page build    │
 │ docs/usage.md  ...       │ ────────────▶ │   guard                       │
 │ site.toml (declaration)  │               │ publish workflow              │

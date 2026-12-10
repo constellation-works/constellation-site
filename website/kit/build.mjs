@@ -104,7 +104,7 @@ function stageProject(root, checkout) {
   const name = declaration.domain.toLowerCase().split('.')[0];
   const projects = toml(readFileSync(path.join(kit, 'projects.toml'), 'utf8'));
   const repository = projects[name]?.repository;
-  if (!repository) fail('site.toml', 1, `no repository registered in kit/projects.toml for "${name}"`);
+  if (!repository) fail('site.toml', 1, `no repository registered in website/kit/projects.toml for "${name}"`);
 
   const readmeSource = requiredFile(checkout, 'README.md').toString('utf8');
   const home = readme(readmeSource);
@@ -201,7 +201,7 @@ function main() {
   const { positionals, values } = parseArgs({
     allowPositionals: true, options: { ref: { type: 'string' } },
   });
-  if (positionals.length !== 2) throw new Error('Usage: node kit/build.mjs <project-checkout> <output-directory> [--ref <git-ref>]');
+  if (positionals.length !== 2) throw new Error('Usage: node website/kit/build.mjs <project-checkout> <output-directory> [--ref <git-ref>]');
   const project = realpathSync(positionals[0]);
   const output = path.resolve(positionals[1]);
   const assertEmptyOutput = () => {

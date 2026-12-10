@@ -10,9 +10,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import site_paths  # noqa: F401  (puts website/ and the repo root on sys.path)
 import build
 import build_common
 import build_reliability
+
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -140,7 +142,7 @@ class ReliabilityTests(unittest.TestCase):
         SCRATCH.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=SCRATCH) as temporary:
             root = Path(temporary)
-            shutil.copytree(ROOT / "public" / "assets", root / "public" / "assets")
+            shutil.copytree(ROOT / "website" / "public" / "assets", root / "website" / "public" / "assets")
             for day in ("2026-11-07", "2026-11-08"):
                 directory = root / "data" / "analytics" / day
                 directory.mkdir(parents=True)
@@ -152,7 +154,7 @@ class ReliabilityTests(unittest.TestCase):
             with patch.object(build, "ROOT", root), patch.object(build_common, "ROOT", root), \
                     patch.object(build_reliability, "ROOT", root):
                 build.build_reliability()
-                document = (root / "public" / "analytics" / "reliability" / "index.html").read_text()
+                document = (root / "website" / "public" / "analytics" / "reliability" / "index.html").read_text()
                 self.assertIn("Snapshot 2026-11-08", document)
                 self.assertIn("80.00%", document)
                 self.assertNotIn("70.00%", document)
@@ -350,7 +352,7 @@ class ReliabilityTests(unittest.TestCase):
         linked = re.findall(r'href="(/assets/[^"]+\.css)(?:\?[^"]*)?"', document)
         self.assertTrue(linked)
         for href in linked:
-            css = (ROOT / "public" / href.split("?")[0].lstrip("/")).read_text()
+            css = (ROOT / "website" / "public" / href.split("?")[0].lstrip("/")).read_text()
             for match in re.finditer(r"([^{}]+)\{([^{}]*)\}", css):
                 selectors, declarations = match.group(1), match.group(2)
                 if not re.search(r"\.value(?![-\w])", selectors):

@@ -325,7 +325,7 @@ def build(root):
     root = pathlib.Path(root)
     base = root / "data" / "analytics"
     day, metrics = newest_metrics(root)
-    dest = root / "public" / "analytics" / "metrics"
+    dest = root / "website" / "public" / "analytics" / "metrics"
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)

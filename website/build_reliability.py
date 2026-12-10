@@ -520,7 +520,7 @@ def build_reliability(root=None):
         sys.exit("build.py: no data/analytics/<YYYY-MM-DD>/ snapshot to render")
     data = _load_reliability(directory)
     rendered = render_reliability_page(data, directory.name, root=base_root)
-    dest = base_root / "public" / "analytics" / "reliability"
+    dest = base_root / "website" / "public" / "analytics" / "reliability"
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)

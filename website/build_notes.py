@@ -7,13 +7,13 @@ import shutil
 import sys
 import analytics_page
 import markdown
-from scripts.ranking_cadence import award_period
+from operations.ranking_cadence import award_period
 from build_common import ROOT, SITE, page
 
 
-SRC = ROOT / "notes"
+SRC = ROOT / "data" / "notes"
 
-OUT = ROOT / "public" / "notes"
+OUT = ROOT / "website" / "public" / "notes"
 
 FIELDS = {"title", "summary", "status", "date", "updated", "image", "author", "tags"}
 

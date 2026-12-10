@@ -5,8 +5,10 @@ import re
 import unittest
 from pathlib import Path
 
+import site_paths  # noqa: F401  (puts website/ and the repo root on sys.path)
 import analytics_page
 import build
+
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,7 +66,7 @@ class AnalyticsDisclosureTests(unittest.TestCase):
         self.assertTrue(rendered.startswith('<section class="metric-board" id="completed" aria-labelledby="completed-title">'))
 
     def test_disclosure_css_uses_theme_tokens_focus_and_bounded_phone_scrolling(self):
-        css = (ROOT / "public" / "assets" / "notes.css").read_text(encoding="utf-8")
+        css = (ROOT / "website" / "public" / "assets" / "notes.css").read_text(encoding="utf-8")
         self.assertIn("--link: #2F67D8", css)
         self.assertIn(":root[data-theme=\"dark\"]", css)
         self.assertIn("--link: #8AB3FF", css)

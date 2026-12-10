@@ -66,7 +66,7 @@ def rank_rows(rank):
 
     Ranked rows go in rank order and, inside a shared band, by score, highest first, then model name
     (STD-07 §R36), so a band reads in the order of the figure the board shows. The MVP's writer still
-    follows Orbit's own band order (cheapest first); that is scripts/crew_rankings.py's rule, not this view's.
+    follows Orbit's own band order (cheapest first); that is operations/crew_rankings.py's rule, not this view's.
     """
     rows = [
         row for row in rank.get("rows") or []

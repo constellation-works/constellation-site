@@ -13,7 +13,7 @@ This repository builds the static site for constellation-works.com. `CLAUDE.md` 
 
 ## Gates
 
-- Before handoff, build the site with `uv run --with markdown==3.8.2 python3 build.py`.
+- Before handoff, build the site with `make build`.
 
 ## Code
 
@@ -21,4 +21,4 @@ This repository builds the static site for constellation-works.com. `CLAUDE.md` 
 
 ## Tests
 
-- Before handoff, run the full suite with `uv run --with markdown==3.8.2 python3 -m unittest discover -s tests -v`.
+- Before handoff, run the full suite with `make test`.

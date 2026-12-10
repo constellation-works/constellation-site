@@ -20,7 +20,7 @@ def crew_groups_text(labels):
     middle dot (``opus: effort unknown · sol: effort unknown``). A bare crew
     with no effort (a snapshot from before effort rows) stays its name. Crews
     keep their first-seen order, and so do recorded efforts, with ``effort unknown`` last. Shared by /ranking/ (build.py)
-    and the weekly notes' Model rank table (scripts/crew_rankings.py).
+    and the weekly notes' Model rank table (operations/crew_rankings.py).
     """
     groups = {}
     for label in labels:

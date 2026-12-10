@@ -1,4 +1,4 @@
-"""The weekly crew-ranking note: scripts/crew_rankings.py and its build.py support (ORB-23608, ORB-23847)."""
+"""The weekly crew-ranking note: operations/crew_rankings.py and its website/build.py support (ORB-23608, ORB-23847)."""
 
 import csv
 import importlib.util
@@ -11,9 +11,11 @@ import tempfile
 import unittest
 from unittest import mock
 
+import site_paths  # noqa: F401  (puts website/ and the repo root on sys.path)
+
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "scripts" / "crew_rankings.py"
+SCRIPT = ROOT / "operations" / "crew_rankings.py"
 
 
 def load(name, path):
@@ -23,7 +25,7 @@ def load(name, path):
     return module
 
 
-build = load("site_build", ROOT / "build.py")
+build = load("site_build", ROOT / "website" / "build.py")
 import build_notes
 fixtures = load("ranking_fixtures", ROOT / "tests" / "test_analytics_agents.py")
 crew_rankings = load("crew_rankings_script", SCRIPT)
@@ -320,7 +322,7 @@ tags: rankings, weekly
     def test_published_weekly_notes_still_build(self):
         for slug in ("crew-rankings-2026-11-03", "crew-rankings-2026-11-08"):
             with self.subTest(slug=slug):
-                self.assertEqual(build.parse(ROOT / "notes" / slug / "index.md")["status"], "published")
+                self.assertEqual(build.parse(ROOT / "data" / "notes" / slug / "index.md")["status"], "published")
 
     def test_embed_is_the_ranking_pages_stacked_crews_by_role(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -339,7 +341,7 @@ tags: rankings, weekly
                         build.embed_crews_by_role(f"<!-- crews-by-role: {bad} -->", "note")
 
     def test_method_note_states_the_top_band_rule_and_no_longer_splits_podium_and_mvp(self):
-        text = (ROOT / "notes" / "crew-rankings-method" / "index.md").read_text(encoding="utf-8")
+        text = (ROOT / "data" / "notes" / "crew-rankings-method" / "index.md").read_text(encoding="utf-8")
         self.assertIn("top tie band", text)
         self.assertIn("co-MVPs", text)
         self.assertNotIn("can name different", text)

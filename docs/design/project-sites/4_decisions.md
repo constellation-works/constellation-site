@@ -38,7 +38,7 @@ The owner approved this design on 2026-12-08. Every entry below stands as decide
 **Recorded:** 2026-12-08, approved by the owner.
 **Principles:** CP-6 over CP-7: the web presence of constellation-works.com is one subject, though this repository then holds a Python build and a Node one.
 **Context:** The kit could live here, in a new repository, or in the shared-crates repository. This repository already owns the domain, the deploy workflow and the Cloudflare credentials. The shared-crates repository is a Rust workspace. A new repository costs a workspace, an agent guide, standards and CI of its own.
-**Decision:** `kit/` in this repository, with the publish workflow beside the existing one.
+**Decision:** `website/kit/` in this repository, with the publish workflow beside the existing one.
 **Consequences:** No new repository and no new secret. Kit changes do not deploy the main site: its workflow is filtered by path.
 **Cost:** Two toolchains in one repository. If Orbit's site later takes the look as a package dependency, the kit's look has to be published as a package from here.
 

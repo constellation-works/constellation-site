@@ -5,8 +5,8 @@ Run on the Orbit owner host (the machine that holds the ``orbit`` workspace
 and the local dashboard). The site renders only the JSON this script writes
 under ``data/analytics/<YYYY-MM-DD>/``. Nothing in the site calls an Orbit host.
 
-    python3 scripts/analytics_snapshot.py --out data/analytics/<YYYY-MM-DD>
-    python3 scripts/analytics_snapshot.py --from data/analytics/<YYYY-MM-DD>/raw \
+    python3 operations/analytics_snapshot.py --out data/analytics/<YYYY-MM-DD>
+    python3 operations/analytics_snapshot.py --from data/analytics/<YYYY-MM-DD>/raw \
         --out data/analytics/<YYYY-MM-DD>
 
 ``--from`` reads ``bundle.json`` (the projected sources saved beside the

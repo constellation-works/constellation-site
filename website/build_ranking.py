@@ -295,7 +295,7 @@ def render_crews_by_role(directory, role=None):
 
 def weekly_ranking_notes(root=None):
     """Published weekly crew-ranking notes, newest first: (slug, date)."""
-    base = (pathlib.Path(root) if root is not None else ROOT) / "notes"
+    base = (pathlib.Path(root) if root is not None else ROOT) / "data" / "notes"
     found = []
     for path in sorted(base.glob("*/index.md")):
         try:
@@ -520,7 +520,7 @@ def build_ranking(root=None):
         sys.exit("build.py: no data/analytics/<YYYY-MM-DD>/ snapshot to render")
     scorecards = load_scorecards(directory)
     rank = load_rank(directory)
-    dest = base_root / "public" / "ranking"
+    dest = base_root / "website" / "public" / "ranking"
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
@@ -528,7 +528,7 @@ def build_ranking(root=None):
         render_ranking_page(scorecards, directory.name, rank, root=base_root), encoding="utf-8"
     )
     # The agents page moved to /ranking/; _redirects sends its old URLs there.
-    stale = base_root / "public" / "analytics" / "agents"
+    stale = base_root / "website" / "public" / "analytics" / "agents"
     if stale.exists():
         shutil.rmtree(stale)
     print(f"built ranking -> {dest} from {directory.name}" + ("" if rank is not None else " (no rank.json: Models omitted)"))

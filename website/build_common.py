@@ -8,14 +8,14 @@ import sys
 import analytics_page
 
 
-ROOT = pathlib.Path(__file__).parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 SITE = "https://constellation-works.com"
 
 def asset(name):
-    """URL of a file in public/assets/ with a content hash, so a changed file is
+    """URL of a file in website/public/assets/ with a content hash, so a changed file is
     fetched again instead of served from a browser cache (the host caches for hours)."""
-    digest = hashlib.sha256((ROOT / "public" / "assets" / name).read_bytes()).hexdigest()
+    digest = hashlib.sha256((ROOT / "website" / "public" / "assets" / name).read_bytes()).hexdigest()
     return f"/assets/{name}?v={digest[:10]}"
 
 HEADER = """<header>

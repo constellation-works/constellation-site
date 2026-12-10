@@ -4,25 +4,17 @@ on:
   push:
     branches: [main]
     paths:
-      - "public/**"
-      - "notes/**"
-      - "build.py"
-      - "build_*.py"
-      - "analytics_page/**"
+      - "website/**"
+      - "data/notes/**"
       - "data/analytics/**"
       - ".github/requirements/website.txt"
-      - "wrangler.toml"
       - ".github/workflows/website.yml"
   pull_request:
     paths:
-      - "public/**"
-      - "notes/**"
-      - "build.py"
-      - "build_*.py"
-      - "analytics_page/**"
+      - "website/**"
+      - "data/notes/**"
       - "data/analytics/**"
       - ".github/requirements/website.txt"
-      - "wrangler.toml"
       - ".github/workflows/website.yml"
   workflow_dispatch:
 
@@ -46,7 +38,7 @@ jobs:
           set -euo pipefail
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet --require-hashes -r .github/requirements/website.txt
-          "$RUNNER_TEMP/venv/bin/python" build.py
+          "$RUNNER_TEMP/venv/bin/python" website/build.py
 
   publish:
     name: Publish to Cloudflare Pages
@@ -83,7 +75,7 @@ jobs:
           set -euo pipefail
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet --require-hashes -r .github/requirements/website.txt
-          "$RUNNER_TEMP/venv/bin/python" build.py
+          "$RUNNER_TEMP/venv/bin/python" website/build.py
 
       - name: Deploy static site
         id: deploy
@@ -93,6 +85,7 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
           wranglerVersion: "4.129.0"
+          workingDirectory: website
           command: pages deploy public --project-name=${{ steps.target.outputs.project }} --branch=main --commit-hash=${{ github.sha }}
 
       - name: Verify deployment and custom domain

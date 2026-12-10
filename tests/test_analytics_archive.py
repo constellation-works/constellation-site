@@ -8,11 +8,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import site_paths  # noqa: F401  (puts website/ and the repo root on sys.path)
 import analytics_page
 import build
 import build_common
 import build_experiments
 import build_reliability
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRATCH = ROOT / ".orbit" / "tmp"
@@ -23,7 +25,7 @@ PAGES = ("metrics", "reliability", "experiments")
 
 def make_root(tmp, days):
     root = Path(tmp)
-    shutil.copytree(ROOT / "public" / "assets", root / "public" / "assets")
+    shutil.copytree(ROOT / "website" / "public" / "assets", root / "website" / "public" / "assets")
     for day in days:
         directory = root / "data" / "analytics" / day
         directory.mkdir(parents=True)
@@ -89,16 +91,16 @@ class ArchiveBuildTest(unittest.TestCase):
             root = make_root(tmp, ("2026-10-31", "2026-11-08", "2026-11-30", "2026-12-15"))
             build_all(root)
             # Every analytics view, including archives, keeps the original cascade order.
-            pages = [root / "public" / "ranking" / "index.html"]
+            pages = [root / "website" / "public" / "ranking" / "index.html"]
             pages.extend(page for slug in PAGES
-                         for page in (root / "public" / "analytics" / slug).rglob("index.html"))
+                         for page in (root / "website" / "public" / "analytics" / slug).rglob("index.html"))
             for page in pages:
                 document = page.read_text(encoding="utf-8")
                 stylesheets = re.findall(r'href="(/assets/[^"?]+\.css)\?v=[0-9a-f]+"', document)
                 self.assertEqual(stylesheets, [
                     "/assets/notes.css", "/assets/analytics.css", "/assets/analytics-ranking.css",
                 ], str(page))
-            out = root / "public" / "analytics"
+            out = root / "website" / "public" / "analytics"
             for slug in PAGES:
                 live = (out / slug / "index.html").read_text(encoding="utf-8")
                 live_picker = picker_html(live)
@@ -125,7 +127,7 @@ class ArchiveBuildTest(unittest.TestCase):
 
             # /ranking/ replaced the agents page: newest snapshot only, no archive.
             self.assertFalse((out / "agents").exists())
-            ranking_dir = root / "public" / "ranking"
+            ranking_dir = root / "website" / "public" / "ranking"
             self.assertEqual(sorted(path.name for path in ranking_dir.iterdir()), ["index.html"])
             ranking = (ranking_dir / "index.html").read_text(encoding="utf-8")
             self.assertIn('Snapshot <time datetime="2026-12-15">2026-12-15</time>', ranking)
@@ -173,7 +175,7 @@ class ArchiveBuildTest(unittest.TestCase):
             )
 
             build_all(root)
-            out = root / "public" / "analytics"
+            out = root / "website" / "public" / "analytics"
 
             def banner(document):
                 match = re.search(r'<p class="archive-banner">.*?</p>', document, re.S)
@@ -219,7 +221,7 @@ class ArchiveBuildTest(unittest.TestCase):
                 self.assertIn("Historical snapshot", banner(archive), slug)
 
             # Each board's own period is preserved on the page body.
-            ranking = (root / "public" / "ranking" / "index.html").read_text(encoding="utf-8")
+            ranking = (root / "website" / "public" / "ranking" / "index.html").read_text(encoding="utf-8")
             self.assertIn('datetime="2026-09-09T17:22:19Z"', ranking)
             experiments = (out / "experiments" / "index.html").read_text(encoding="utf-8")
             self.assertIn('datetime="2026-10-31T18:36:15.786740Z"', experiments)
@@ -234,7 +236,7 @@ class ArchiveBuildTest(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=SCRATCH) as tmp:
             root = make_root(tmp, ("2026-11-08", "2026-11-20"))
             build_all(root)
-            out = root / "public" / "analytics"
+            out = root / "website" / "public" / "analytics"
             for slug in PAGES:
                 live = (out / slug / "index.html").read_text(encoding="utf-8")
                 self.assertIn("Latest", picker_html(live), slug)
@@ -247,8 +249,8 @@ class ArchiveBuildTest(unittest.TestCase):
             start = css.index(selector)
             return css[start:css.index("}", start) + 1]
 
-        analytics_css = (ROOT / "public" / "assets" / "analytics.css").read_text(encoding="utf-8")
-        notes_css = (ROOT / "public" / "assets" / "notes.css").read_text(encoding="utf-8")
+        analytics_css = (ROOT / "website" / "public" / "assets" / "analytics.css").read_text(encoding="utf-8")
+        notes_css = (ROOT / "website" / "public" / "assets" / "notes.css").read_text(encoding="utf-8")
         for css, selector in (
             (analytics_css, ".analytics .lede,"),
             (analytics_css, ".experiments .question-short {"),
@@ -263,7 +265,7 @@ class ArchiveBuildTest(unittest.TestCase):
                 self.assertIn("max-width: 100%", rule(css, selector))
 
     def test_picker_css_wraps_without_horizontal_scroll(self):
-        css = (ROOT / "public" / "assets" / "notes.css").read_text(encoding="utf-8")
+        css = (ROOT / "website" / "public" / "assets" / "notes.css").read_text(encoding="utf-8")
         self.assertIn(".snapshot-picker", css)
         self.assertIn(".archive-banner", css)
         picker = css[css.index(".snapshot-picker {"):]
@@ -405,7 +407,7 @@ class WrongTypeWindowCandidatesTest(unittest.TestCase):
             meta_path.write_text(json.dumps(meta), encoding="utf-8")
             # Page payloads stay valid, so every page must still render.
             build_all(root)
-            out = root / "public" / "analytics"
+            out = root / "website" / "public" / "analytics"
             for slug in PAGES:
                 self.assertTrue((out / slug / "2026-11" / "index.html").is_file(), slug)
             live_experiments = (out / "experiments" / "index.html").read_text(encoding="utf-8")
@@ -429,7 +431,7 @@ class WrongTypeWindowCandidatesTest(unittest.TestCase):
                     patch.object(build_experiments, "ROOT", root):
                 build.build_analytics_index()
                 build.build_experiments()
-            archive = (root / "public" / "analytics" / "experiments" / "2026-11" / "index.html").read_text(
+            archive = (root / "website" / "public" / "analytics" / "experiments" / "2026-11" / "index.html").read_text(
                 encoding="utf-8")
             self.assertIn("Historical snapshot", archive)
             banner = re.search(r'<p class="archive-banner">.*?</p>', archive, re.S).group(0)
