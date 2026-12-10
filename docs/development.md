@@ -47,3 +47,17 @@ Pushes to `main` deploy via [.github/workflows/website.yml](../.github/workflows
 Requires repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, and a
 production environment variable `CLOUDFLARE_PAGES_PROJECT` naming the existing Pages project
 bound to `constellation-works.com`.
+
+### Project sites
+
+A project's site is published by [.github/workflows/project-sites.yml](../.github/workflows/project-sites.yml),
+started by hand with a project listed in `website/kit/projects.toml` and a ref. It builds the site with the
+kit, runs the guard and deploys to the Pages project `<project>-site` with the same Cloudflare secrets. To
+publish a project at a tag:
+
+```sh
+gh workflow run project-sites.yml -f project=<project> -f ref=<tag>
+```
+
+A pull request that changes `website/kit/` builds every registered project at its latest release without
+deploying, and skips a project that has no release.

@@ -1,0 +1,127 @@
+name: Project sites
+
+# Publishes one registered project's site, started by hand with a project name and a ref.
+# On a pull request that changes the kit it builds every registered project at its latest
+# release and deploys nothing. Design: docs/design/project-sites/2_design.md section 6.
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Project name, as listed in website/kit/projects.toml
+        required: true
+        type: string
+      ref:
+        description: Release tag of the project to publish (a branch or commit also builds)
+        required: true
+        type: string
+  pull_request:
+    paths:
+      - "website/kit/**"
+      - ".github/workflows/project-sites.yml"
+
+permissions: {}
+
+jobs:
+  # Builds every registered project at its latest release so a kit change that breaks a site
+  # fails before merge. A project with no release is skipped.
+  build:
+    name: Build registered projects
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+
+      - name: Install the kit
+        working-directory: website/kit
+        run: npm ci --ignore-scripts
+
+      - name: Build each project at its latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t projects < <(node website/kit/lib/projects.mjs list)
+          if [ "${#projects[@]}" -eq 0 ]; then
+            echo "No registered projects."
+            exit 0
+          fi
+          for project in "${projects[@]}"; do
+            repository="$(node website/kit/lib/projects.mjs repository "$project")"
+            tag="$(gh api "repos/${repository}/releases/latest" --jq .tag_name 2>/dev/null || true)"
+            if [ -z "$tag" ]; then
+              echo "::notice::$project has no release; skipped"
+              continue
+            fi
+            checkout="$RUNNER_TEMP/project-$project"
+            git clone --quiet "https://github.com/${repository}.git" "$checkout"
+            node website/kit/build.mjs "$checkout" "$RUNNER_TEMP/out-$project" --ref "$tag"
+          done
+
+  publish:
+    name: Publish a project site
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    concurrency:
+      group: project-sites-${{ inputs.project }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+
+      - name: Install the kit
+        working-directory: website/kit
+        run: npm ci --ignore-scripts
+
+      - name: Resolve the project
+        id: project
+        env:
+          PROJECT: ${{ inputs.project }}
+          REF: ${{ inputs.ref }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$PROJECT" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
+            echo "Project name must be lower-case letters, digits and hyphens" >&2
+            exit 1
+          fi
+          if [[ ! "$REF" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ ]]; then
+            echo "Ref contains characters a tag, branch or commit does not" >&2
+            exit 1
+          fi
+          # Refuses a project website/kit/projects.toml does not list.
+          repository="$(node website/kit/lib/projects.mjs repository "$PROJECT")"
+          printf 'repository=%s\n' "$repository" >> "$GITHUB_OUTPUT"
+
+      - name: Build the site and run the guard
+        env:
+          PROJECT: ${{ inputs.project }}
+          REF: ${{ inputs.ref }}
+          REPOSITORY: ${{ steps.project.outputs.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet "https://github.com/${REPOSITORY}.git" "$RUNNER_TEMP/project"
+          node website/kit/build.mjs "$RUNNER_TEMP/project" "$RUNNER_TEMP/site" --ref "$REF"
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@ebbaa1584979971c8614a24965b4405ff95890e0 # v4.0.0
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          wranglerVersion: "4.129.0"
+          command: pages deploy ${{ runner.temp }}/site --project-name=${{ inputs.project }}-site --branch=main
