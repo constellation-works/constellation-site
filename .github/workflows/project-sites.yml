@@ -55,7 +55,10 @@ jobs:
           fi
           for project in "${projects[@]}"; do
             repository="$(node website/kit/lib/projects.mjs repository "$project")"
-            tag="$(gh api "repos/${repository}/releases/latest" --jq .tag_name 2>/dev/null || true)"
+            # gh prints the error body on stdout and exits non-zero when there is no release.
+            if ! tag="$(gh api "repos/${repository}/releases/latest" --jq .tag_name 2>/dev/null)"; then
+              tag=""
+            fi
             if [ -z "$tag" ]; then
               echo "::notice::$project has no release; skipped"
               continue
