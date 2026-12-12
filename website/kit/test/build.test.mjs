@@ -70,6 +70,9 @@ test('builds the fixture home, ordered docs, pinned repository links and release
   assert.deepEqual(readFileSync(path.join(output, 'favicon.svg')), readFileSync(path.join(fixture, 'docs/assets/logo.svg')));
 
   const usage = elements(output, 'usage/index.html');
+  for (const page of [home, usage]) {
+    assert.equal(attr(page.find((node) => node.tagName === 'html'), 'data-theme'), 'light');
+  }
   assert.equal(plain(usage.find((node) => node.tagName === 'h1')), 'Using canon');
   assert.match(attr(usage.find((node) => attr(node, 'name') === 'description'), 'content'), /^Create a canon/);
   assert.ok(usage.some((node) => attr(node, 'href') === '/format/#record-fields'));

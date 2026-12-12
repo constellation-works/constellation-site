@@ -251,7 +251,17 @@ function stageProject(root, checkout) {
   const changelogAnchor = releases.titleNode ? slug(plain(releases.titleNode).trim()) : 'changelog';
   writeFileSync(path.join(docsDir, 'changelog.md'), content('Changelog', `Release notes for ${home.name}`,
     `<span id="${escapeHtml(changelogAnchor)}"></span>\n\n${renderMarkdown(released)}`, { tableOfContents: false }));
-  return guard;
+  return { guard, routes };
+}
+
+// Starlight hardcodes dark on the root element. Set the static fallback too,
+// so blocked scripts and the inline theme picker agree on the initial palette.
+function setLightDefault(directory, routes) {
+  for (const route of routes.values()) {
+    const file = path.join(directory, route, 'index.html');
+    const html = readFileSync(file, 'utf8');
+    writeFileSync(file, html.replace(/(<html\b[^>]*?)data-theme="dark"/, '$1data-theme="light"'));
+  }
 }
 
 function main() {
@@ -276,13 +286,14 @@ function main() {
       cpSync(path.join(kit, item), path.join(root, item), { recursive: true });
     }
     symlinkSync(path.join(kit, 'node_modules'), path.join(root, 'node_modules'), 'junction');
-    const guard = stageProject(root, checkout);
+    const { guard, routes } = stageProject(root, checkout);
     execFileSync(process.execPath, [path.join(kit, 'node_modules/astro/bin/astro.mjs'), 'build'], {
       cwd: root,
       env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' },
       stdio: 'inherit',
     });
     const built = path.join(root, 'dist');
+    setLightDefault(built, routes);
     guard.verify(built);
     assertEmptyOutput();
     cpSync(built, output, { recursive: true, errorOnExist: true, force: false });
