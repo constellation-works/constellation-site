@@ -65,6 +65,13 @@ jobs:
             fi
             checkout="$RUNNER_TEMP/project-$project"
             git clone --quiet "https://github.com/${repository}.git" "$checkout"
+            # Older releases predate the site kit. Exercise the integration
+            # branch for those projects in CI only. Never substitute a publish ref.
+            git -C "$checkout" rev-parse --verify "refs/tags/$tag^{commit}" >/dev/null
+            if [[ -z "$(git -C "$checkout" log -1 --format=%H "refs/tags/$tag" -- site.toml)" ]]; then
+              echo "::notice::$project $tag predates site.toml; testing the checkout HEAD"
+              tag=HEAD
+            fi
             node website/kit/build.mjs "$checkout" "$RUNNER_TEMP/out-$project" --ref "$tag"
           done
 
