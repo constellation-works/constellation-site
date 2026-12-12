@@ -14,7 +14,11 @@ export default defineConfig({
   cacheDir: './.astro-cache',
   vite: { cacheDir: './.vite-cache' },
   markdown: {
-    processor: satteri({ hastPlugins: [inlineCodeWrap, changelogReleases()] }),
+    processor: satteri({
+      // Keep CLI flags like --base intact in both heading text and anchor IDs.
+      features: { smartPunctuation: false },
+      hastPlugins: [inlineCodeWrap, changelogReleases()],
+    }),
   },
   integrations: [
     starlight({
