@@ -81,7 +81,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      deployments: write
     concurrency:
       group: project-sites-${{ inputs.project }}
       cancel-in-progress: false
@@ -112,9 +111,10 @@ jobs:
             echo "Ref contains characters a tag, branch or commit does not" >&2
             exit 1
           fi
-          # Refuses a project website/kit/projects.toml does not list.
+          # Refuses a project website/kit/projects.toml does not list, or one without a Worker.
           repository="$(node website/kit/lib/projects.mjs repository "$PROJECT")"
-          printf 'repository=%s\n' "$repository" >> "$GITHUB_OUTPUT"
+          worker="$(node website/kit/lib/projects.mjs worker "$PROJECT")"
+          printf 'repository=%s\nworker=%s\n' "$repository" "$worker" >> "$GITHUB_OUTPUT"
 
       - name: Build the site and run the guard
         env:
@@ -127,11 +127,18 @@ jobs:
           git clone --quiet "https://github.com/${REPOSITORY}.git" "$RUNNER_TEMP/project"
           node website/kit/build.mjs "$RUNNER_TEMP/project" "$RUNNER_TEMP/site" --ref "$REF"
 
-      - name: Deploy to Cloudflare Pages
+      # Uploads the built files as the static assets of the project's existing Worker. No
+      # Wrangler config file and no route flags: routes, custom domains and secrets set in the
+      # dashboard stay as they are, and --keep-vars keeps dashboard variables.
+      - name: Deploy to the project's Cloudflare Worker
         uses: cloudflare/wrangler-action@ebbaa1584979971c8614a24965b4405ff95890e0 # v4.0.0
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
           wranglerVersion: "4.129.0"
-          command: pages deploy ${{ runner.temp }}/site --project-name=${{ inputs.project }}-site --branch=main
+          command: >-
+            deploy
+            --name=${{ steps.project.outputs.worker }}
+            --assets=${{ runner.temp }}/site
+            --compatibility-date=2026-12-01
+            --keep-vars
