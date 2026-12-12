@@ -8,3 +8,9 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 <Default />
 {/* Splash pages omit Starlight's sidebar Menu; this is the homepage replacement. */}
 {!hasSidebar && <HomeMenu />}
+
+<script>
+  import { drawPlate } from './plate';
+  const plate = document.querySelector<HTMLCanvasElement>('.cw-plate');
+  if (plate) drawPlate(plate);
+</script>

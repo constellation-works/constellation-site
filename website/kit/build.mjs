@@ -60,13 +60,84 @@ function content(title, description, body, extra = {}) {
   return `---\n${fields.join('\n')}\n---\n\n${body}\n`;
 }
 
-function homeBody(home, pages) {
+function quickStart(quick, project) {
+  const first = quick.findIndex((node) => node.type === 'code');
+  if (first < 0) return { intro: '', steps: renderMarkdown(quick) };
+  const intro = renderMarkdown(quick.slice(0, first));
+  const tag = 'v' + project.latestRelease;
+  const code = quick[first];
+  const [install, ...setup] = code.value.split('\n');
+  const tool = project.domain.split('.')[0];
+  const release = tool + '@' + tag;
+  const afterInstall = quick.slice(first + 1);
+  const sourceRequirements = {
+    'scribe@v0.5.0': 'Scribe runs on macOS and glibc-based Linux on arm64 or x86_64.',
+    'formation@v0.4.0': 'Use macOS or Linux on arm64 or x86_64. You’ll need Claude Code, Codex or Antigravity, plus [Orbit](https://github.com/constellation-works/orbit) for task records.',
+  };
+  if (!sourceRequirements[release] || install !== 'npm install -g @orbit-tools/' + tool) {
+    const command = code.value.replaceAll('vX.Y.Z', tag);
+    const steps = renderMarkdown([{ ...code, value: command }, ...afterInstall]);
+    return { intro, steps: steps.replace('Replace `vX.Y.Z` with a release tag. ', '') };
+  }
+
+  // These two npm packages need unavailable GitHub assets. Use their published Git tags.
+  const fromSource = 'cargo install --git ' + project.repository + '.git --tag ' + tag + ' --locked ' + tool;
+  const instructions = afterInstall[0];
+  if (instructions?.type === 'list' && plain(instructions.children[0]).startsWith(install)) {
+    afterInstall[0] = { ...instructions, children: instructions.children.slice(1) };
+  }
+  const alternatives = afterInstall.findIndex((node) => node.type === 'html' && node.value.startsWith('<details'));
+  const steps = alternatives < 0 ? afterInstall : afterInstall.slice(0, alternatives);
+  return {
+    intro: 'Build from the Git tag with Rust 1.89 or newer and Cargo.\n\n' + sourceRequirements[release],
+    steps: renderMarkdown([
+      { ...code, value: fromSource },
+      { type: 'heading', depth: 3, children: [{ type: 'text', value: 'Set up ' + project.name }] },
+      { ...code, value: setup.join('\n') },
+      ...steps,
+    ]),
+  };
+}
+
+function homeBody(home, pages, project) {
   const items = pages.map(({ title, link, description }) =>
     `  <li><a href="${link}"><span class="cw-index-title">${escapeHtml(title)}</span><span class="cw-index-desc">${escapeHtml(description)}</span></a></li>`);
+  const name = escapeHtml(home.name);
+  const { intro, steps } = quickStart(home.quick, project);
   return `<div class="cw-landing">
 <section class="cw-hero">
 <div class="cw-hero-copy">
-<h1 id="_top" class="cw-hero-headline">${escapeHtml(home.tagline)}</h1>
+<a class="cw-publisher" href="https://constellation-works.com">Constellation Works</a>
+<h1 id="_top" translate="no">${name}<span aria-hidden="true">.</span></h1>
+<p class="cw-hero-headline">${escapeHtml(home.tagline)}</p>
+<div class="cw-hero-actions">
+<a class="cw-button" href="#quick-start">Get started <span aria-hidden="true">↓</span></a>
+<a class="cw-doc-link" href="#documentation">Documentation <span aria-hidden="true">→</span></a>
+</div>
+</div>
+<canvas class="cw-plate" width="1200" height="1000" data-project="${project.domain.split('.')[0]}" aria-hidden="true"></canvas>
+</section>
+
+<section class="cw-home-section">
+<div class="cw-section-title">
+
+## Quick start
+
+${intro}
+
+</div>
+<div class="cw-instructions">
+
+${steps}
+
+</div>
+</section>
+
+<section class="cw-home-section">
+<div class="cw-section-title">
+
+## Documentation
+
 <div class="cw-hero-lede">
 
 ${renderMarkdown(home.description)}
@@ -77,21 +148,7 @@ ${renderMarkdown(home.description)}
 ${renderMarkdown(home.status)}
 
 </div>
-<div class="cw-hero-actions"><a class="cw-button primary" href="#quick-start">Quick start</a></div>
 </div>
-</section>
-
-<section class="cw-home-section">
-
-## Quick start
-
-${renderMarkdown(home.quick)}
-
-</section>
-<section class="cw-home-section">
-
-## Documentation
-
 <ul class="cw-index">
 ${items.join('\n')}
 </ul>
@@ -181,7 +238,7 @@ function stageProject(root, checkout) {
   writeFileSync(tokens, `:root {\n  --cw-accent-dark: ${declaration.accent.dark};\n  --cw-accent-light: ${declaration.accent.light};\n}\n\n` +
     readFileSync(tokens, 'utf8'));
 
-  writeFileSync(path.join(docsDir, 'index.md'), content(home.name, home.tagline, homeBody(home, pages), { template: 'splash' }));
+  writeFileSync(path.join(docsDir, 'index.md'), content(home.name, home.tagline, homeBody(home, pages, project), { template: 'splash' }));
   for (const page of pages) {
     const anchor = slug(page.title.toLowerCase());
     const body = guard.rewrite(page.source, page.children);
