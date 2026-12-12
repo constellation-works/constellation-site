@@ -2,9 +2,10 @@
    these and declares no colour, type size or spacing step of its own. */
 
 :root {
-  /* Dark is the default theme. The inline script in ThemeProvider.astro only
-     switches to `data-theme='light'` for a visitor who chose it, and a page
-     with no script still renders dark. */
+  /* The dark palette, used only under `data-theme='dark'`. Light is the default
+     theme: the inline script in ThemeProvider.astro sets `data-theme='dark'` only
+     for a visitor who chose it, whatever the OS prefers, and the light block
+     below applies whenever it is not set, so a page with no script renders light. */
   color-scheme: dark;
 
   /* Type scale. */
@@ -15,7 +16,8 @@
   --cw-text-lede: 1.125rem; /* 18px: h3, ledes */
   --cw-text-h2: 1.375rem; /* 22px */
   --cw-text-h1: 2rem; /* 32px */
-  --cw-text-display: 2.75rem; /* 44px: the homepage headline only */
+  --cw-display: 'Instrument Serif', Georgia, serif;
+  --cw-text-display: clamp(5rem, 10.3vw, 9.1rem);
 
   /* Spacing scale. */
   --cw-space-1: 0.25rem;
@@ -33,7 +35,6 @@
   --cw-touch-target: 2.75rem;
   --cw-scrollbar-size: 10px;
   --cw-landing-width: 72rem;
-  --cw-hero-width: 46rem;
   --cw-cell-padding: 0.6rem;
 
   /* Starlight's own knobs, set from the scales above. */
@@ -53,26 +54,26 @@
   --sl-font-mono: "Geist Mono Variable", "SFMono-Regular", ui-monospace, Consolas, monospace;
 
   /* Palette. */
-  --sl-color-white: #ededf0;
-  --sl-color-gray-1: #ededf0;
+  --sl-color-white: #f5f2eb;
+  --sl-color-gray-1: #f5f2eb;
   --sl-color-gray-2: #c7c7cc;
   --sl-color-gray-3: #9b9ba3;
   --sl-color-gray-4: #8e8e98;
   --sl-color-gray-5: #3b3b42;
-  --sl-color-gray-6: #26262b;
-  --sl-color-black: #0a0a0a;
+  --sl-color-gray-6: #303133;
+  --sl-color-black: #101112;
   --sl-color-accent-low: color-mix(in srgb, var(--sl-color-accent) 16%, var(--sl-color-bg));
   --sl-color-accent: var(--cw-accent-dark);
   --sl-color-accent-high: color-mix(in srgb, var(--sl-color-accent) 72%, var(--sl-color-white));
-  --sl-color-text: #ededf0;
+  --sl-color-text: #f5f2eb;
   --sl-color-text-accent: var(--sl-color-accent);
-  --sl-color-bg: #0a0a0a;
-  --sl-color-bg-nav: #0a0a0a;
-  --sl-color-bg-sidebar: #0a0a0a;
-  --sl-color-bg-inline-code: #17171a;
-  --sl-color-hairline-light: #26262b;
-  --sl-color-hairline: #26262b;
-  --sl-color-hairline-shade: #17171a;
+  --sl-color-bg: #101112;
+  --sl-color-bg-nav: #101112;
+  --sl-color-bg-sidebar: #101112;
+  --sl-color-bg-inline-code: #191a1d;
+  --sl-color-hairline-light: #303133;
+  --sl-color-hairline: #303133;
+  --sl-color-hairline-shade: #191a1d;
 
   --cw-link-underline: color-mix(in srgb, var(--sl-color-accent) 45%, transparent);
   --cw-quote-background: color-mix(in srgb, var(--sl-color-accent) 6%, transparent);
@@ -92,7 +93,7 @@
   --cw-caution-text: #ffb3b8;
 }
 
-:root[data-theme='light'] {
+:root:not([data-theme='dark']) {
   color-scheme: light;
   --sl-color-white: #0f1014;
   --sl-color-gray-1: #15161a;
@@ -100,19 +101,19 @@
   --sl-color-gray-3: #5f606b;
   --sl-color-gray-4: #666975;
   --sl-color-gray-5: #d8dbe2;
-  --sl-color-gray-6: #eceef3;
-  --sl-color-black: #ffffff;
+  --sl-color-gray-6: #dfded8;
+  --sl-color-black: #faf8f1;
   --sl-color-accent-low: color-mix(in srgb, var(--sl-color-accent) 16%, var(--sl-color-bg));
   --sl-color-accent: var(--cw-accent-light);
   --sl-color-accent-high: color-mix(in srgb, var(--sl-color-accent) 72%, var(--sl-color-white));
-  --sl-color-text: #17171a;
+  --sl-color-text: #191a1d;
   --sl-color-text-accent: var(--sl-color-accent);
-  --sl-color-bg: #ffffff;
-  --sl-color-bg-nav: #ffffff;
-  --sl-color-bg-sidebar: #ffffff;
+  --sl-color-bg: #faf8f1;
+  --sl-color-bg-nav: #faf8f1;
+  --sl-color-bg-sidebar: #faf8f1;
   --sl-color-bg-inline-code: #f4f5f8;
   --sl-color-hairline-light: #d8dbe2;
-  --sl-color-hairline: #eceef3;
+  --sl-color-hairline: #dfded8;
   --sl-color-hairline-shade: #f4f5f8;
 
   --cw-caution-bg: #fff1f1;

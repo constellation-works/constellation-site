@@ -60,13 +60,56 @@ function content(title, description, body, extra = {}) {
   return `---\n${fields.join('\n')}\n---\n\n${body}\n`;
 }
 
-function homeBody(home, pages) {
+function quickStart(quick, project) {
+  const first = quick.findIndex((node) => node.type === 'code');
+  if (first < 0) return { intro: '', steps: renderMarkdown(quick) };
+  const intro = renderMarkdown(quick.slice(0, first));
+  const tag = 'v' + project.latestRelease;
+  const code = quick[first];
+  const command = code.value.replaceAll('vX.Y.Z', tag);
+  const steps = renderMarkdown([{ ...code, value: command }, ...quick.slice(first + 1)]);
+  return { intro, steps: steps.replace('Replace `vX.Y.Z` with a release tag. ', '') };
+}
+
+function homeBody(home, pages, project) {
   const items = pages.map(({ title, link, description }) =>
     `  <li><a href="${link}"><span class="cw-index-title">${escapeHtml(title)}</span><span class="cw-index-desc">${escapeHtml(description)}</span></a></li>`);
+  const name = escapeHtml(home.name);
+  const { intro, steps } = quickStart(home.quick, project);
   return `<div class="cw-landing">
 <section class="cw-hero">
 <div class="cw-hero-copy">
-<h1 id="_top" class="cw-hero-headline">${escapeHtml(home.tagline)}</h1>
+<a class="cw-publisher" href="https://constellation-works.com">Constellation Works</a>
+<h1 id="_top" translate="no">${name}<span aria-hidden="true">.</span></h1>
+<p class="cw-hero-headline">${escapeHtml(home.tagline)}</p>
+<div class="cw-hero-actions">
+<a class="cw-button" href="#quick-start">Get started <span aria-hidden="true">↓</span></a>
+<a class="cw-doc-link" href="#documentation">Documentation <span aria-hidden="true">→</span></a>
+</div>
+</div>
+<canvas class="cw-plate" width="1200" height="1000" data-project="${project.domain.split('.')[0]}" aria-hidden="true"></canvas>
+</section>
+
+<section class="cw-home-section">
+<div class="cw-section-title">
+
+## Quick start
+
+${intro}
+
+</div>
+<div class="cw-instructions">
+
+${steps}
+
+</div>
+</section>
+
+<section class="cw-home-section">
+<div class="cw-section-title">
+
+## Documentation
+
 <div class="cw-hero-lede">
 
 ${renderMarkdown(home.description)}
@@ -77,21 +120,7 @@ ${renderMarkdown(home.description)}
 ${renderMarkdown(home.status)}
 
 </div>
-<div class="cw-hero-actions"><a class="cw-button primary" href="#quick-start">Quick start</a></div>
 </div>
-</section>
-
-<section class="cw-home-section">
-
-## Quick start
-
-${renderMarkdown(home.quick)}
-
-</section>
-<section class="cw-home-section">
-
-## Documentation
-
 <ul class="cw-index">
 ${items.join('\n')}
 </ul>
@@ -181,7 +210,7 @@ function stageProject(root, checkout) {
   writeFileSync(tokens, `:root {\n  --cw-accent-dark: ${declaration.accent.dark};\n  --cw-accent-light: ${declaration.accent.light};\n}\n\n` +
     readFileSync(tokens, 'utf8'));
 
-  writeFileSync(path.join(docsDir, 'index.md'), content(home.name, home.tagline, homeBody(home, pages), { template: 'splash' }));
+  writeFileSync(path.join(docsDir, 'index.md'), content(home.name, home.tagline, homeBody(home, pages, project), { template: 'splash' }));
   for (const page of pages) {
     const anchor = slug(page.title.toLowerCase());
     const body = guard.rewrite(page.source, page.children);
@@ -194,7 +223,17 @@ function stageProject(root, checkout) {
   const changelogAnchor = releases.titleNode ? slug(plain(releases.titleNode).trim()) : 'changelog';
   writeFileSync(path.join(docsDir, 'changelog.md'), content('Changelog', `Release notes for ${home.name}`,
     `<span id="${escapeHtml(changelogAnchor)}"></span>\n\n${renderMarkdown(released)}`, { tableOfContents: false }));
-  return guard;
+  return { guard, routes };
+}
+
+// Starlight hardcodes dark on the root element. Set the static fallback too,
+// so blocked scripts and the inline theme picker agree on the initial palette.
+function setLightDefault(directory, routes) {
+  for (const route of routes.values()) {
+    const file = path.join(directory, route, 'index.html');
+    const html = readFileSync(file, 'utf8');
+    writeFileSync(file, html.replace(/(<html\b[^>]*?)data-theme="dark"/, '$1data-theme="light"'));
+  }
 }
 
 function main() {
@@ -219,13 +258,14 @@ function main() {
       cpSync(path.join(kit, item), path.join(root, item), { recursive: true });
     }
     symlinkSync(path.join(kit, 'node_modules'), path.join(root, 'node_modules'), 'junction');
-    const guard = stageProject(root, checkout);
+    const { guard, routes } = stageProject(root, checkout);
     execFileSync(process.execPath, [path.join(kit, 'node_modules/astro/bin/astro.mjs'), 'build'], {
       cwd: root,
       env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' },
       stdio: 'inherit',
     });
     const built = path.join(root, 'dist');
+    setLightDefault(built, routes);
     guard.verify(built);
     assertEmptyOutput();
     cpSync(built, output, { recursive: true, errorOnExist: true, force: false });
