@@ -66,37 +66,9 @@ function quickStart(quick, project) {
   const intro = renderMarkdown(quick.slice(0, first));
   const tag = 'v' + project.latestRelease;
   const code = quick[first];
-  const [install, ...setup] = code.value.split('\n');
-  const tool = project.domain.split('.')[0];
-  const release = tool + '@' + tag;
-  const afterInstall = quick.slice(first + 1);
-  const sourceRequirements = {
-    'scribe@v0.5.0': 'Scribe runs on macOS and glibc-based Linux on arm64 or x86_64.',
-    'formation@v0.4.0': 'Use macOS or Linux on arm64 or x86_64. You’ll need Claude Code, Codex or Antigravity, plus [Orbit](https://github.com/constellation-works/orbit) for task records.',
-  };
-  if (!sourceRequirements[release] || install !== 'npm install -g @orbit-tools/' + tool) {
-    const command = code.value.replaceAll('vX.Y.Z', tag);
-    const steps = renderMarkdown([{ ...code, value: command }, ...afterInstall]);
-    return { intro, steps: steps.replace('Replace `vX.Y.Z` with a release tag. ', '') };
-  }
-
-  // These two npm packages need unavailable GitHub assets. Use their published Git tags.
-  const fromSource = 'cargo install --git ' + project.repository + '.git --tag ' + tag + ' --locked ' + tool;
-  const instructions = afterInstall[0];
-  if (instructions?.type === 'list' && plain(instructions.children[0]).startsWith(install)) {
-    afterInstall[0] = { ...instructions, children: instructions.children.slice(1) };
-  }
-  const alternatives = afterInstall.findIndex((node) => node.type === 'html' && node.value.startsWith('<details'));
-  const steps = alternatives < 0 ? afterInstall : afterInstall.slice(0, alternatives);
-  return {
-    intro: 'Build from the Git tag with Rust 1.89 or newer and Cargo.\n\n' + sourceRequirements[release],
-    steps: renderMarkdown([
-      { ...code, value: fromSource },
-      { type: 'heading', depth: 3, children: [{ type: 'text', value: 'Set up ' + project.name }] },
-      { ...code, value: setup.join('\n') },
-      ...steps,
-    ]),
-  };
+  const command = code.value.replaceAll('vX.Y.Z', tag);
+  const steps = renderMarkdown([{ ...code, value: command }, ...quick.slice(first + 1)]);
+  return { intro, steps: steps.replace('Replace `vX.Y.Z` with a release tag. ', '') };
 }
 
 function homeBody(home, pages, project) {
