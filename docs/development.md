@@ -4,7 +4,7 @@ summary: How the site is laid out, built, previewed and deployed.
 reader: whoever changes, previews or deploys the site
 question: how do I change the site, see my change locally and get it deployed?
 created_date: 2026-12-10
-updated_date: 2026-12-10
+updated_date: 2026-12-11
 ---
 
 # Development
@@ -94,12 +94,23 @@ site with the kit, runs the guard and deploys to the Pages project `<project>-si
 Cloudflare secrets. The guard fails the build when a page carries a private tracker id or a link
 that resolves nowhere ([design, section 5](design/project-sites/2_design.md#5-the-guard)).
 
-To publish a project at a tag:
+Before the first deployment, confirm that the Pages project belongs to the correct
+Cloudflare account and has its custom domain attached.
+
+| Project | Pages project | Custom domain |
+|---|---|---|
+| canon | canon-site | canon.constellation-works.com |
+| scribe | scribe-site | scribe.constellation-works.com |
+| formation | formation-site | formation.constellation-works.com |
+
+Publish each site separately from this repository after its release is public. Use
+the exact tag for that project and check that it contains `site.toml`.
 
 ```sh
 gh workflow run project-sites.yml -f project=<project> -f ref=<tag>
 ```
 
 A pull request that changes `website/kit/` builds every registered project at its latest release
-without deploying, and skips a project that has no release. To build and preview a project's
-site on your own machine first, see the [Project-site kit](project-sites.md) guide.
+without deploying. It skips projects with no release. If the latest release predates
+`site.toml`, the check builds the default branch. Manual publication always uses the
+requested ref. For local previews, see the [Project-site kit](project-sites.md) guide.

@@ -101,7 +101,7 @@ test('builds the chosen Git ref without reading working-tree docs and uses decla
   mkdirSync(path.join(project, 'docs/advanced'));
   writeFileSync(path.join(project, 'docs/advanced/format.md'),
     '---\ntype: reference\nsummary: The advanced rule format.\n---\n\n# Advanced format\n\nSee [the basic format](../format.md).\n');
-  appendFileSync(path.join(project, 'docs/usage.md'), '\nSee [the advanced format](advanced/format.md).\n');
+  appendFileSync(path.join(project, 'docs/usage.md'), '\nSee [the advanced format](advanced/format.md) or [the base flag](#compare-with---base).\n\n## Compare with --base\n');
   const icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><circle r="4"/></svg>';
   writeFileSync(path.join(project, 'docs/assets/icon.svg'), icon);
   commit(project);
@@ -114,6 +114,7 @@ test('builds the chosen Git ref without reading working-tree docs and uses decla
   const usage = elements(output, 'usage/index.html');
   assert.ok(usage.some((node) => attr(node, 'href')?.endsWith('/blob/sample-build/LICENSE')));
   assert.ok(usage.some((node) => attr(node, 'href') === '/advanced/format/'));
+  assert.equal(plain(usage.find((node) => attr(node, 'id') === 'compare-with---base')), 'Compare with --base');
   assert.ok(elements(output, 'advanced/format/index.html').some((node) => attr(node, 'href') === '/format/'));
   assert.ok(usage.some((node) => node.tagName === 'img' && attr(node, 'src')?.startsWith('/_astro/logo.')));
   assert.doesNotMatch(plain(usage.find((node) => node.tagName === 'h1')), /Unpublished version/);
