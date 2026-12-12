@@ -1,8 +1,14 @@
+# Each project names its repository and the existing Cloudflare Worker that serves its site.
+# The publish workflow deploys only to the Worker named here.
+
 [canon]
 repository = "https://github.com/constellation-works/canon"
+worker = "canon-site"
 
 [scribe]
 repository = "https://github.com/constellation-works/scribe"
+worker = "scribe"
 
 [formation]
 repository = "https://github.com/constellation-works/formation"
+worker = "formation-site"

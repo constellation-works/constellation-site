@@ -90,18 +90,26 @@ The deploy needs three settings on the repository:
 
 A project's site is published by [.github/workflows/project-sites.yml](../.github/workflows/project-sites.yml),
 started by hand with a project listed in `website/kit/projects.toml` and a ref. It builds the
-site with the kit, runs the guard and deploys to the Pages project `<project>-site` with the same
-Cloudflare secrets. The guard fails the build when a page carries a private tracker id or a link
-that resolves nowhere ([design, section 5](design/project-sites/2_design.md#5-the-guard)).
+site with the kit, runs the guard and uploads the result as the static assets of the project's
+existing Cloudflare Worker, named by `worker` in `website/kit/projects.toml`. The guard fails
+the build when a page carries a private tracker id or a link that resolves nowhere
+([design, section 5](design/project-sites/2_design.md#5-the-guard)). A project with no `worker`,
+or one the file does not list, is refused before anything is built.
 
-Before the first deployment, confirm that the Pages project belongs to the correct
-Cloudflare account and has its custom domain attached.
-
-| Project | Pages project | Custom domain |
+| Project | Worker | Custom domain |
 |---|---|---|
 | canon | canon-site | canon.constellation-works.com |
-| scribe | scribe-site | scribe.constellation-works.com |
+| scribe | scribe | scribe.constellation-works.com |
 | formation | formation-site | formation.constellation-works.com |
+
+Scribe's Worker is `scribe`, not `scribe-site`: use the name the Worker already has.
+
+The workflow uses the same `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets as the main
+site. The token needs the account permission **Workers Scripts: Edit** beside the Pages permission
+the main site uses. The deploy runs `wrangler deploy` with `--name`, `--assets` and `--keep-vars`
+and no Wrangler config file, so it replaces only the Worker's code and assets. Routes, custom
+domains, secrets and dashboard variables stay as set in the dashboard. A binding added in the
+dashboard is not kept: these Workers serve static assets only, so add none there.
 
 Publish each site separately from this repository after its release is public. Use
 the exact tag for that project and check that it contains `site.toml`.
@@ -109,6 +117,15 @@ the exact tag for that project and check that it contains `site.toml`.
 ```sh
 gh workflow run project-sites.yml -f project=<project> -f ref=<tag>
 ```
+
+Then check the run and the live site:
+
+```sh
+gh run list --workflow=project-sites.yml --limit 1
+curl -sI https://<project>.constellation-works.com/ | head -1
+```
+
+Expect `HTTP/2 200` from both the custom domain and `<worker>.<account>.workers.dev`.
 
 A pull request that changes `website/kit/` builds every registered project at its latest release
 without deploying. It skips projects with no release. If the latest release predates
