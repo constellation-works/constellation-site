@@ -1,23 +1,22 @@
-/* Design tokens. The project-sites design is the contract; every other stylesheet reads
-   these and declares no colour, type size or spacing step of its own. */
+/* Design tokens for Template 3 ("Technical Monograph & Install Workbench").
+   Warm archival light is the default theme; obsidian dark activates under
+   :root[data-theme='dark']. Product-specific --cw-accent-dark and
+   --cw-accent-light are prepended at build time from site.toml. */
 
 :root {
-  /* Dark is the default theme. The inline script in ThemeProvider.astro only
-     switches to `data-theme='light'` for a visitor who chose it, and a page
-     with no script still renders dark. */
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Type scale. */
-  --cw-text-xs: 0.75rem; /* 12px: eyebrows, badges */
-  --cw-text-sm: 0.8125rem; /* 13px: captions, metadata */
-  --cw-text-ui: 0.875rem; /* 14px: navigation, code, tables */
-  --cw-text-body: 1rem; /* 16px: prose */
-  --cw-text-lede: 1.125rem; /* 18px: h3, ledes */
-  --cw-text-h2: 1.375rem; /* 22px */
-  --cw-text-h1: 2rem; /* 32px */
-  --cw-text-display: 2.75rem; /* 44px: the homepage headline only */
+  /* Type scale */
+  --cw-text-xs: 0.75rem;      /* 12px: eyebrows, indices, badges */
+  --cw-text-sm: 0.8125rem;    /* 13px: metadata, captions, route tags */
+  --cw-text-ui: 0.875rem;     /* 14px: nav, buttons, tables, code */
+  --cw-text-body: 1rem;       /* 16px: prose */
+  --cw-text-lede: 1.125rem;   /* 18px: ledes, doc subtitles, h3 */
+  --cw-text-h2: 1.5rem;       /* 24px: section h2 */
+  --cw-text-h1: 2.125rem;     /* 34px: doc page h1 */
+  --cw-text-display: clamp(2.15rem, 4.1vw, 3.35rem);
 
-  /* Spacing scale. */
+  /* Spacing scale */
   --cw-space-1: 0.25rem;
   --cw-space-2: 0.5rem;
   --cw-space-3: 0.75rem;
@@ -27,18 +26,20 @@
   --cw-space-7: 3rem;
   --cw-space-8: 4.5rem;
 
-  --cw-radius: 8px;
-  --cw-radius-sm: 4px;
+  /* Radii & layout geometry */
+  --cw-radius: 10px;
+  --cw-radius-lg: 14px;
+  --cw-radius-sm: 6px;
   --cw-radius-pill: 999px;
   --cw-touch-target: 2.75rem;
   --cw-scrollbar-size: 10px;
-  --cw-landing-width: 72rem;
-  --cw-hero-width: 46rem;
-  --cw-cell-padding: 0.6rem;
+  --cw-landing-width: 74rem;
+  --cw-hero-width: 44rem;
+  --cw-cell-padding: 0.65rem;
 
-  /* Starlight's own knobs, set from the scales above. */
-  --sl-content-width: 46rem;
-  --sl-sidebar-width: 17rem;
+  /* Starlight layout & font hooks (self-hosted Geist Variable + Geist Mono Variable) */
+  --sl-content-width: 47rem;
+  --sl-sidebar-width: 17.5rem;
   --sl-text-h1: var(--cw-text-h1);
   --sl-text-h2: var(--cw-text-h2);
   --sl-text-h3: var(--cw-text-lede);
@@ -47,75 +48,122 @@
   --sl-shadow-sm: none;
   --sl-shadow-md: none;
   --sl-shadow-lg: none;
-  /* Geist and Geist Mono are self-hosted from @fontsource-variable (see
-     astro.config.mjs), so the site loads no fonts from other domains. */
   --sl-font: "Geist Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --sl-font-mono: "Geist Mono Variable", "SFMono-Regular", ui-monospace, Consolas, monospace;
 
-  /* Palette. */
-  --sl-color-white: #ededf0;
-  --sl-color-gray-1: #ededf0;
-  --sl-color-gray-2: #c7c7cc;
-  --sl-color-gray-3: #9b9ba3;
-  --sl-color-gray-4: #8e8e98;
-  --sl-color-gray-5: #3b3b42;
-  --sl-color-gray-6: #26262b;
-  --sl-color-black: #0a0a0a;
-  --sl-color-accent-low: color-mix(in srgb, var(--sl-color-accent) 16%, var(--sl-color-bg));
-  --sl-color-accent: var(--cw-accent-dark);
-  --sl-color-accent-high: color-mix(in srgb, var(--sl-color-accent) 72%, var(--sl-color-white));
-  --sl-color-text: #ededf0;
+  /* Light palette: warm drafting paper + graphite ink */
+  --sl-color-white: #15161a;
+  --sl-color-gray-1: #1d1e24;
+  --sl-color-gray-2: #3b3d46;
+  --sl-color-gray-3: #646672;
+  --sl-color-gray-4: #767885;
+  --sl-color-gray-5: #dcd8ce;
+  --sl-color-gray-6: #eeeae1;
+  --sl-color-black: #ffffff;
+  --sl-color-accent: var(--cw-accent-light);
+  --sl-color-accent-low: color-mix(in srgb, var(--sl-color-accent) 12%, #f8f7f4);
+  --sl-color-accent-high: color-mix(in srgb, var(--sl-color-accent) 82%, #15161a);
+  --sl-color-text: #15161a;
   --sl-color-text-accent: var(--sl-color-accent);
-  --sl-color-bg: #0a0a0a;
-  --sl-color-bg-nav: #0a0a0a;
-  --sl-color-bg-sidebar: #0a0a0a;
-  --sl-color-bg-inline-code: #17171a;
-  --sl-color-hairline-light: #26262b;
-  --sl-color-hairline: #26262b;
-  --sl-color-hairline-shade: #17171a;
+  --sl-color-bg: #f8f7f4;
+  --sl-color-bg-nav: color-mix(in srgb, #f8f7f4 88%, transparent);
+  --sl-color-bg-sidebar: #f3f1eb;
+  --sl-color-bg-inline-code: #eeeae1;
+  --sl-color-hairline-light: #e2dfd7;
+  --sl-color-hairline: #e2dfd7;
+  --sl-color-hairline-shade: #ebe7de;
 
-  --cw-link-underline: color-mix(in srgb, var(--sl-color-accent) 45%, transparent);
-  --cw-quote-background: color-mix(in srgb, var(--sl-color-accent) 6%, transparent);
-  --cw-table-heading: color-mix(in srgb, var(--sl-color-gray-6) 40%, transparent);
+  /* Semantic surface & accent aliases */
+  --cw-bg: #f8f7f4;
+  --cw-surface: #f1eee7;
+  --cw-surface-elevated: #ffffff;
+  --cw-surface-recessed: #efece4;
+  --cw-code-bg: #ffffff;
+  --cw-line: #e2dfd7;
+  --cw-line-strong: #cfc9bc;
+  --cw-text: #15161a;
+  --cw-text-2: #3b3d46;
+  --cw-text-muted: #646672;
+  --cw-link: var(--sl-color-accent);
+  --cw-accent-on: #ffffff;
+  --cw-accent-tint: color-mix(in srgb, var(--sl-color-accent) 9%, transparent);
+  --cw-accent-ring: color-mix(in srgb, var(--sl-color-accent) 36%, var(--cw-line));
+  --cw-accent-glow: color-mix(in srgb, var(--sl-color-accent) 11%, transparent);
+  --cw-link-underline: color-mix(in srgb, var(--sl-color-accent) 42%, transparent);
+  --cw-quote-background: color-mix(in srgb, var(--sl-color-accent) 6%, var(--cw-surface-elevated));
+  --cw-table-heading: #f1eee7;
+  --cw-grid-line: rgba(21, 22, 26, 0.055);
+  --cw-shadow-card: 0 1px 2px rgba(21, 22, 26, 0.04), 0 8px 24px -16px rgba(21, 22, 26, 0.14);
+  --cw-shadow-workbench: 0 2px 6px rgba(15, 17, 24, 0.08), 0 24px 48px -22px rgba(15, 17, 24, 0.28);
 
-  /* Role aliases, so component rules name what a colour is for. */
-  --cw-surface: var(--sl-color-bg-inline-code);
-  --cw-line: var(--sl-color-hairline-light);
-  --cw-text: var(--sl-color-text);
-  --cw-text-2: var(--sl-color-gray-2);
-  --cw-text-muted: var(--sl-color-gray-3);
-  --cw-link: var(--sl-color-text-accent);
+  /* Machined dark instrument chassis (always high-contrast) */
+  --cw-console-bg: #14161c;
+  --cw-console-bar: #1b1e26;
+  --cw-console-border: #282d3a;
+  --cw-console-text: #eceef4;
+  --cw-console-muted: #9399ab;
+  --cw-console-accent: var(--cw-accent-dark);
 
-  /* Caution panels (changelog breaking changes). */
-  --cw-caution-bg: #241417;
-  --cw-caution-line: #683039;
-  --cw-caution-text: #ffb3b8;
+  /* Caution panels (changelog breaking changes) */
+  --cw-caution-bg: #fef2f2;
+  --cw-caution-line: #ebb6bc;
+  --cw-caution-text: #8c1d28;
 }
 
-:root[data-theme='light'] {
-  color-scheme: light;
-  --sl-color-white: #0f1014;
-  --sl-color-gray-1: #15161a;
-  --sl-color-gray-2: #30313a;
-  --sl-color-gray-3: #5f606b;
-  --sl-color-gray-4: #666975;
-  --sl-color-gray-5: #d8dbe2;
-  --sl-color-gray-6: #eceef3;
-  --sl-color-black: #ffffff;
-  --sl-color-accent-low: color-mix(in srgb, var(--sl-color-accent) 16%, var(--sl-color-bg));
-  --sl-color-accent: var(--cw-accent-light);
-  --sl-color-accent-high: color-mix(in srgb, var(--sl-color-accent) 72%, var(--sl-color-white));
-  --sl-color-text: #17171a;
-  --sl-color-text-accent: var(--sl-color-accent);
-  --sl-color-bg: #ffffff;
-  --sl-color-bg-nav: #ffffff;
-  --sl-color-bg-sidebar: #ffffff;
-  --sl-color-bg-inline-code: #f4f5f8;
-  --sl-color-hairline-light: #d8dbe2;
-  --sl-color-hairline: #eceef3;
-  --sl-color-hairline-shade: #f4f5f8;
+:root[data-theme='dark'] {
+  color-scheme: dark;
 
-  --cw-caution-bg: #fff1f1;
-  --cw-caution-line: #efb5bb;
-  --cw-caution-text: #8b2029;
+  --sl-color-white: #f0f1f5;
+  --sl-color-gray-1: #f0f1f5;
+  --sl-color-gray-2: #c5c8d4;
+  --sl-color-gray-3: #8e93a4;
+  --sl-color-gray-4: #7c8194;
+  --sl-color-gray-5: #303543;
+  --sl-color-gray-6: #1c1f28;
+  --sl-color-black: #0b0c10;
+  --sl-color-accent: var(--cw-accent-dark);
+  --sl-color-accent-low: color-mix(in srgb, var(--sl-color-accent) 16%, #0b0c10);
+  --sl-color-accent-high: color-mix(in srgb, var(--sl-color-accent) 76%, #ffffff);
+  --sl-color-text: #f0f1f5;
+  --sl-color-text-accent: var(--sl-color-accent);
+  --sl-color-bg: #0b0c10;
+  --sl-color-bg-nav: color-mix(in srgb, #0b0c10 86%, transparent);
+  --sl-color-bg-sidebar: #0f1117;
+  --sl-color-bg-inline-code: #171a22;
+  --sl-color-hairline-light: #232734;
+  --sl-color-hairline: #232734;
+  --sl-color-hairline-shade: #161922;
+
+  --cw-bg: #0b0c10;
+  --cw-surface: #141720;
+  --cw-surface-elevated: #12151d;
+  --cw-surface-recessed: #181c26;
+  --cw-code-bg: #12151d;
+  --cw-line: #232734;
+  --cw-line-strong: #343a4c;
+  --cw-text: #f0f1f5;
+  --cw-text-2: #c5c8d4;
+  --cw-text-muted: #8e93a4;
+  --cw-link: var(--sl-color-accent);
+  --cw-accent-on: #0b0c10;
+  --cw-accent-tint: color-mix(in srgb, var(--sl-color-accent) 12%, transparent);
+  --cw-accent-ring: color-mix(in srgb, var(--sl-color-accent) 44%, var(--cw-line));
+  --cw-accent-glow: color-mix(in srgb, var(--sl-color-accent) 14%, transparent);
+  --cw-link-underline: color-mix(in srgb, var(--sl-color-accent) 48%, transparent);
+  --cw-quote-background: color-mix(in srgb, var(--sl-color-accent) 8%, var(--cw-surface-elevated));
+  --cw-table-heading: #171a24;
+  --cw-grid-line: rgba(240, 241, 245, 0.045);
+  --cw-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -18px rgba(0, 0, 0, 0.55);
+  --cw-shadow-workbench: 0 2px 8px rgba(0, 0, 0, 0.35), 0 24px 48px -20px rgba(0, 0, 0, 0.65);
+
+  --cw-console-bg: #101218;
+  --cw-console-bar: #161a23;
+  --cw-console-border: #282e3d;
+  --cw-console-text: #f0f1f5;
+  --cw-console-muted: #8e93a4;
+  --cw-console-accent: var(--cw-accent-dark);
+
+  --cw-caution-bg: #241317;
+  --cw-caution-line: #683039;
+  --cw-caution-text: #ffb3b8;
 }

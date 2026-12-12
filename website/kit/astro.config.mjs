@@ -49,14 +49,19 @@ export default defineConfig({
         './src/styles/home.css',
       ],
       expressiveCode: {
+        themes: ['github-light', 'github-dark'],
         plugins: [pagefindIgnoreFrameChrome],
         defaultProps: { wrap: true },
         styleOverrides: {
           borderRadius: 'var(--cw-radius)',
-          codeBackground: 'var(--sl-color-bg-inline-code)',
+          borderColor: 'var(--cw-line)',
+          codeBackground: 'var(--cw-code-bg)',
           frames: {
-            editorBackground: 'var(--sl-color-bg-inline-code)',
-            terminalBackground: 'var(--sl-color-bg-inline-code)',
+            editorBackground: 'var(--cw-code-bg)',
+            terminalBackground: 'var(--cw-code-bg)',
+            editorTabBarBackground: 'var(--cw-surface-recessed)',
+            terminalTitlebarBackground: 'var(--cw-surface-recessed)',
+            frameBoxShadowCssValue: 'none',
           },
         },
       },

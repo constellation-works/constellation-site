@@ -10,7 +10,7 @@ function wrapBreakingChanges(nodes) {
   let panel;
   for (const node of nodes) {
     if (node.tagName === 'h3') {
-      panel = /^breaking changes$/i.test(plain(node).trim()) ? [] : undefined;
+      panel = /^breaking(?:\s+changes)?$/i.test(plain(node).trim()) ? [] : undefined;
       if (panel) result.push(element('div', { className: ['cw-breaking'] }, panel));
     }
     (panel ?? result).push(node);
@@ -46,11 +46,11 @@ export function changelogReleases() {
         const heading = element('span', {
           className: ['cw-release-heading'],
         }, [
-          text(version),
+          text(`v${version}`),
           ...(date ? [text(' '), element('time', { dateTime: date }, [text(date)])] : []),
           ...(latest ? [text(' '), element('span', { className: ['cw-release-latest'] }, [text('Latest')])] : []),
         ]);
-        return element('details', { id: node.properties?.id ?? slug(title), className: ['cw-release'], open }, [
+        return element('details', { id: node.properties?.id ?? slug(title), className: ['cw-release', ...(latest ? ['cw-release-is-latest'] : [])], open }, [
           element('summary', {}, [heading]),
           element('div', { className: ['cw-release-body'] }, wrapBreakingChanges(body)),
         ]);

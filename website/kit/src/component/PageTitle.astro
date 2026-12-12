@@ -1,9 +1,25 @@
 ---
 import Default from '@astrojs/starlight/components/PageTitle.astro';
+import project from '../project.json';
 
-// The home page's custom hero carries the page's only <h1> (it also owns the
-// `#_top` skip-link target), so Starlight's title heading is not rendered there.
-const isHome = Astro.url.pathname === '/';
+const pathname = Astro.url.pathname;
+const isHome = pathname === '/';
+const isChangelog = pathname === '/changelog/';
+const pageMeta = project.pages?.find((p: { link: string }) => p.link === pathname);
+const description = Astro.locals.starlightRoute?.entry?.data?.description;
+const eyebrow = isChangelog
+  ? (project.latestRelease ? `RELEASES // LATEST v${project.latestRelease}` : 'RELEASES')
+  : pageMeta
+    ? `${pageMeta.type.toUpperCase()} // ${pageMeta.link}`
+    : '';
 ---
 
-{!isHome && <Default {...Astro.props} />}
+{
+  !isHome && (
+    <div class="cw-doc-masthead">
+      {eyebrow && <div class="cw-doc-eyebrow">{eyebrow}</div>}
+      <Default {...Astro.props} />
+      {description && <p class="cw-doc-lede">{description}</p>}
+    </div>
+  )
+}

@@ -2,10 +2,10 @@
 	<button
 		type="button"
 		class="cw-theme-toggle"
-		aria-label="Dark theme"
-		aria-pressed="true"
+		aria-label="Switch to dark theme"
+		aria-pressed="false"
 	>
-		<svg class="label-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"></svg>
+		<svg class="label-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"></svg>
 	</button>
 </starlight-theme-select>
 
@@ -16,23 +16,27 @@
 
 <style>
 	.cw-theme-toggle {
-		background: transparent;
-		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--cw-surface-elevated);
+		border: 1px solid var(--cw-line);
 		border-radius: var(--cw-radius-sm);
-		color: var(--sl-color-gray-3);
+		color: var(--cw-text-muted);
 		cursor: pointer;
-		display: flex;
+		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		height: var(--cw-space-6);
-		width: var(--cw-space-6);
+		height: 2rem;
+		width: 2rem;
 		padding: 0;
-		transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+		transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
 	}
 	.cw-theme-toggle:hover {
-		color: var(--sl-color-white);
-		border-color: var(--sl-color-gray-3);
-		background: var(--sl-color-bg-inline-code);
+		color: var(--cw-text);
+		border-color: var(--cw-accent-ring);
+		background: var(--cw-surface-recessed);
+	}
+	.cw-theme-toggle:focus-visible {
+		outline: 2px solid var(--sl-color-accent);
+		outline-offset: 2px;
 	}
 </style>
 
@@ -55,10 +59,9 @@
 			const btn = this.querySelector('button');
 			if (btn) {
 				btn.addEventListener('click', () => {
-					const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+					const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
 					document.documentElement.dataset.theme = theme;
 					updateThemePickers(theme);
-					// Persisting is best effort: blocked site data must not undo the switch.
 					try {
 						localStorage.setItem('cw-theme-choice', theme);
 					} catch {}
@@ -66,7 +69,7 @@
 			}
 		}
 		connectedCallback() {
-			const theme = document.documentElement.dataset.theme || 'dark';
+			const theme = document.documentElement.dataset.theme || 'light';
 			updateThemePickers(theme);
 		}
 	}

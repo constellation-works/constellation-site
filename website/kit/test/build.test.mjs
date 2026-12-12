@@ -160,3 +160,72 @@ for (const [name, file, mutate, error, lastLine] of negativeFixtures) {
     t.diagnostic(result.stderr.trim());
   });
 }
+
+test('renders Template 3 install workbench, overview sections, doc masthead and Breaking panels', (t) => {
+  const { project, output } = fixtureCheckout(t);
+  writeFileSync(path.join(project, 'README.md'), `<div align="center">
+  <h1>canon</h1>
+  <p>Versioned engineering rules for the repositories agents work in.</p>
+</div>
+
+Canon keeps engineering rules in Git.
+
+**Status:** Pre-1.0.
+
+## Why
+
+- Rules stay next to the code.
+- Checks run in CI.
+
+## How it works
+
+\`\`\`text
+You:   canon check
+canon: 0 violations
+\`\`\`
+
+Each adopting repository tracks a pinned version.
+
+## Quick start
+
+\`\`\`sh
+curl -fsSL https://example.test/vX.Y.Z/install.sh
+sh install.sh vX.Y.Z
+\`\`\`
+
+<details>
+<summary>Build from source</summary>
+
+Run \`cargo install --git https://github.com/constellation-works/canon --locked canon\`.
+</details>
+
+## Licence
+
+[MIT](LICENSE).
+`);
+  writeFileSync(path.join(project, 'docs/usage.md'),
+    '---\ntype: guide\nsummary: Mark a rule with #canon and run checks.\n---\n\n# Using canon\n\n## Start a canon\n\nBody text.\n');
+  writeFileSync(path.join(project, 'CHANGELOG.md'),
+    '# Changelog\n\n## 0.1.0 - 2026-12-08\n\n### Breaking\n\n- Schema migrated.\n');
+  commit(project);
+
+  const result = build(project, output);
+  assert.equal(result.status, 0, result.stderr);
+
+  const home = elements(output);
+  const tabs = home.filter((node) => attr(node, 'data-cw-tab') !== undefined).map((node) => plain(node).trim());
+  assert.deepEqual(tabs, ['install.sh', 'Source']);
+  const firstPanel = home.find((node) => attr(node, 'data-cw-panel') === '0');
+  assert.match(plain(firstPanel), /v0\.1\.0\/install\.sh/);
+  assert.doesNotMatch(plain(firstPanel), /vX\.Y\.Z/);
+  assert.equal(byClass(home, 'cw-transcript').length, 1);
+  assert.equal(byClass(home, 'cw-cap-card').length, 2);
+  assert.equal(byClass(home, 'cw-release-strip').length, 1);
+
+  const usage = elements(output, 'usage/index.html');
+  assert.equal(plain(byClass(usage, 'cw-doc-eyebrow')[0]).trim(), 'GUIDE // /usage/');
+  assert.equal(plain(byClass(usage, 'cw-doc-lede')[0]).trim(), 'Mark a rule with #canon and run checks.');
+
+  const changelog = elements(output, 'changelog/index.html');
+  assert.equal(byClass(changelog, 'cw-breaking').length, 1);
+});

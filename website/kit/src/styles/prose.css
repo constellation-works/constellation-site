@@ -1,5 +1,4 @@
-/* Documentation pages: page chrome that surrounds the prose, then the prose
-   itself. Tokens come from tokens.css. */
+/* Documentation pages: chrome, masthead, sidebar, prose, tables and footer. */
 
 html {
   scroll-padding-top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height) + var(--cw-space-4));
@@ -7,7 +6,9 @@ html {
 
 body {
   background: var(--sl-color-bg);
+  color: var(--cw-text);
   letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::-webkit-scrollbar {
@@ -18,58 +19,69 @@ body {
   background: var(--sl-color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--cw-line);
+  background: var(--cw-line-strong);
   border: 2px solid var(--sl-color-bg);
   border-radius: var(--cw-radius-pill);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--sl-color-gray-4);
+  background: var(--cw-text-muted);
 }
 
 /* ------------------------------------------------------------------------
    Header
    ------------------------------------------------------------------------ */
+header.header {
+  background: var(--sl-color-bg-nav);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid var(--cw-line);
+}
+
 .site-title,
 .header .site-title {
-  font-weight: 650;
-  letter-spacing: 0;
+  color: var(--cw-text);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .site-title img {
-  color: var(--cw-text);
-  height: var(--cw-space-5);
+  border-radius: 6px;
+  height: 1.625rem;
+  width: auto;
 }
 
-/* Starlight clips the title wrapper so long titles cannot cover the search
-   box; the section links have to sit outside that clip. */
 .header .title-wrapper {
   gap: var(--cw-space-2);
   overflow: visible;
 }
 
-/* The latest release, beside the logo in every header. */
+/* Latest release badge in header */
 .cw-version {
-  border: 1px solid var(--cw-line);
+  background: var(--cw-accent-tint);
+  border: 1px solid var(--cw-accent-ring);
   border-radius: var(--cw-radius-pill);
-  color: var(--cw-text-muted);
-  display: inline-block;
+  color: var(--cw-link);
+  display: inline-flex;
+  align-items: center;
   flex: none;
   font-family: var(--sl-font-mono);
   font-size: var(--cw-text-xs);
   font-weight: 500;
   line-height: 1;
-  padding: var(--cw-space-1) var(--cw-space-2);
+  padding: 0.25rem 0.55rem;
   text-decoration: none;
   white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 .cw-version:hover,
 .cw-version:focus-visible {
+  background: var(--sl-color-accent);
   border-color: var(--sl-color-accent);
-  color: var(--cw-link);
+  color: var(--cw-accent-on);
 }
 
-/* Section links, rendered next to the site title by SiteTitle.astro. */
+/* Top navigation links */
 .cw-topnav {
   align-items: center;
   display: none;
@@ -78,19 +90,31 @@ body {
 }
 
 .cw-topnav a {
-  color: var(--cw-text-2);
+  color: var(--cw-text-muted);
   font-size: var(--cw-text-ui);
+  font-weight: 500;
+  padding-block: 0.25rem;
+  position: relative;
   text-decoration: none;
+  transition: color 150ms ease;
 }
 
 .cw-topnav a:hover,
 .cw-topnav a:focus-visible,
 .cw-topnav a[aria-current='true'] {
-  color: var(--cw-link);
+  color: var(--cw-text);
 }
 
-/* Reserve space for the splash Menu button (same inset as Starlight's sidebar
-   toggle). Documentation pages already get this from `[data-has-sidebar]`. */
+.cw-topnav a[aria-current='true']::after {
+  background: var(--sl-color-accent);
+  border-radius: var(--cw-radius-pill);
+  bottom: -2px;
+  content: '';
+  height: 2px;
+  inset-inline: 0;
+  position: absolute;
+}
+
 html:not([data-has-sidebar]) header.header {
   overflow: visible;
   padding-inline-end: calc(var(--sl-nav-gap) + var(--sl-nav-pad-x) + var(--sl-menu-button-size));
@@ -99,15 +123,13 @@ html:not([data-has-sidebar]) header.header {
 starlight-menu-button button,
 starlight-menu-button[aria-expanded='true'] button {
   background: transparent;
-  color: var(--sl-color-gray-1);
+  color: var(--cw-text);
   box-shadow: none;
 }
 
-/* Starlight's `md` breakpoint: below 50rem the splash page uses HomeMenu and
-   documentation pages use Starlight's sidebar Menu. */
 @media (min-width: 50rem) {
   .header .title-wrapper {
-    gap: var(--cw-space-6);
+    gap: var(--cw-space-5);
   }
 
   .cw-topnav {
@@ -126,34 +148,69 @@ starlight-menu-button[aria-expanded='true'] button {
 }
 
 /* ------------------------------------------------------------------------
+   Doc Page Masthead
+   ------------------------------------------------------------------------ */
+.cw-doc-masthead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cw-space-2);
+}
+
+.cw-doc-eyebrow {
+  color: var(--cw-link);
+  font-family: var(--sl-font-mono);
+  font-size: var(--cw-text-xs);
+  font-weight: 500;
+  letter-spacing: 0.09em;
+}
+
+.cw-doc-masthead h1 {
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin: 0;
+}
+
+.cw-doc-lede {
+  color: var(--cw-text-muted);
+  font-size: var(--cw-text-lede);
+  line-height: 1.55;
+  margin: var(--cw-space-1) 0 0;
+  max-width: 60ch;
+}
+
+/* ------------------------------------------------------------------------
    Sidebar and "On this page"
    ------------------------------------------------------------------------ */
-/* Group labels are eyebrows, not headings: the pages under them are what a
-   reader scans. */
+.sidebar-pane {
+  border-inline-end: 1px solid var(--cw-line);
+}
+
 .sidebar-content .top-level > li > details > summary .large {
   color: var(--cw-text-muted);
   font-family: var(--sl-font-mono);
   font-size: var(--cw-text-xs);
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
 .sidebar-content a {
+  border-radius: var(--cw-radius-sm);
   font-size: var(--cw-text-ui);
+  transition: color 120ms ease, background-color 120ms ease;
 }
 
 .sidebar-content ul ul li {
   border-inline-start-color: var(--cw-line);
 }
 
-/* The active page is marked by a 2px accent bar on the left edge, not by
-   Starlight's filled block. */
 .sidebar-content a[aria-current='page'] {
-  background-color: transparent;
+  background-color: var(--cw-accent-tint);
   border-inline-start: 2px solid var(--sl-color-accent);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
   color: var(--cw-link);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 starlight-toc h2,
@@ -166,7 +223,7 @@ starlight-toc h2 {
   font-family: var(--sl-font-mono);
   font-size: var(--cw-text-xs);
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
@@ -174,7 +231,7 @@ starlight-toc h2 {
    Prose
    ------------------------------------------------------------------------ */
 .sl-markdown-content {
-  line-height: 1.65;
+  line-height: 1.68;
   overflow-wrap: anywhere;
 }
 
@@ -182,8 +239,11 @@ starlight-toc h2 {
   color: var(--cw-text-2);
 }
 
-/* A hairline and a fixed step of space open each section, so a long page
-   reads as a list of sections rather than one column of text. */
+.sl-markdown-content strong {
+  color: var(--cw-text);
+  font-weight: 600;
+}
+
 .sl-markdown-content .sl-heading-wrapper.level-h2 {
   border-top: 1px solid var(--cw-line);
   margin-top: var(--cw-space-7);
@@ -205,13 +265,21 @@ starlight-toc h2 {
 }
 
 .sl-markdown-content a {
+  color: var(--cw-link);
   text-decoration-color: var(--cw-link-underline);
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.22em;
+}
+
+.sl-markdown-content a:hover {
+  text-decoration-color: var(--sl-color-accent);
 }
 
 .sl-markdown-content blockquote {
   background: var(--cw-quote-background);
-  border-inline-start-color: var(--sl-color-accent);
+  border: 1px solid var(--cw-line);
+  border-inline-start: 3px solid var(--sl-color-accent);
+  border-radius: var(--cw-radius-sm);
+  padding: var(--cw-space-4) var(--cw-space-5);
 }
 
 .sl-markdown-content .starlight-aside {
@@ -223,6 +291,73 @@ starlight-toc h2 {
   border-radius: var(--cw-radius);
 }
 
+/* Styled native disclosures inside prose (e.g. Install without npm, Build from source) */
+.sl-markdown-content details:not(.cw-release) {
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-line);
+  border-radius: var(--cw-radius);
+  box-shadow: var(--cw-shadow-card);
+  margin-block: var(--cw-space-4);
+  padding: 0;
+}
+
+.sl-markdown-content details:not(.cw-release) > summary {
+  color: var(--cw-text);
+  cursor: pointer;
+  font-size: var(--cw-text-ui);
+  font-weight: 600;
+  list-style: none;
+  margin: 0;
+  padding: var(--cw-space-3) var(--cw-space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--cw-space-2);
+}
+
+.sl-markdown-content details:not(.cw-release) > summary::-webkit-details-marker,
+.sl-markdown-content details:not(.cw-release) > summary::marker {
+  display: none;
+}
+
+.sl-markdown-content details:not(.cw-release) > summary::before {
+  background: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  color: var(--cw-link);
+  content: '+';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--sl-font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  height: 1rem;
+  line-height: 1;
+  transform: none;
+  width: 1rem;
+}
+
+.sl-markdown-content details:not(.cw-release)[open] > summary {
+  border-bottom: 1px solid var(--cw-line);
+}
+
+.sl-markdown-content details:not(.cw-release)[open] > summary::before {
+  content: '−';
+  transform: none;
+}
+
+.sl-markdown-content details:not(.cw-release) > :not(summary) {
+  margin-inline: var(--cw-space-4);
+}
+
+.sl-markdown-content details:not(.cw-release) > :nth-child(2) {
+  margin-top: var(--cw-space-4);
+}
+
+.sl-markdown-content details:not(.cw-release) > :last-child {
+  margin-bottom: var(--cw-space-4);
+}
+
 /* ------------------------------------------------------------------------
    Inline code and tables
    ------------------------------------------------------------------------ */
@@ -232,16 +367,16 @@ starlight-toc h2 {
 }
 
 .sl-markdown-content code:not(pre code) {
-  border: 1px solid var(--sl-color-hairline-light);
+  background: var(--sl-color-bg-inline-code);
+  border: 1px solid var(--cw-line);
   border-radius: var(--cw-radius-sm);
+  color: var(--cw-text);
+  font-size: 0.875em;
+  padding: 0.1em 0.35em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   display: inline-block;
-  /* Leave room on a full-width code's last line for the punctuation after it;
-     the nowrap box below forbids a break there. */
   max-width: calc(100% - 3ch);
-  /* A single identifier wider than its container stays intact and scrolls
-     locally. Commands and paths wrap at the transform's token boundaries. */
   overflow-x: auto;
   vertical-align: bottom;
   white-space: nowrap;
@@ -249,14 +384,12 @@ starlight-toc h2 {
   word-break: normal;
 }
 
-/* See plugins/inline-code.mjs: the nowrap box keeps trailing punctuation with
-   the code, and the code's max-width above reserves room for it. Text decoration does not reach an inline-block's text, so a code
-   inside a link repeats the link underline itself. */
 .sl-markdown-content .cw-code-box {
   white-space: nowrap;
 }
 
 .sl-markdown-content a code:not(pre code) {
+  color: var(--cw-link);
   text-decoration: underline;
   text-decoration-color: var(--cw-link-underline);
   text-underline-offset: 0.2em;
@@ -264,12 +397,14 @@ starlight-toc h2 {
 
 .sl-markdown-content table {
   font-size: var(--cw-text-ui);
-  background-color: var(--sl-color-bg-inline-code);
+  background-color: var(--cw-surface-elevated);
   border-collapse: separate;
   border-spacing: 0;
-  border: 1px solid var(--sl-color-hairline-light);
+  border: 1px solid var(--cw-line);
   border-radius: var(--cw-radius);
+  box-shadow: var(--cw-shadow-card);
   overflow-x: auto;
+  width: 100%;
 }
 
 .sl-markdown-content table code:not(pre code) {
@@ -280,11 +415,9 @@ starlight-toc h2 {
 
 .sl-markdown-content table th,
 .sl-markdown-content table td {
-  border-bottom: 1px solid var(--sl-color-hairline-light);
-  border-right: 1px solid var(--sl-color-hairline-light);
+  border-bottom: 1px solid var(--cw-line);
+  border-right: 1px solid var(--cw-line);
   padding: var(--cw-cell-padding) var(--cw-space-4);
-  /* Cells in a row start at the same top edge. Without this the Scope text
-     baseline/bottom-aligned against a multi-line path chip. */
   vertical-align: top;
 }
 
@@ -294,6 +427,12 @@ starlight-toc h2 {
 
 .sl-markdown-content table th {
   background-color: var(--cw-table-heading);
+  color: var(--cw-text-muted);
+  font-family: var(--sl-font-mono);
+  font-size: var(--cw-text-xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .sl-markdown-content table th:last-child,
@@ -318,7 +457,7 @@ starlight-toc h2 {
    Footer
    ------------------------------------------------------------------------ */
 .cw-footer {
-  align-items: baseline;
+  align-items: center;
   border-top: 1px solid var(--cw-line);
   color: var(--cw-text-muted);
   display: flex;
@@ -327,11 +466,32 @@ starlight-toc h2 {
   gap: var(--cw-space-3) var(--cw-space-6);
   justify-content: space-between;
   margin-top: var(--cw-space-7);
-  padding-top: var(--cw-space-5);
+  padding-block: var(--cw-space-5) var(--cw-space-4);
 }
 
-.cw-footer p {
-  margin: 0;
+.cw-footer-brand {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--cw-space-2);
+}
+
+.cw-footer-dot {
+  background: var(--sl-color-accent);
+  border-radius: 50%;
+  display: inline-block;
+  height: 7px;
+  width: 7px;
+}
+
+.cw-footer-name {
+  color: var(--cw-text);
+  font-weight: 600;
+}
+
+.cw-footer-ref {
+  color: var(--cw-text-muted);
+  font-family: var(--sl-font-mono);
+  font-size: var(--cw-text-xs);
 }
 
 .cw-footer-nav {
@@ -341,8 +501,9 @@ starlight-toc h2 {
 }
 
 .cw-footer a {
-  color: var(--cw-text-2);
+  color: var(--cw-text-muted);
   text-decoration: none;
+  transition: color 150ms ease;
 }
 
 .cw-footer a:hover,

@@ -42,9 +42,13 @@ export const heading = (node, name, depth = 2) => node.type === 'heading' &&
 function splitFrontmatter(file, text) {
   const match = text.match(/^---[\t ]*\r?\n([\s\S]*?)^---[\t ]*(?:\r?\n|$)/m);
   if (!match || match.index !== 0) return { metadata: {}, source: text };
+  // Rescue unquoted inline hashtags (e.g. `#scribe`) in single-line summary values
+  // that standard YAML would otherwise strip as comments.
+  const rawYaml = match[1].replace(/^(summary[\t ]*:[\t ]*)([^"'\r\n|>].*\s#[a-zA-Z0-9_-].*)$/gm, (_, prefix, val) =>
+    `${prefix}${JSON.stringify(val.trim())}`);
   let metadata;
   try {
-    metadata = yaml(match[1]) ?? {};
+    metadata = yaml(rawYaml) ?? {};
   } catch (error) {
     fail(file, (error.linePos?.[0]?.line ?? 1) + 1, 'invalid YAML frontmatter');
   }
@@ -110,6 +114,93 @@ function headerInfo(children) {
   };
 }
 
+function inferInstallLabel(command) {
+  if (/\bnpm\s+install\b/.test(command)) return 'npm';
+  if (/\bcargo\s+install\b/.test(command)) return 'cargo';
+  if (/\bbrew\s+install\b/.test(command)) return 'Homebrew';
+  if (/\binstall\.sh\b|\bcurl\b/.test(command)) return 'install.sh';
+  return 'Shell';
+}
+
+function extractDetailsInstallMethods(nodes) {
+  const methods = [];
+  let current = null;
+  for (const node of nodes) {
+    if (node.type === 'html') {
+      const openMatch = node.value.match(/<details\b[^>]*>[\s\S]*?<summary\b[^>]*>([\s\S]*?)<\/summary>/i);
+      if (openMatch) {
+        const label = openMatch[1].replace(/<[^>]+>/g, '').trim();
+        current = { label, nodes: [] };
+        const inlineAfterSummary = node.value.slice(openMatch.index + openMatch[0].length);
+        const closeIdx = inlineAfterSummary.search(/<\/details>/i);
+        const bodyText = (closeIdx >= 0 ? inlineAfterSummary.slice(0, closeIdx) : inlineAfterSummary).trim();
+        if (bodyText) current.nodes.push(...tree(bodyText).children);
+        if (closeIdx >= 0) {
+          methods.push(current);
+          current = null;
+        }
+        continue;
+      }
+      if (current && /<\/details>/i.test(node.value)) {
+        methods.push(current);
+        current = null;
+        continue;
+      }
+    }
+    if (current) current.nodes.push(node);
+  }
+  if (current) methods.push(current);
+
+  const result = [];
+  for (const item of methods) {
+    const codeBlock = item.nodes.find((n) => n.type === 'code' && n.value?.trim());
+    if (codeBlock) {
+      result.push({
+        label: item.label || inferInstallLabel(codeBlock.value),
+        command: codeBlock.value.trim(),
+        lang: codeBlock.lang || 'sh',
+      });
+      continue;
+    }
+    // Fallback: inline shell command inside a paragraph (e.g. "run `cargo install ...`").
+    const inlineCodes = item.nodes.flatMap((n) => [...walk(n)])
+      .filter((n) => n.type === 'inlineCode' && /\b(?:cargo|npm|sh|curl|brew|make|git)\b/.test(n.value));
+    if (inlineCodes.length) {
+      result.push({
+        label: item.label || inferInstallLabel(inlineCodes[0].value),
+        command: inlineCodes[0].value.trim(),
+        lang: 'sh',
+      });
+    }
+  }
+  return result;
+}
+
+export function extractInstallMethods(quickNodes, latestRelease) {
+  const methods = [];
+  const primary = quickNodes.find((node) => node.type === 'code' && node.value?.trim());
+  if (primary) {
+    methods.push({
+      label: inferInstallLabel(primary.value),
+      command: primary.value.trim(),
+      lang: primary.lang || 'sh',
+    });
+  }
+  for (const alt of extractDetailsInstallMethods(quickNodes)) {
+    if (!methods.some((existing) => existing.label.toLowerCase() === alt.label.toLowerCase())) {
+      methods.push(alt);
+    }
+  }
+  return methods.map((method) => {
+    const pinned = latestRelease ? method.command.replace(/\bvX\.Y\.Z\b/g, `v${latestRelease}`) : method.command;
+    return {
+      ...method,
+      command: pinned,
+      versionPinned: pinned !== method.command,
+    };
+  });
+}
+
 export function readme(text) {
   const file = 'README.md';
   const { children } = tree(text);
@@ -145,10 +236,16 @@ export function readme(text) {
   }
   if (!description.length || description[0] === statusParagraph) fail(file, lineOf(children[next] ?? {}), 'missing description after the README header');
   if (!status.length) fail(file, lineOf(description.at(-1)), 'missing status line');
+
+  const why = section(children, children.findIndex((node) => heading(node, 'why')));
+  const howItWorks = section(children, children.findIndex((node) => heading(node, 'how it works')));
+  const features = section(children, children.findIndex((node) => heading(node, 'features')));
+
   const licence = section(children, children.findIndex((node) => heading(node, 'licence') || heading(node, 'license')));
   const footerLink = licence.flatMap((node) => [...walk(node)]).find((node) => node.type === 'link' || node.type === 'linkReference');
 
   return { name, tagline, taglineNode, description, status, quick, quickHeading: children[quickHeading],
+    why, howItWorks, features,
     footerLink, definitions: children.filter((node) => node.type === 'definition') };
 }
 
@@ -164,16 +261,38 @@ export function changelog(file, text) {
   const title = children.find((node) => node.type === 'heading' && node.depth === 1);
   const visible = [];
   let latestRelease = null;
+  let latestReleaseDate = null;
+  let releaseCount = 0;
+  let inLatest = false;
+  let latestExcerpt = '';
   let unreleased = false;
   for (const node of children) {
     if (node === title) continue;
     if (node.type === 'heading' && node.depth === 2) {
       unreleased = /^\[?unreleased\]?$/i.test(plain(node).trim());
       const info = releaseInfo(plain(node));
-      if (info) latestRelease ??= info.version;
+      if (info) {
+        releaseCount++;
+        if (!latestRelease) {
+          latestRelease = info.version;
+          latestReleaseDate = info.date ?? null;
+          inLatest = true;
+        } else {
+          inLatest = false;
+        }
+      } else {
+        inLatest = false;
+      }
+    } else if (inLatest && !latestExcerpt) {
+      if (node.type === 'paragraph') {
+        latestExcerpt = plain(node).replace(/\s+/g, ' ').trim();
+      } else if (node.type === 'list' && node.children?.length) {
+        latestExcerpt = plain(node.children[0]).replace(/\s+/g, ' ').trim();
+      }
     }
     if (!unreleased) visible.push(node);
   }
   if (!latestRelease) fail(file, 1, 'missing a released version heading');
-  return { children: visible, titleNode: title, latestRelease };
+  if (latestExcerpt.length > 220) latestExcerpt = latestExcerpt.slice(0, 217).trimEnd() + '…';
+  return { children: visible, titleNode: title, latestRelease, latestReleaseDate, releaseCount, latestExcerpt };
 }

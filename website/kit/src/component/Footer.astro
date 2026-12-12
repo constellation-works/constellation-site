@@ -7,9 +7,100 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 
 {hasSidebar && <Default><slot /></Default>}
 <footer class="cw-footer">
+  <div class="cw-footer-brand">
+    <span class="cw-footer-dot" aria-hidden="true"></span>
+    <span class="cw-footer-name">{project.name}</span>
+    {project.latestRelease && <span class="cw-footer-ref">v{project.latestRelease}</span>}
+  </div>
   <nav class="cw-footer-nav" aria-label="Footer">
+    <a href="/changelog/">Changelog</a>
     {project.licence && <a href={project.licence.href}>{project.licence.label}</a>}
     <a href={project.repository}>GitHub</a>
     <a href="https://constellation-works.com">constellation-works.com</a>
   </nav>
 </footer>
+
+<script>
+  // Interactive install workbench: method tab switching + copy to clipboard.
+  for (const wb of document.querySelectorAll<HTMLElement>('[data-cw-workbench]')) {
+    const tabs = [...wb.querySelectorAll<HTMLButtonElement>('[data-cw-tab]')];
+    const panels = [...wb.querySelectorAll<HTMLElement>('[data-cw-panel]')];
+    const copyBtn = wb.querySelector<HTMLButtonElement>('[data-cw-copy]');
+    const copyText = copyBtn?.querySelector<HTMLElement>('.cw-wb-copy-text');
+
+    const activate = (index: number) => {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((panel, i) => {
+        const active = i === index;
+        panel.classList.toggle('is-active', active);
+        panel.hidden = !active;
+      });
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(index));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        const next = (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        activate(next);
+        tabs[next].focus();
+      });
+    });
+
+    if (copyBtn) {
+      let timer: number | undefined;
+      copyBtn.addEventListener('click', async () => {
+        const activePanel = panels.find((p) => !p.hidden) ?? panels[0];
+        const code = activePanel?.querySelector('code')?.textContent?.trim() ?? '';
+        if (!code) return;
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(code);
+          } else {
+            const area = document.createElement('textarea');
+            area.value = code;
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand('copy');
+            area.remove();
+          }
+          copyBtn.classList.add('is-copied');
+          if (copyText) copyText.textContent = 'Copied';
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            copyBtn.classList.remove('is-copied');
+            if (copyText) copyText.textContent = 'Copy';
+          }, 1800);
+        } catch {}
+      });
+    }
+  }
+
+  // Documentation directory filter pills (present when a project has > 6 pages).
+  for (const bar of document.querySelectorAll<HTMLElement>('.cw-doc-filters')) {
+    const section = bar.closest('.cw-docs-section');
+    const items = section ? [...section.querySelectorAll<HTMLElement>('.cw-index > li')] : [];
+    const buttons = [...bar.querySelectorAll<HTMLButtonElement>('[data-cw-filter]')];
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.cwFilter ?? 'all';
+        buttons.forEach((other) => {
+          const active = other === btn;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-pressed', String(active));
+        });
+        items.forEach((item) => {
+          const match = selected === 'all' || item.dataset.cwCat === selected;
+          item.hidden = !match;
+        });
+      });
+    });
+  }
+</script>

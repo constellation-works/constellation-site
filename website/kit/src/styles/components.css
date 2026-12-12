@@ -1,49 +1,137 @@
-/* Shared document index, pagination and release disclosures. */
+/* Shared document atlas directory, pagination and changelog release cards. */
 
 /* ------------------------------------------------------------------------
-   Index list: a page title and one line about it, the whole row a link.
-   Section index pages, the homepage and /tasks/ use it.
+   Documentation Atlas (.cw-index)
    ------------------------------------------------------------------------ */
+.cw-doc-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cw-space-2);
+  margin-top: var(--cw-space-4);
+}
+
+.cw-filter-pill {
+  align-items: center;
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-line);
+  border-radius: var(--cw-radius-pill);
+  color: var(--cw-text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--sl-font);
+  font-size: var(--cw-text-sm);
+  font-weight: 500;
+  gap: 0.4rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.cw-filter-pill:hover {
+  border-color: var(--cw-accent-ring);
+  color: var(--cw-text);
+}
+
+.cw-filter-pill.is-active {
+  background: var(--sl-color-accent);
+  border-color: var(--sl-color-accent);
+  color: var(--cw-accent-on);
+}
+
+.cw-filter-count {
+  font-family: var(--sl-font-mono);
+  font-size: var(--cw-text-xs);
+  opacity: 0.78;
+}
+
 .cw-index {
+  display: grid;
+  gap: var(--cw-space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   list-style: none;
-  margin: var(--cw-space-4) 0 0;
+  margin: var(--cw-space-5) 0 0;
   padding: 0;
 }
 
-.cw-index > li {
+.cw-index.cw-index-compact {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sl-markdown-content .cw-index > li {
+  display: flex;
   margin: 0;
 }
 
-.cw-index > li + li {
-  border-top: 1px solid var(--cw-line);
+.sl-markdown-content .cw-index a > * {
+  margin-top: 0;
+}
+
+.cw-index > li[hidden] {
+  display: none;
 }
 
 .cw-index a {
-  align-items: baseline;
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-line);
+  border-radius: var(--cw-radius);
+  box-shadow: var(--cw-shadow-card);
   color: var(--cw-text);
-  column-gap: var(--cw-space-5);
-  display: grid;
-  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
-  /* The row's text shares the left edge of the heading above it; the hover
-     surface extends one step past it on each side. */
-  margin-inline: calc(var(--cw-space-2) * -1);
-  padding: var(--cw-space-3) var(--cw-space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cw-space-2);
+  padding: var(--cw-space-4) var(--cw-space-5);
   text-decoration: none;
+  width: 100%;
+  transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
 }
 
 .cw-index a:hover,
 .cw-index a:focus-visible {
-  background: var(--cw-surface);
+  border-color: var(--cw-accent-ring);
+  text-decoration: none;
+  transform: translateY(-1px);
 }
 
 .cw-index a:focus-visible {
   outline: 2px solid var(--sl-color-accent);
-  outline-offset: -2px;
+  outline-offset: 2px;
+}
+
+.cw-index-meta {
+  align-items: center;
+  display: flex;
+  gap: var(--cw-space-2);
+  justify-content: space-between;
+}
+
+.cw-index-route {
+  color: var(--cw-text-muted);
+  font-family: var(--sl-font-mono);
+  font-size: var(--cw-text-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cw-index-badge {
+  background: var(--cw-surface-recessed);
+  border: 1px solid var(--cw-line);
+  border-radius: var(--cw-radius-pill);
+  color: var(--cw-text-muted);
+  flex: none;
+  font-family: var(--sl-font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  padding: 0.12rem 0.5rem;
+  text-transform: uppercase;
 }
 
 .cw-index-title {
-  font-size: var(--cw-text-body);
+  color: var(--cw-text);
+  font-size: 1.0625rem;
   font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
 }
 
 .cw-index a:hover .cw-index-title,
@@ -53,60 +141,103 @@
 
 .cw-index-desc {
   color: var(--cw-text-muted);
+  display: -webkit-box;
   font-size: var(--cw-text-ui);
-  line-height: 1.5;
+  line-height: 1.55;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
-@media (max-width: 40rem) {
-  .cw-index a {
+@media (max-width: 48rem) {
+  .cw-index {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--cw-space-1);
   }
 }
 
 /* ------------------------------------------------------------------------
-   Previous/Next pagination. Starlight's default title size sits above the
-   site scale and outweighs the page's own h2. Cap it at the h2 token.
-   The extra element in the selector outranks Starlight's
-   scoped rule regardless of stylesheet order.
+   Previous/Next pagination
    ------------------------------------------------------------------------ */
+.pagination-links a {
+  background: var(--cw-surface-elevated);
+  border-color: var(--cw-line);
+  border-radius: var(--cw-radius);
+  box-shadow: var(--cw-shadow-card);
+}
+
+.pagination-links a:hover {
+  border-color: var(--cw-accent-ring);
+}
+
 .pagination-links a .link-title {
-  font-size: var(--cw-text-h2);
+  font-size: var(--cw-text-lede);
+  font-weight: 600;
 }
 
+/* ------------------------------------------------------------------------
+   Changelog release cards
+   ------------------------------------------------------------------------ */
 .sl-markdown-content .cw-release {
-  border-inline-start: 0;
-  border-top: 1px solid var(--cw-line);
-  margin-top: 0;
-  padding-inline-start: 0;
-  scroll-margin-top: var(--cw-space-4);
+  background: var(--cw-surface-elevated);
+  border: 1px solid var(--cw-line);
+  border-radius: var(--cw-radius);
+  box-shadow: var(--cw-shadow-card);
+  margin-block: var(--cw-space-4);
+  padding: 0;
+  scroll-margin-top: var(--cw-space-5);
 }
 
-.cw-release:first-of-type {
-  border-top: 0;
+.sl-markdown-content .cw-release.cw-release-is-latest {
+  border-color: var(--cw-accent-ring);
+  border-inline-start: 3px solid var(--sl-color-accent);
 }
 
 .cw-release > summary {
+  align-items: center;
   cursor: pointer;
-  padding: var(--cw-space-4) 0;
+  display: flex;
+  list-style: none;
   margin: 0;
+  padding: var(--cw-space-4) var(--cw-space-5);
+}
+
+.cw-release > summary::-webkit-details-marker,
+.cw-release > summary::marker {
+  display: none;
 }
 
 .cw-release > summary::before {
   color: var(--cw-link);
-  margin-inline: 0 var(--cw-space-2);
+  content: '▸';
+  display: inline-block;
+  font-size: 0.9rem;
+  margin-inline-end: var(--cw-space-3);
+  transition: transform 150ms ease;
+}
+
+.cw-release[open] > summary {
+  border-bottom: 1px solid var(--cw-line);
+}
+
+.cw-release[open] > summary::before {
+  transform: rotate(90deg);
 }
 
 .cw-release > summary:focus-visible {
-  border-radius: var(--cw-radius-sm);
-  outline: 2px solid var(--cw-link);
-  outline-offset: var(--cw-space-1);
+  border-radius: var(--cw-radius);
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: -2px;
 }
 
 .cw-release-heading {
-  display: inline;
+  align-items: center;
+  color: var(--cw-text);
+  display: inline-flex;
+  flex-wrap: wrap;
   font-family: var(--sl-font-mono);
-  font-size: var(--cw-text-h2);
+  font-size: 1.125rem;
+  font-weight: 600;
+  gap: var(--cw-space-3);
 }
 
 .cw-release-heading time {
@@ -114,33 +245,37 @@
   display: inline-block;
   font-size: var(--cw-text-sm);
   font-weight: 400;
-  margin-inline-start: var(--cw-space-3);
 }
 
 .cw-release-latest {
   background: var(--sl-color-accent);
   border-radius: var(--cw-radius-pill);
-  color: var(--sl-color-black);
-  font-family: var(--sl-font);
+  color: var(--cw-accent-on);
+  font-family: var(--sl-font-mono);
   font-size: var(--cw-text-xs);
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   line-height: 1;
-  margin-inline-start: var(--cw-space-3);
-  padding: var(--cw-space-1) var(--cw-space-2);
-  vertical-align: middle;
+  padding: 0.25rem 0.55rem;
+  text-transform: uppercase;
 }
 
 .cw-release-body {
   margin-top: 0;
-  padding-bottom: var(--cw-space-5);
+  padding: var(--cw-space-5);
+}
+
+.cw-release-body > :first-child {
+  margin-top: 0;
 }
 
 .cw-breaking {
   background: var(--cw-caution-bg);
   border: 1px solid var(--cw-caution-line);
-  border-radius: var(--cw-radius);
-  margin-block: var(--cw-space-5);
-  padding: var(--cw-space-3) var(--cw-space-4);
+  border-inline-start: 3px solid var(--cw-caution-text);
+  border-radius: var(--cw-radius-sm);
+  margin-block: var(--cw-space-4);
+  padding: var(--cw-space-4);
 }
 
 .cw-breaking :is(h3, p, li) {

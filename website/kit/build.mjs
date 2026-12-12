@@ -9,7 +9,9 @@ import { parse as toml } from 'smol-toml';
 import { slug } from 'github-slugger';
 import { openCheckout } from './lib/checkout.mjs';
 import { checkText, createGuard } from './lib/guard.mjs';
-import { changelog, doc, escapeHtml, fail, lineOf, plain, readme, renderMarkdown } from './lib/markdown.mjs';
+import {
+  changelog, doc, escapeHtml, extractInstallMethods, fail, lineOf, plain, readme, renderMarkdown,
+} from './lib/markdown.mjs';
 
 const kit = fileURLToPath(new URL('.', import.meta.url));
 const groups = { guide: 'Guides', reference: 'Reference' };
@@ -60,42 +62,275 @@ function content(title, description, body, extra = {}) {
   return `---\n${fields.join('\n')}\n---\n\n${body}\n`;
 }
 
-function homeBody(home, pages) {
-  const items = pages.map(({ title, link, description }) =>
-    `  <li><a href="${link}"><span class="cw-index-title">${escapeHtml(title)}</span><span class="cw-index-desc">${escapeHtml(description)}</span></a></li>`);
+function compactLicenceLabel(licence) {
+  if (!licence?.label) return 'MIT';
+  const text = licence.label.trim();
+  if (/^mit\b/i.test(text)) return 'MIT';
+  if (/^apache\b/i.test(text)) return 'Apache-2.0';
+  return text.length > 16 ? text.slice(0, 15) + '…' : text;
+}
+
+function pageCategory(page) {
+  const parts = page.id.split('/');
+  if (parts.length > 1) return parts[0];
+  return page.type === 'reference' ? 'reference' : 'overview';
+}
+
+function categoryLabel(key) {
+  if (key === 'overview') return 'Overview';
+  if (key === 'reference') return 'Command reference';
+  if (key === 'guide') return 'Guides';
+  return key.charAt(0).toUpperCase() + key.slice(1);
+}
+
+function compactTabLabel(label) {
+  const clean = label.trim();
+  if (/^install without npm$/i.test(clean)) return 'install.sh';
+  if (/^build from (?:a )?(?:source|checkout)$/i.test(clean)) return 'Source';
+  return clean;
+}
+
+function renderWorkbench(installMethods, meta) {
+  if (!installMethods.length) return '';
+  const tabs = installMethods.map((method, idx) =>
+    `<button type="button" class="cw-wb-tab${idx === 0 ? ' is-active' : ''}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" data-cw-tab="${idx}" title="${escapeHtml(method.label)}">${escapeHtml(compactTabLabel(method.label))}</button>`,
+  ).join('');
+  const panels = installMethods.map((method, idx) => {
+    const codeHtml = escapeHtml(method.command);
+    const pinBadge = method.versionPinned && meta.latestRelease
+      ? `<span class="cw-wb-pin">pinned to v${escapeHtml(meta.latestRelease)}</span>`
+      : '';
+    return `<div class="cw-wb-panel${idx === 0 ? ' is-active' : ''}" role="tabpanel" data-cw-panel="${idx}"${idx === 0 ? '' : ' hidden'}>${pinBadge}<pre class="cw-wb-pre"><code class="cw-wb-code">${codeHtml}</code></pre></div>`;
+  }).join('');
+
+  const pageCount = `${meta.pageCount} ${meta.pageCount === 1 ? 'page' : 'pages'}`;
+  const releaseLabel = meta.latestRelease ? `v${meta.latestRelease}` : meta.ref;
+  const licenceLabel = compactLicenceLabel(meta.licence);
+
+  return [
+    '<div class="cw-workbench" data-cw-workbench>',
+    '  <div class="cw-wb-bar">',
+    '    <div class="cw-wb-tabs" role="tablist" aria-label="Installation methods">',
+    '      <span class="cw-wb-dot" aria-hidden="true"></span>',
+    `      ${tabs}`,
+    '    </div>',
+    '    <button type="button" class="cw-wb-copy" data-cw-copy aria-label="Copy install command">',
+    '      <svg class="cw-wb-icon-copy" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"></rect><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"></path></svg>',
+    '      <svg class="cw-wb-icon-check" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"></path></svg>',
+    '      <span class="cw-wb-copy-text">Copy</span>',
+    '    </button>',
+    '  </div>',
+    `  <div class="cw-wb-body">${panels}</div>`,
+    '  <div class="cw-wb-ledger">',
+    `    <div class="cw-wb-stat"><span class="cw-wb-stat-k">Release</span><a class="cw-wb-stat-v" href="/changelog/">${escapeHtml(releaseLabel)}</a></div>`,
+    `    <div class="cw-wb-stat"><span class="cw-wb-stat-k">Docs</span><a class="cw-wb-stat-v" href="#documentation">${escapeHtml(pageCount)}</a></div>`,
+    `    <div class="cw-wb-stat"><span class="cw-wb-stat-k">Licence</span><span class="cw-wb-stat-v">${escapeHtml(licenceLabel)}</span></div>`,
+    '  </div>',
+    '</div>',
+  ].join('\n');
+}
+
+function renderListCards(listNode) {
+  const items = listNode.children.map((item, idx) => {
+    const num = String(idx + 1).padStart(2, '0');
+    const firstPara = item.children?.[0];
+    let lead = '';
+    let bodyNodes = item.children ?? [];
+    if (firstPara?.type === 'paragraph' && firstPara.children?.[0]?.type === 'strong') {
+      lead = plain(firstPara.children[0]).trim().replace(/\.$/, '');
+      const rest = firstPara.children.slice(1).map((child, i) => {
+        if (i === 0 && child.type === 'text') {
+          return { ...child, value: child.value.replace(/^\s*[.:—–-]\s*/, '').replace(/^\s+/, '') };
+        }
+        return child;
+      });
+      bodyNodes = [{ ...firstPara, children: rest }, ...item.children.slice(1)];
+    }
+    const bodyMd = renderMarkdown(bodyNodes);
+    const titleHtml = lead ? `<h3 class="cw-card-title">${escapeHtml(lead)}</h3>` : '';
+    return `<article class="cw-cap-card"><span class="cw-card-num" aria-hidden="true">${num}</span>${titleHtml}\n<div class="cw-card-body">\n\n${bodyMd}\n\n</div>\n</article>`;
+  });
+  return `<div class="cw-cap-grid">\n${items.join('\n')}\n</div>`;
+}
+
+function renderOverviewBand(home) {
+  const blocks = [];
+  if (home.howItWorks?.length) {
+    const codeIndex = home.howItWorks.findIndex((node) => node.type === 'code');
+    if (codeIndex >= 0) {
+      const codeNode = home.howItWorks[codeIndex];
+      const proseNodes = home.howItWorks.filter((_, idx) => idx !== codeIndex);
+      const transcript = escapeHtml(codeNode.value.trim());
+      blocks.push([
+        '<div class="cw-how-split">',
+        '  <div class="cw-how-prose">',
+        '',
+        renderMarkdown(proseNodes),
+        '',
+        '  </div>',
+        '  <figure class="cw-transcript">',
+        '    <figcaption class="cw-transcript-head"><span class="cw-wb-dot" aria-hidden="true"></span><span>Session flow</span></figcaption>',
+        `    <pre class="cw-transcript-pre"><code>${transcript}</code></pre>`,
+        '  </figure>',
+        '</div>',
+      ].join('\n'));
+    } else {
+      const paragraphs = home.howItWorks.filter((node) => node.type === 'paragraph');
+      const others = home.howItWorks.filter((node) => node.type !== 'paragraph');
+      if (paragraphs.length >= 2 && others.length === 0) {
+        const cards = paragraphs.map((para, idx) =>
+          `<div class="cw-flow-step"><span class="cw-card-num" aria-hidden="true">${String(idx + 1).padStart(2, '0')}</span>\n<div class="cw-flow-body">\n\n${renderMarkdown([para])}\n\n</div>\n</div>`,
+        );
+        blocks.push(`<div class="cw-flow-grid">\n${cards.join('\n')}\n</div>`);
+      } else {
+        blocks.push(`<div class="cw-overview-prose">\n\n${renderMarkdown(home.howItWorks)}\n\n</div>`);
+      }
+    }
+  }
+
+  for (const [label, nodes] of [['Why', home.why], ['Capabilities', home.features]]) {
+    if (!nodes?.length) continue;
+    const listIdx = nodes.findIndex((node) => node.type === 'list');
+    if (listIdx >= 0) {
+      const before = nodes.slice(0, listIdx);
+      const after = nodes.slice(listIdx + 1);
+      const parts = [];
+      parts.push(`<div class="cw-subband-label">${escapeHtml(label)}</div>`);
+      if (before.length) parts.push(`<div class="cw-overview-prose">\n\n${renderMarkdown(before)}\n\n</div>`);
+      parts.push(renderListCards(nodes[listIdx]));
+      if (after.length) parts.push(`<div class="cw-overview-note">\n\n${renderMarkdown(after)}\n\n</div>`);
+      blocks.push(`<div class="cw-subband">\n${parts.join('\n')}\n</div>`);
+    } else {
+      blocks.push(`<div class="cw-subband"><div class="cw-subband-label">${escapeHtml(label)}</div>\n\n${renderMarkdown(nodes)}\n\n</div>`);
+    }
+  }
+
+  if (!blocks.length) return '';
+  return [
+    '<section class="cw-overview-band" aria-labelledby="how-it-works-heading">',
+    '<div class="cw-section-head">',
+    '  <span class="cw-section-index">01 // OVERVIEW</span>',
+    '  <h2 id="how-it-works-heading" class="cw-section-title">How it works</h2>',
+    '</div>',
+    blocks.join('\n'),
+    '</section>',
+  ].join('\n');
+}
+
+function renderDocFilter(pages) {
+  if (pages.length <= 6) return '';
+  const counts = new Map();
+  for (const page of pages) {
+    const cat = pageCategory(page);
+    counts.set(cat, (counts.get(cat) ?? 0) + 1);
+  }
+  if (counts.size <= 1) return '';
+  const buttons = [
+    `<button type="button" class="cw-filter-pill is-active" data-cw-filter="all" aria-pressed="true">All <span class="cw-filter-count">${pages.length}</span></button>`,
+    ...[...counts.entries()].map(([key, count]) =>
+      `<button type="button" class="cw-filter-pill" data-cw-filter="${escapeHtml(key)}" aria-pressed="false">${escapeHtml(categoryLabel(key))} <span class="cw-filter-count">${count}</span></button>`),
+  ];
+  return `<div class="cw-doc-filters" role="group" aria-label="Filter documentation pages">${buttons.join('')}</div>`;
+}
+
+function renderReleaseStrip(releases, sectionNum) {
+  if (!releases.latestRelease) return '';
+  const dateHtml = releases.latestReleaseDate
+    ? `<time class="cw-rel-date" datetime="${escapeHtml(releases.latestReleaseDate)}">${escapeHtml(releases.latestReleaseDate)}</time>`
+    : '';
+  const countLabel = `${releases.releaseCount} ${releases.releaseCount === 1 ? 'release' : 'releases'} published`;
+  const excerptHtml = releases.latestExcerpt
+    ? `<p class="cw-rel-excerpt">${escapeHtml(releases.latestExcerpt)}</p>`
+    : '';
+  return [
+    '<section class="cw-release-strip" aria-labelledby="latest-release-heading">',
+    '<div class="cw-release-strip-inner">',
+    '  <div class="cw-release-strip-copy">',
+    `    <span class="cw-section-index">${sectionNum} // RELEASES</span>`,
+    `    <div class="cw-rel-line"><h2 id="latest-release-heading" class="cw-rel-ver">v${escapeHtml(releases.latestRelease)}</h2>${dateHtml}<span class="cw-rel-count">${escapeHtml(countLabel)}</span></div>`,
+    `    ${excerptHtml}`,
+    '  </div>',
+    '  <div class="cw-release-strip-action">',
+    '    <a class="cw-button" href="/changelog/">View changelog <span class="cw-arrow" aria-hidden="true">→</span></a>',
+    '  </div>',
+    '</div>',
+    '</section>',
+  ].join('\n');
+}
+
+function homeBody(home, pages, meta) {
+  const hasOverview = Boolean(home.howItWorks?.length || home.why?.length || home.features?.length);
+  const quickNum = hasOverview ? '02' : '01';
+  const docsNum = hasOverview ? '03' : '02';
+  const relNum = hasOverview ? '04' : '03';
+  const firstDoc = pages[0]?.link ?? '/changelog/';
+  const installMethods = extractInstallMethods(home.quick, meta.latestRelease);
+  const workbenchHtml = renderWorkbench(installMethods, { ...meta, pageCount: pages.length });
+  const overviewHtml = renderOverviewBand(home);
+  const filterHtml = renderDocFilter(pages);
+
+  const items = pages.map((page) => {
+    const cat = pageCategory(page);
+    return `  <li data-cw-cat="${escapeHtml(cat)}"><a href="${page.link}"><span class="cw-index-meta"><span class="cw-index-route">${escapeHtml(page.link)}</span><span class="cw-index-badge">${escapeHtml(page.type)}</span></span><span class="cw-index-title">${escapeHtml(page.title)}</span><span class="cw-index-desc">${escapeHtml(page.description)}</span></a></li>`;
+  });
+
+  const versionPill = meta.latestRelease
+    ? `<a class="cw-hero-pill" href="/changelog/">v${escapeHtml(meta.latestRelease)}</a>`
+    : '';
+
   return `<div class="cw-landing">
 <section class="cw-hero">
+<div class="cw-hero-grid">
 <div class="cw-hero-copy">
+<div class="cw-hero-eyebrow"><span class="cw-hero-brand">Constellation Works</span><span class="cw-hero-sep" aria-hidden="true">/</span><span class="cw-hero-project">${escapeHtml(home.name)}</span>${versionPill}</div>
 <h1 id="_top" class="cw-hero-headline">${escapeHtml(home.tagline)}</h1>
 <div class="cw-hero-lede">
 
 ${renderMarkdown(home.description)}
 
 </div>
+<div class="cw-hero-actions"><a class="cw-button primary" href="${firstDoc}">Read the docs <span class="cw-arrow" aria-hidden="true">→</span></a><a class="cw-button" href="#quick-start">Quick start</a><a class="cw-button ghost" href="${escapeHtml(meta.repository)}">GitHub <span class="cw-arrow" aria-hidden="true">↗</span></a></div>
 <div class="cw-hero-status">
 
 ${renderMarkdown(home.status)}
 
 </div>
-<div class="cw-hero-actions"><a class="cw-button primary" href="#quick-start">Quick start</a></div>
+</div>
+${workbenchHtml ? `<div class="cw-hero-aside">\n${workbenchHtml}\n</div>` : ''}
 </div>
 </section>
 
-<section class="cw-home-section">
+${overviewHtml}
+
+<section class="cw-home-section cw-quickstart-section">
+<div class="cw-section-eyebrow">${quickNum} // QUICK START</div>
 
 ## Quick start
 
+<div class="cw-quickstart-body">
+
 ${renderMarkdown(home.quick)}
 
+</div>
 </section>
-<section class="cw-home-section">
+
+<section class="cw-home-section cw-docs-section">
+<div class="cw-section-head-row">
+<div>
+<div class="cw-section-eyebrow">${docsNum} // DOCUMENTATION</div>
 
 ## Documentation
 
-<ul class="cw-index">
+</div>
+<span class="cw-section-meta">${pages.length} ${pages.length === 1 ? 'page' : 'pages'}</span>
+</div>
+${filterHtml}
+<ul class="cw-index${pages.length <= 2 ? ' cw-index-compact' : ''}">
 ${items.join('\n')}
 </ul>
 </section>
+
+${renderReleaseStrip(meta.releases, relNum)}
 </div>`;
 }
 
@@ -151,8 +386,10 @@ function stageProject(root, checkout) {
 
   checkText('README.md', home.name);
   checkText('README.md', home.tagline, lineOf(home.taglineNode));
-  for (const section of ['description', 'status', 'quick']) {
-    home[section] = guard.rewrite('README.md', home[section], home.definitions);
+  for (const section of ['description', 'status', 'quick', 'why', 'howItWorks', 'features']) {
+    if (home[section]?.length) {
+      home[section] = guard.rewrite('README.md', home[section], home.definitions);
+    }
   }
 
   const licenceFile = ['LICENSE', 'LICENSE.md', 'LICENCE', 'LICENCE.md'].find((file) => checkout.kind(file) === 'blob');
@@ -166,10 +403,14 @@ function stageProject(root, checkout) {
     tagline: home.tagline,
     domain: declaration.domain,
     repository,
+    ref: checkout.ref,
     logo: logoPath,
     favicon: `/favicon${faviconExt}`,
     licence,
     latestRelease: releases.latestRelease,
+    latestReleaseDate: releases.latestReleaseDate,
+    releaseCount: releases.releaseCount,
+    pages: pages.map(({ title, link, description, type }) => ({ title, link, description, type })),
     groups: Object.entries(groups).flatMap(([type, label]) => {
       const entries = pages.filter((page) => page.type === type).map(({ title, link }) => ({ title, link }));
       return entries.length ? [{ label, pages: entries }] : [];
@@ -181,7 +422,16 @@ function stageProject(root, checkout) {
   writeFileSync(tokens, `:root {\n  --cw-accent-dark: ${declaration.accent.dark};\n  --cw-accent-light: ${declaration.accent.light};\n}\n\n` +
     readFileSync(tokens, 'utf8'));
 
-  writeFileSync(path.join(docsDir, 'index.md'), content(home.name, home.tagline, homeBody(home, pages), { template: 'splash' }));
+  writeFileSync(
+    path.join(docsDir, 'index.md'),
+    content(home.name, home.tagline, homeBody(home, pages, {
+      repository,
+      ref: checkout.ref,
+      licence,
+      latestRelease: releases.latestRelease,
+      releases,
+    }), { template: 'splash' }),
+  );
   for (const page of pages) {
     const anchor = slug(page.title.toLowerCase());
     const body = guard.rewrite(page.source, page.children);
