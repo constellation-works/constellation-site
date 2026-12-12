@@ -5,7 +5,7 @@ import { Icon } from '@astrojs/starlight/components';
 {/* Inlined so the chosen theme applies before first paint: no flash of the wrong theme. */}
 <script is:inline>
 	window.StarlightThemeProvider = (() => {
-		// Dark is the default until a visitor chooses light.
+		// Light is the default, whatever the OS prefers, until a visitor chooses dark.
 		const storageKey = 'cw-theme-choice';
 		// Merely touching localStorage throws when a browser blocks site data, so
 		// the read is guarded or the whole provider (and every picker) would die.
@@ -13,10 +13,10 @@ import { Icon } from '@astrojs/starlight/components';
 		try {
 			storedTheme = localStorage.getItem(storageKey);
 		} catch {}
-		const theme = storedTheme === 'light' ? 'light' : 'dark';
+		const theme = storedTheme === 'dark' ? 'dark' : 'light';
 		document.documentElement.dataset.theme = theme;
 		return {
-			updatePickers(theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark') {
+			updatePickers(theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light') {
 				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
 					const select = picker.querySelector('select');
 					if (select) select.value = theme;

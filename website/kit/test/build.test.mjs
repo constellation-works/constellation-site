@@ -6,6 +6,7 @@ import {
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 import { parse } from 'parse5';
 import { attr, plain, walk } from '../lib/markdown.mjs';
 
@@ -54,6 +55,32 @@ function byClass(nodes, name) {
   return nodes.filter((node) => attr(node, 'class')?.split(/\s+/).includes(name));
 }
 
+// Runs a page's inline theme provider as the browser does before first paint, with the
+// OS preferring dark, and returns the theme it sets. `stored` is the saved choice, or
+// 'blocked' for a browser that refuses site data.
+function firstTheme(output, file, stored) {
+  const script = elements(output, file).find((node) => node.tagName === 'script' &&
+    node.childNodes[0]?.value?.includes('StarlightThemeProvider ='));
+  assert.ok(script, `${file} has the inline theme provider`);
+  let head = script;
+  while (head && head.tagName !== 'head') head = head.parentNode;
+  assert.ok(head, `${file} runs the theme provider in <head>, before first paint`);
+  const root = { dataset: {} };
+  const context = {
+    window: {},
+    document: { documentElement: root, querySelectorAll: () => [], querySelector: () => null },
+    matchMedia: (query) => ({ matches: /prefers-color-scheme:\s*dark/.test(query) }),
+  };
+  Object.defineProperty(context, 'localStorage', {
+    get() {
+      if (stored === 'blocked') throw new Error('SecurityError: site data is blocked');
+      return { getItem: (key) => (key === 'cw-theme-choice' ? stored : null) };
+    },
+  });
+  vm.runInNewContext(script.childNodes[0].value, context);
+  return root.dataset.theme;
+}
+
 test('builds the fixture home, ordered docs, pinned repository links and release disclosures', (t) => {
   const output = path.join(sandbox(t), 'output');
   const buildResult = build(fixture, output);
@@ -70,6 +97,9 @@ test('builds the fixture home, ordered docs, pinned repository links and release
   assert.deepEqual(readFileSync(path.join(output, 'favicon.svg')), readFileSync(path.join(fixture, 'docs/assets/logo.svg')));
 
   const usage = elements(output, 'usage/index.html');
+  for (const page of [home, usage]) {
+    assert.equal(attr(page.find((node) => node.tagName === 'html'), 'data-theme'), 'light');
+  }
   assert.equal(plain(usage.find((node) => node.tagName === 'h1')), 'Using canon');
   assert.match(attr(usage.find((node) => attr(node, 'name') === 'description'), 'content'), /^Create a canon/);
   assert.ok(usage.some((node) => attr(node, 'href') === '/format/#record-fields'));
@@ -89,6 +119,18 @@ test('builds the fixture home, ordered docs, pinned repository links and release
   assert.equal(byClass(releases.flatMap((node) => [...walk(node)]), 'cw-breaking').length, 1);
   assert.doesNotMatch(plain(releases[0]), /This entry is excluded/);
   assert.ok(existsSync(path.join(output, 'pagefind/pagefind.js')));
+
+  // Light on a first visit, even when the OS prefers dark; a saved dark choice is kept.
+  for (const file of ['index.html', 'usage/index.html']) {
+    assert.equal(firstTheme(output, file, null), 'light', `${file}: clean storage`);
+    assert.equal(firstTheme(output, file, 'blocked'), 'light', `${file}: blocked storage`);
+    assert.equal(firstTheme(output, file, 'dark'), 'dark', `${file}: saved dark`);
+    assert.equal(firstTheme(output, file, 'light'), 'light', `${file}: saved light`);
+  }
+  const css = readdirSync(path.join(output, '_astro')).filter((file) => file.endsWith('.css'))
+    .map((file) => readFileSync(path.join(output, '_astro', file), 'utf8')).join('');
+  // Without the script the light palette still applies: it is keyed on the absence of dark.
+  assert.match(css, /:root:not\(\[data-theme=['"]?dark['"]?\]\)\{[^}]*color-scheme:\s*light/);
 });
 
 test('builds the chosen Git ref without reading working-tree docs and uses declaration assets', (t) => {
