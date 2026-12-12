@@ -2,7 +2,7 @@
 title: Project sites — Design
 owner: claude
 created_date: 2026-12-08
-updated_date: 2026-12-08
+updated_date: 2026-12-12
 status: Accepted
 feature: project-sites
 doc_role: design
@@ -121,7 +121,7 @@ Not built, each until a project needs it:
 The owner decided on 2026-12-08 that every site shares one layout and each project has its
 own accent colour, logo and favicon.
 
-**Shared, declared here once.** Dark by default with a light theme, one type family for
+**Shared, declared here once.** Light by default with a dark theme, one type family for
 text and one for code, the neutral colours, the spacing scale, an 8px radius, no shadows,
 no cards. These are the rules in Orbit's site design, which the main site's home page
 already follows by hand.

@@ -2,9 +2,10 @@
    these and declares no colour, type size or spacing step of its own. */
 
 :root {
-  /* Dark is the default theme. The inline script in ThemeProvider.astro only
-     switches to `data-theme='light'` for a visitor who chose it, and a page
-     with no script still renders dark. */
+  /* The dark palette, used only under `data-theme='dark'`. Light is the default
+     theme: the inline script in ThemeProvider.astro sets `data-theme='dark'` only
+     for a visitor who chose it, whatever the OS prefers, and the light block
+     below applies whenever it is not set, so a page with no script renders light. */
   color-scheme: dark;
 
   /* Type scale. */
@@ -92,7 +93,7 @@
   --cw-caution-text: #ffb3b8;
 }
 
-:root[data-theme='light'] {
+:root:not([data-theme='dark']) {
   color-scheme: light;
   --sl-color-white: #0f1014;
   --sl-color-gray-1: #15161a;

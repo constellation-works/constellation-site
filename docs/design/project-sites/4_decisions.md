@@ -2,7 +2,7 @@
 title: Project sites — Decisions
 owner: claude
 created_date: 2026-12-08
-updated_date: 2026-12-08
+updated_date: 2026-12-12
 status: Accepted
 feature: project-sites
 doc_role: decisions
@@ -65,7 +65,7 @@ The owner approved this design on 2026-12-08. Every entry below stands as decide
 **Recorded:** 2026-12-08, decided by the owner.
 **Principles:** CP-3: one layout for every site; the accent is the one thing that varies.
 **Context:** Orbit's site and the main site already share a palette and type family, kept in two places with one value drifted. The draft of this design proposed the same accent on every site. The owner chose a shared layout with an accent for each project.
-**Decision:** Every project site uses the kit's layout, type and neutral colours, dark by default. A project sets its name, logo, favicon and accent in its declaration.
+**Decision:** Every project site uses the kit's layout, type and neutral colours, dark by default (light since 2026-12-12: see *Light by default*). A project sets its name, logo, favicon and accent in its declaration.
 **Consequences:** A reader moving between the sites sees one family and can tell the sites apart at a glance. A new site needs an accent chosen, and nothing else designed.
 **Cost:** Each accent is two values to pick and check for contrast. Amber is no longer free for the breaking-changes panel, which becomes red on every site. Formation's accent cannot come from its logo, which shares canon's colours.
 
@@ -86,3 +86,12 @@ The owner approved this design on 2026-12-08. Every entry below stands as decide
 **Decision:** The kit takes Orbit's look by copy. Orbit's site is not changed. Moving Orbit's look onto the kit is reconsidered once three sites run on it.
 **Consequences:** No risk to `orbit-cli.com` from this work.
 **Cost:** Two copies of the look until then, and the main site's inline palette is a third.
+
+## Light by default
+
+**Recorded:** 2026-12-12, decided by the owner.
+**Principles:** CP-3: the project sites open in the same theme as the main site, which is already light by default.
+**Context:** The kit opened every site dark until a visitor chose light. The main site opens light.
+**Decision:** Every project site opens light on a first visit, whatever the visitor's system prefers. A visitor's saved choice of dark is kept, and the toggle stays. A page with no script, or a browser that blocks site data, renders light.
+**Consequences:** All constellation-works sites open in one theme. Dark stays one click away and is remembered.
+**Cost:** A visitor whose system prefers dark sees light until they switch.
