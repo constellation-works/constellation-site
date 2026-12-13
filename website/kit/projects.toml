@@ -9,7 +9,9 @@ quick_start = ["npm install -g @orbit-tools/canon", "canon setup"]
 [scribe]
 repository = "https://github.com/constellation-works/scribe"
 worker = "scribe"
+quick_start = ["npm install -g @orbit-tools/scribe", "scribe init --provider claude-code --target ."]
 
 [formation]
 repository = "https://github.com/constellation-works/formation"
 worker = "formation-site"
+quick_start = ["npm install -g @orbit-tools/formation", "formation init"]
