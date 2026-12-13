@@ -51,8 +51,10 @@ modules are the sibling `website/build_*.py` files.
 
 | Page | Built from |
 |---|---|
-| `/` (home) | `website/public/index.html`, one hand-written file, styles inline |
-| `/story/` | `website/story.html` plus the shared navigation, theme and footer. Only `website/public/story/index.html` is generated and ignored. Keep the fonts and illustration in that directory. |
+| / (home) | website/story.html with the shared navigation, theme and footer |
+| /glossary/ | website/glossary.html with a stable anchor for each term |
+| /projects/ | website/public/projects/index.html with inline styles |
+| /story/ | Redirects to the homepage. Keep the fonts and illustration in this directory. |
 | Each note, the `/notes/` index and the Atom feed | `data/notes/<slug>/index.md`, one directory per note |
 | `/ranking/` | The newest `data/analytics/<YYYY-MM-DD>/scorecards.json` and `rank.json` |
 | `/analytics/` (index) | The newest snapshot |

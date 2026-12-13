@@ -1,18 +1,14 @@
-const dialog=document.querySelector('dialog');
-if(dialog.showModal){
-for(let link of document.querySelectorAll('article p a')){
- const term=document.querySelector('dl '+link.hash);
- if(!term)continue;
- link.classList.add('term');link.setAttribute('aria-haspopup','dialog');
- link.addEventListener('click',event=>{
-  if(event.ctrlKey||event.shiftKey||event.metaKey||event.altKey)return;
-  event.preventDefault();
-  dialog.querySelector('h2').textContent=term.querySelector('a').firstChild.textContent.trim();
-  dialog.querySelector('p').textContent=term.querySelector('dd').textContent;
-  dialog.querySelector('a').href=link.hash;
-  dialog.showModal();
- });
+// Old /story/ bookmarks retain their fragment after the redirect to /.
+function followMovedSection() {
+  const hash = location.hash;
+  if (!hash) return;
+  if (hash === "#projects") {
+    location.replace("/projects/#projects");
+  } else if (hash === "#glossary" ||
+      Array.from(document.links).some(link => link.pathname === "/glossary/" && link.hash === hash)) {
+    location.replace("/glossary/" + hash);
+  }
 }
-dialog.querySelector('a').onclick=()=>dialog.close();
-dialog.onclick=e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()};
-}
+
+followMovedSection();
+window.addEventListener("hashchange", followMovedSection);
