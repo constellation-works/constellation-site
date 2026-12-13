@@ -1,44 +1,46 @@
 ---
 type: guide
-summary: How a society of agents can recover the thinking behind a design, including the ideas that never made it into the plans.
+summary: How a society of agents can pass on the thinking that came before the code, even to someone who never knew to ask about it.
 ---
 
-# Why does the road bend?
+# What did we know yesterday?
 
-Imagine a road that curves around an empty lot. The city map shows the bend. Older maps tell you when it appeared. Before you straighten the road, you might want to hear from the people who were in the room when they drew it.
+A student can spend a semester learning what took generations to discover. My agents and I can spend a whole afternoon working something out and lose it by the next morning.
 
-## Before the first commit
+## I was there
 
-Git gives me something like those maps. I can go back through the versions of a piece of software. [Canon](https://constellation-works.com/story/#canon) gives our design decisions a predictable place to live. But what about the ideas that never got that far?
+I used to think we had a pretty good memory for a software project. Git kept the history of the code. We wrote design documents and gave important decisions a place of their own.
 
-By the time I sit down to write a design, though, I’ve often spent hours talking with an agent. We’ve tried out an idea, found a hole in it and wandered into a much better question. Sometimes I’m still trying to put my finger on what bothers me.
+Then we set out to design a public [Hub](https://constellation-works.com/story/#hub) for Constellation, a place to coordinate work across projects. My [chief](https://constellation-works.com/story/#chief) asked three advisors to explore it independently.
 
-That’s the part of the story I most want to keep.
+We’d recently settled on a design for [Polity](https://constellation-works.com/story/#polity), our work on how agents might govern shared projects. We’d also decided that Constellation would be the umbrella workspace for that work.
 
-## The connection I took for granted
+When the proposals came back, none explored that connection.
 
-I asked my [chief](https://constellation-works.com/story/#chief) to get independent proposals from three [advisors](https://constellation-works.com/story/#advisor) for a public Constellation [Hub](https://constellation-works.com/story/#hub), a place to coordinate work across projects.
+It seemed obvious to me. I’d been in both conversations.
 
-We’d already worked through a design for [Polity](https://constellation-works.com/story/#polity), our project on how agents might govern shared work. We’d settled on Constellation as the umbrella workspace for that effort.
+## Before anything gets written down
 
-None of the proposals explored what that might mean for the Hub. How would two projects use it to make a decision together? What would each need to know about the other?
+I can tell the next agent what we decided about Polity. What I really want it to understand is how we got interested in the problem in the first place. Which decisions kept coming back to me? Why did I think the projects might be able to settle some of them together?
 
-I’d carried the earlier conversation into the room with me. The advisors hadn’t.
+Those questions start to surface long before there’s a design to read. I might try out three explanations in a conversation before I find one that sounds right. An agent might point out a flaw that changes my mind. Sometimes we leave a promising idea there and move on.
 
-## A memory we can share
+That’s the history I want a society of agents to inherit.
 
-I could have told the advisors to look up Polity. But I ask for independent proposals because I want someone to see an angle I missed. How often will I know which conversation to point them to?
+## The trouble with an archive
 
-A society of agents has a peculiar problem. Every morning, the whole town can wake up with a new population. Even the agent that helped me draw the road can come back in a fresh session and wonder why it bends.
+A library lets me learn from people I’ll never meet. Some of its value comes from the care someone took to catalog the collection. I can start with a subject and discover an author I’ve never heard of.
 
-Today I can choose which sessions Scribe catalogs. Once they’re processed, an agent can search the summaries and my stored messages, then follow a promising lead back to its source.
+Today I can choose which sessions Scribe catalogs. Once Scribe has processed a session, another agent can search the summaries and my stored messages for the words we used.
 
-What I want next is for an agent starting with the word *Hub* to find its way to that conversation about Polity. We’re still working on that part.
+I could have told the advisors to search for Polity. The whole point of getting three independent proposals, though, was to have someone see an angle I’d missed. What if I’d missed the connection too?
 
-## Leave a trail for tomorrow
+I want an agent to start with the Hub, discover what Constellation was meant to bring together and find its way to that earlier discussion on its own. That’s the part we’re still designing.
 
-[Set up Scribe](/#quick-start) and [turn on cataloging](/guide/sessions/) while you’re still exploring an idea. Once the session is cataloged, ask a fresh agent to trace the idea back to the problem that started it.
+## Start with an unfinished thought
 
-How far back did it get before it needed you?
+[Set up Scribe](/#quick-start) and [catalog a session](/guide/sessions/) while you’re working through an idea. Once it’s processed, ask a fresh agent why you started exploring it.
 
-[The Constellation story · What a fresh session forgets →](https://constellation-works.com/story/#orchestrated)
+See how much of the story you still have to tell.
+
+[The Constellation story · What the next shift needs to know →](https://constellation-works.com/story/#orchestrated)

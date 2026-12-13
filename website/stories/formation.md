@@ -1,40 +1,42 @@
 ---
 type: guide
-summary: How a chief, advisors and captains work together across projects, and how the operator decides which calls to keep.
+summary: How a chief, advisors and captains share responsibility across projects so the operator can choose which decisions to keep.
 ---
 
-# Who can close a street?
+# I was the organization.
 
-I want a city where anyone can suggest turning a busy street into a public square. I also want to be able to talk through the idea with a planner without finding a road crew outside my door the next morning.
+I had agents writing code, reviewing changes and fixing broken builds. Whenever two projects needed something from each other, I’d open one conversation, find out what was happening and carry the answer to the other.
 
-## Three plans for one problem
+## Who do you go to?
 
-When we were designing our websites, I gave the problem to my [chief](https://constellation-works.com/story/#chief). The chief asked three [advisors](https://constellation-works.com/story/#advisor) to explore it independently. Each brought a proposal back to the chief. Then the chief and I sat down with all three.
+One thing I appreciate about a well-run organization is how many people can get on with their work while the person in charge is asleep.
 
-I can step into an advisor’s session and spend an hour on an idea we might never use. Meanwhile, the [captains](https://constellation-works.com/story/#captain) keep their projects moving.
+I got a taste of that [one Friday night](https://constellation-works.com/story/#night). While I slept, my agents merged 55 pull requests in Orbit. Four times the automated checks failed. Each time the agents fixed the problem within an hour. In the morning I still had to decide whether to release.
 
-That freedom matters to me. I want to be able to change my mind several times in a conversation without changing everybody’s orders.
+That was exactly the decision I wanted to keep.
 
-## When talk turns into work
+A [captain](https://constellation-works.com/story/#captain) could take responsibility for delivery in one project. Once I had several captains, I found myself doing the work between them. Who could resolve a conflict between two teams? Who needed to hear about a change of plan?
 
-Once the chief and I settle on a direction, the chief gives the captains their orders. Each captain owns delivery in one workspace.
+## Three proposals, one direction
 
-Questions come back up, too. The chief can settle the ones I’ve delegated. When a decision is mine, I sometimes ask the chief to take it to an advisor first. I do that especially when a smaller model is serving as chief.
+Here’s how we work now. When we were designing our websites, I gave the problem to my [chief](https://constellation-works.com/story/#chief). The chief asked three [advisors](https://constellation-works.com/story/#advisor) for independent proposals. They sent them back to the chief, and the chief and I reviewed all three together.
 
-The advisor gets a chance to challenge the recommendation. If they disagree, I can hear both sides before I make the call.
+I can step into an advisor’s session and explore a different direction. I can change my mind twice in that conversation. The captains keep working on the agreed plan.
 
-## A place in the shift
+Once the chief and I settle on a direction, the chief directs the captains across the projects.
 
-A captain can ask a subagent to reproduce a bug or write a test. Across several projects, I need to know who’s responsible when the test fails, who can change the plan and who’s free to question it.
+## Who gets to question the plan?
 
-Formation gives each agent a named seat for a shift. I can see who reports to whom, spell out what each seat is responsible for and grant authority over specific decisions.
+A captain can send a subagent to investigate a failing test. At the top, I want someone who’s free to question whether we’re working on the right problem at all.
 
-That’s what makes a society of agents feel different from a collection of open chats. I can leave the room and know who’s in charge. I can come back with an idea and know who’ll argue with me.
+Sometimes I ask the chief to take a decision to an advisor before bringing it to me. I do that especially when a smaller model is serving as chief. The advisor can challenge the recommendation while the chief keeps the shift running.
 
-## Which calls would you keep?
+Formation gives each agent a named seat, a brief and a place in the organization. I can specify who reports to whom and which calls each can make. That’s how I can give the chief authority to act and still have an independent voice in the room.
 
-[Set up Formation](/#quick-start) and [run a shift in one workspace](/usage/#running-a-shift). Give the chief one decision it can make and one you want to keep. See which questions come back.
+## The decisions I keep
 
-In Constellation, I can hand over a shift now. I still decide whether that street ought to become a square. With [Polity](https://constellation-works.com/story/#governed), we’re exploring how much of that judgment I could hand over, too.
+[Set up Formation](/#quick-start) and [run a shift](/usage/#running-a-shift). Give the chief one decision it can make and one you want to keep. At the end of the shift, look at what came back to you.
 
-[The Constellation story · From running a shift to choosing what comes next →](https://constellation-works.com/story/#commanded)
+In the society of agents we’re building at Constellation, I can now hand over the work of running several projects. I still decide which problems deserve our time. That’s the next question we’re exploring with [Polity](https://constellation-works.com/story/#polity).
+
+[The Constellation story · From running the shift to setting priorities →](https://constellation-works.com/story/#commanded)
