@@ -59,6 +59,21 @@ Serve the output with the same preview command, changing only its directory.
 | Registration | The build uses `website/kit/projects.toml` to look up the GitHub repository by subdomain, the first part of the `domain` in `site.toml` |
 | Declaration | The [declaration format](design/project-sites/2_design.md#2-the-declaration) specifies the required fields |
 
+## Preview a product story
+
+The kit looks for an optional founder’s note in
+[`website/stories/`](../website/stories/) named for the registered project,
+such as `canon.md`. A build with this file adds a Story link to the existing
+navigation and reserves `/story/`. Open that path on the same local server as
+the project homepage. The kit includes the story in search and checks local
+links against the pages it actually built.
+
+Use guide frontmatter with a summary, a title, one opening paragraph and
+second-level headings for the sections. Make hypothetical examples clear in the prose.
+Link to the project’s Quick start and appropriate guide for instructions.
+The selected project ref still supplies the installation steps, documentation
+and release notes.
+
 ## Test the kit
 
 Run the kit's fixture checks with `npm test --prefix website/kit` (`make kit-test` runs the same

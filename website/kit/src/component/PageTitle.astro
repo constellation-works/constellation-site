@@ -1,9 +1,8 @@
 ---
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 
-// The home page's custom hero carries the page's only <h1> (it also owns the
-// `#_top` skip-link target), so Starlight's title heading is not rendered there.
-const isHome = Astro.url.pathname === '/';
+// Each splash hero already carries the only h1 and the #_top skip-link target.
+const { hasSidebar } = Astro.locals.starlightRoute;
 ---
 
-{!isHome && <Default {...Astro.props} />}
+{hasSidebar && <Default {...Astro.props} />}

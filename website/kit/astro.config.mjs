@@ -28,9 +28,13 @@ export default defineConfig({
       logo: { src: project.logo, alt: '' },
       favicon: project.favicon,
       social: [{ icon: 'github', label: 'GitHub', href: project.repository }],
-      sidebar: [...project.groups.map(({ label, pages }) => ({
-        label, items: pages.map(({ title, link }) => ({ label: title, link })),
-      })), { label: 'Changelog', link: '/changelog/' }],
+      sidebar: [
+        ...(project.hasStory ? [{ label: 'Story', link: '/story/' }] : []),
+        ...project.groups.map(({ label, pages }) => ({
+          label, items: pages.map(({ title, link }) => ({ label: title, link })),
+        })),
+        { label: 'Changelog', link: '/changelog/' },
+      ],
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 2 },
       components: {
         Header: './src/component/Header.astro',
@@ -48,6 +52,7 @@ export default defineConfig({
         './src/styles/prose.css',
         './src/styles/components.css',
         './src/styles/home.css',
+        './src/styles/story.css',
       ],
       expressiveCode: {
         plugins: [pagefindIgnoreFrameChrome],

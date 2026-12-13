@@ -22,7 +22,7 @@ const menuLabel = Astro.locals.t('menuButton.accessibleLabel');
   </summary>
   <div id="cw-home-menu-panel" class="cw-home-menu-panel">
     <nav class="cw-home-menu-nav" aria-label="Documentation sections">
-      {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+      {links.map(({ href, label }) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
       <a href={project.repository}>GitHub</a>
     </nav>
     <div class="cw-home-menu-theme">
