@@ -267,12 +267,21 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
   .notes li { display: block; }
   .notes .when { margin: 0 0 6px; }
 }
-/* The full header needs about 730px: below that it drops the wordmark's second word and
-   the Orbit link, so the theme toggle stays on screen and the page never scrolls sideways. */
-@media (max-width: 760px) {
-  .brand b span { display: none; }
-  nav { gap: 14px; font-size: 14px; }
-  nav .nav-orbit { display: none; }
+
+/* Keep the four internal links visible. External destinations also appear below. */
+@media (max-width: 860px) {
+  .bar .brand b span, .bar .nav-orbit { display: none; }
+  .bar nav { gap: 14px; font-size: 14px; }
+}
+@media (max-width: 600px) {
+  .bar nav a[href^="https://github.com"] { display: none; }
+}
+@media (max-width: 510px) {
+  .bar .brand b { display: none; }
+}
+@media (max-width: 400px) {
+  .bar, .bar nav { gap: 8px; }
+  .bar nav { font-size: 13px; }
 }
 @media (max-width: 560px) {
   .wrap { padding-left: 16px; padding-right: 16px; }
@@ -391,9 +400,4 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
     content: attr(data-label); color: var(--muted); flex: 0 0 4.5rem; text-align: left;
   }
   .analytics td .value { min-width: 0; overflow-wrap: anywhere; }
-}
-
-/* The phone header (mark, four links, toggle) needs about 450px with the wordmark. */
-@media (max-width: 460px) {
-  .brand b { display: none; }
 }

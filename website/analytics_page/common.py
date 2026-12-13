@@ -113,7 +113,7 @@ SCOPE_LABEL = {"all_time": "all time"}
 
 HEADER = """<header>
   <div class="wrap bar">
-    <a class="brand" href="/">
+    <a class="brand" href="/" aria-label="Constellation Works home">
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <mask id="hm" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
           <rect width="100" height="100" fill="#fff"/>
@@ -132,6 +132,7 @@ HEADER = """<header>
       <b>constellation<span> works</span></b>
     </a>
     <nav>
+      <a href="/story/">Story</a>
       <a href="/notes/">Notes</a>
       <a href="/ranking/">Ranking</a>
       <a href="/analytics/" aria-current="page">Analytics</a>

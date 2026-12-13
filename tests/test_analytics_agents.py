@@ -809,12 +809,13 @@ class RankingPageTest(unittest.TestCase):
         self.assertIn('href="/ranking/" aria-current="page"', ranking)
         self.assertEqual(ranking.count('aria-current="page"'), 1)
 
-    def test_nav_reads_notes_ranking_analytics_orbit_github(self):
+    def test_nav_starts_with_story(self):
         index = (ROOT / "website" / "public" / "index.html").read_text(encoding="utf-8")
         for source in (build.HEADER, build.analytics_page.HEADER, index):
             nav = re.search(r"<nav>(.*?)</nav>", source, re.S).group(1)
             labels = re.findall(r"<a [^>]*>([^<]+)</a>", nav)
-            self.assertEqual(labels, ["Notes", "Ranking", "Analytics", "Orbit", "GitHub"])
+            self.assertIn('href="/story/">Story</a>', nav)
+            self.assertEqual(labels, ["Story", "Notes", "Ranking", "Analytics", "Orbit", "GitHub"])
 
     def test_ranking_page_has_four_tabs_and_one_method_section(self):
         doc = build.render_ranking_page(scorecards(), "2026-11-08", rank_board(), weekly=())

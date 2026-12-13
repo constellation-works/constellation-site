@@ -280,8 +280,10 @@ h1 .second { color: var(--muted); }
   transition: transform .14s ease, border-color .14s ease;
 }
 .card:hover { transform: translateY(-2px); border-color: var(--muted); }
-.card .top { display: flex; align-items: baseline; gap: 12px; }
-.card h3 { margin: 0; font-size: 24px; letter-spacing: -.02em; font-weight: 600; }
+.card .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.card h3 img { border-radius: 22%; }
+:root[data-theme="dark"] .card h3 img { outline: 1px solid var(--card-rule); }
+.card h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 24px; letter-spacing: -.02em; font-weight: 600; }
 .tag {
   font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
   color: var(--muted); border: 1px solid var(--rule-strong); border-radius: 999px; padding: 3px 10px;
@@ -329,10 +331,6 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
   .brand b span { display: none; }
   .brand svg { width: 26px; height: 26px; }
   .bar { height: 60px; }
-  nav { gap: 14px; font-size: 14px; }
-  /* The bar cannot seat the lockup, four links and a 44px toggle at 390px;
-     the hero CTAs already carry the Orbit and projects links. */
-  nav .nav-orbit { display: none; }
   .theme { width: 44px; height: 44px; margin-left: 0; }
   .install-group { width: 100%; margin-bottom: 26px; }
   .install { font-size: 13px; padding: 14px 16px; gap: 10px; }
@@ -344,8 +342,21 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
   .card h3 { font-size: 20px; }
   footer .sp { margin-left: 0; }
 }
+
+/* Keep the four internal links visible. External destinations also appear below. */
+@media (max-width: 860px) {
+  .bar .brand b span, .bar .nav-orbit { display: none; }
+  .bar nav { gap: 14px; font-size: 14px; }
+}
+@media (max-width: 600px) {
+  .bar nav a[href^="https://github.com"] { display: none; }
+}
+@media (max-width: 510px) {
+  .bar .brand b { display: none; }
+}
 @media (max-width: 400px) {
-  .brand b { display: none; }
+  .bar, .bar nav { gap: 8px; }
+  .bar nav { font-size: 13px; }
 }
 </style>
 </head>
@@ -353,7 +364,7 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="/">
+    <a class="brand" href="/" aria-label="Constellation Works home">
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <mask id="hm" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
           <rect width="100" height="100" fill="#fff"/>
@@ -372,6 +383,7 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
       <b>constellation<span> works</span></b>
     </a>
     <nav>
+      <a href="/story/">Story</a>
       <a href="/notes/">Notes</a>
       <a href="/ranking/">Ranking</a>
       <a href="/analytics/">Analytics</a>
@@ -489,7 +501,7 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
     <div class="grid">
 
       <article class="card">
-        <div class="top"><h3>Orbit</h3><span class="tag">Rust · released</span></div>
+        <div class="top"><h3><img src="/brand/svg/orbit-favicon-dark.svg" width="32" height="32" alt="">Orbit</h3><span class="tag">Rust · released</span></div>
         <p>A local-first runtime for coding agents. A durable task for every change,
         structured audit of every tool call, conflict-aware parallel dispatch, and continuous
         review sweeps that file findings back into the backlog.</p>
@@ -500,7 +512,7 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
       </article>
 
       <article class="card wip">
-        <div class="top"><h3>scribe</h3><span class="tag wip">Work in progress</span></div>
+        <div class="top"><h3><img src="/assets/scribe.svg" width="32" height="32" alt="">scribe</h3><span class="tag wip">Work in progress</span></div>
         <p>A local record of what you asked to remember. Mark a sentence in a chat or turn a
         session on, and scribe keeps it in plain files on your machine. Agents search those
         records, and every hit cites the record it came from.</p>
@@ -511,7 +523,7 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
       </article>
 
       <article class="card wip">
-        <div class="top"><h3>formation</h3><span class="tag wip">Work in progress</span></div>
+        <div class="top"><h3><img src="/assets/formation.svg" width="32" height="32" alt="">formation</h3><span class="tag wip">Work in progress</span></div>
         <p>Coordinate Claude, Codex, and Antigravity sessions by role and workspace. A chief staffs the
         shift, a captain commands each workspace, and seats exchange durable messages
         through a private local room.</p>
@@ -522,7 +534,7 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
       </article>
 
       <article class="card wip">
-        <div class="top"><h3>canon</h3><span class="tag wip">Work in progress</span></div>
+        <div class="top"><h3><img src="/assets/canon.svg" width="32" height="32" alt="">canon</h3><span class="tag wip">Work in progress</span></div>
         <p>Keep engineering standards in one place. Each repository pins the rules it
         follows, so agents can check their work against the same rules you review.
         When the standards change, you choose when to adopt them.</p>
