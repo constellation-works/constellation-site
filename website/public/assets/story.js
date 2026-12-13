@@ -1,12 +1,13 @@
-// Old /story/ bookmarks retain their fragment after the redirect to /.
+// Keep bookmarks from when the story and glossary lived on the homepage.
 function followMovedSection() {
   const hash = location.hash;
-  if (!hash) return;
+  if (!hash || document.getElementById(hash.slice(1))) return;
   if (hash === "#projects") {
-    location.replace("/projects/#projects");
-  } else if (hash === "#glossary" ||
-      Array.from(document.links).some(link => link.pathname === "/glossary/" && link.hash === hash)) {
+    location.replace("/#projects");
+  } else if (/^#(glossary|advisor|automated|captain|chief|echelon|governor|hub|interactive|operator|senate|worker|workspace)$/.test(hash)) {
     location.replace("/glossary/" + hash);
+  } else if (location.pathname === "/" && /^#(story|night|paired|fleet|orchestrated|commanded|governed|open|tools|orbit|canon|scribe|formation|polity)$/.test(hash)) {
+    location.replace("/story/" + hash);
   }
 }
 

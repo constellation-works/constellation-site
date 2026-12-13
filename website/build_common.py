@@ -39,10 +39,9 @@ HEADER = """<header>
       <b>constellation<span> works</span></b>
     </a>
     <nav>
+      <a href="/story/">Story</a>
       <a href="/notes/" aria-current="page">Notes</a>
-      <a href="/ranking/">Ranking</a>
       <a href="/analytics/">Analytics</a>
-      <a class="nav-orbit" href="https://orbit-cli.com">Orbit</a>
       <a href="https://github.com/constellation-works">GitHub</a>
       <a href="/glossary/">Glossary</a>
       <button class="theme" type="button" aria-label="Switch to light theme" hidden>
@@ -69,7 +68,7 @@ def header_html(current="notes"):
     if current == "notes":
         return HEADER
     header = HEADER.replace(' aria-current="page"', "", 1)
-    if current in ("glossary", "ranking", "analytics"):
+    if current in ("story", "glossary", "analytics"):
         header = header.replace(f'href="/{current}/"', f'href="/{current}/" aria-current="page"', 1)
     return header
 

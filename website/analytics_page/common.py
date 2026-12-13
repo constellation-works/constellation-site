@@ -132,10 +132,9 @@ HEADER = """<header>
       <b>constellation<span> works</span></b>
     </a>
     <nav>
+      <a href="/story/">Story</a>
       <a href="/notes/">Notes</a>
-      <a href="/ranking/">Ranking</a>
       <a href="/analytics/" aria-current="page">Analytics</a>
-      <a class="nav-orbit" href="https://orbit-cli.com">Orbit</a>
       <a href="https://github.com/constellation-works">GitHub</a>
       <a href="/glossary/">Glossary</a>
       <button class="theme" type="button" aria-label="Switch to light theme" hidden>

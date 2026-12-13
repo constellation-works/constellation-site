@@ -10,7 +10,9 @@
 <meta property="og:title" content="Constellation Works">
 <meta property="og:description" content="Constellation Works builds Orbit, Scribe, Formation and Canon, four local-first tools for working with AI coding agents.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://constellation-works.com/projects/">
+<meta property="og:url" content="https://constellation-works.com/">
+<link rel="canonical" href="https://constellation-works.com/">
+<script src="/assets/story.js" defer></script>
 <meta property="og:image" content="https://constellation-works.com/brand/png/cw-lockup-light-1520.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/fonts.css">
@@ -337,7 +339,7 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
 
 /* Keep the four internal links visible. External destinations also appear below. */
 @media (max-width: 860px) {
-  .bar .brand b span, .bar .nav-orbit { display: none; }
+  .bar .brand b span { display: none; }
   .bar nav { gap: 14px; font-size: 14px; }
 }
 @media (max-width: 600px) {
@@ -376,10 +378,9 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
       <b>constellation<span> works</span></b>
     </a>
     <nav>
+      <a href="/story/">Story</a>
       <a href="/notes/">Notes</a>
-      <a href="/ranking/">Ranking</a>
       <a href="/analytics/">Analytics</a>
-      <a class="nav-orbit" href="https://orbit-cli.com">Orbit</a>
       <a href="https://github.com/constellation-works">GitHub</a>
       <a href="/glossary/">Glossary</a>
       <button class="theme" type="button" aria-label="Switch to light theme" hidden>
@@ -550,7 +551,7 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
 </footer>
 
 <script>
-// The only script on the page: the theme toggle and the install Copy control.
+// Theme toggle and install Copy control.
 // Both ship `hidden` and are unhidden here,
 // so without JavaScript the page stays light and shows the default npm command
 // with no dead button. Panel switching needs no script: native radios plus CSS.

@@ -271,7 +271,7 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
 
 /* Keep the four internal links visible. External destinations also appear below. */
 @media (max-width: 860px) {
-  .bar .brand b span, .bar .nav-orbit { display: none; }
+  .bar .brand b span { display: none; }
   .bar nav { gap: 14px; font-size: 14px; }
 }
 @media (max-width: 600px) {
