@@ -822,7 +822,7 @@ class RankingPageTest(unittest.TestCase):
         self.assertIn(build.header_html("story"), story)
         self.assertIn(f'<link rel="canonical" href="{build.SITE}/story/">', story)
         self.assertIn('href="/#projects"', story)
-        self.assertIn('href="/story/" aria-current="page"', story)
+        self.assertNotIn('href="/story/"', build.header_html("story"))
         self.assertNotIn('id="principles"', story)
         self.assertEqual(re.findall(r'class="eyebrow">Echelon (..)', story),
                          ["01", "02", "03", "04", "05", "06"])
@@ -845,7 +845,7 @@ class RankingPageTest(unittest.TestCase):
             nav = re.search(r"<nav>(.*?)</nav>", source, re.S).group(1)
             labels = re.findall(r"<a [^>]*>([^<]+)</a>", nav)
             self.assertIn('href="/glossary/">Glossary</a>', nav)
-            self.assertEqual(labels, ["Story", "Notes", "Analytics", "GitHub", "Glossary"])
+            self.assertEqual(labels, ["Notes", "Analytics", "GitHub", "Glossary"])
 
     def test_ranking_page_has_four_tabs_and_one_method_section(self):
         doc = build.render_ranking_page(scorecards(), "2026-11-08", rank_board(), weekly=())
