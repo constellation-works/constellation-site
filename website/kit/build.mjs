@@ -211,6 +211,14 @@ function stageProject(root, checkout) {
   writeFileSync(path.join(root, logoPath), requiredFile(checkout, declaration.logo, 'site.toml'));
   writeFileSync(path.join(publicDir, `favicon${faviconExt}`), requiredFile(checkout, favicon, 'site.toml'));
 
+  const commands = projects[name].quick_start;
+  if (commands !== undefined) {
+    if (!Array.isArray(commands) || !commands.length ||
+      commands.some((line) => typeof line !== 'string' || !line.trim() || /[\r\n]/.test(line))) {
+      fail('projects.toml', 1, `Invalid quick_start commands for ${name}`);
+    }
+    home.quick = [{ type: 'code', lang: 'sh', value: commands.join('\n') }];
+  }
   checkText('README.md', home.name);
   checkText('README.md', home.tagline, lineOf(home.taglineNode));
   for (const section of ['description', 'status', 'quick']) {
