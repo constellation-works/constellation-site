@@ -89,7 +89,12 @@ test('builds the fixture home, ordered docs, pinned repository links and release
   assert.match(plain(byClass(home, 'cw-hero-headline')[0]), /^Versioned engineering rules/);
   assert.match(plain(byClass(home, 'cw-hero-lede')[0]), /Canon keeps engineering rules in Git/);
   assert.match(plain(byClass(home, 'cw-hero-status')[0]), /Pre-1\.0/);
-  assert.match(plain(byClass(home, 'cw-home-section')[0]), /canon init my-rules/);
+  const quick = byClass(home, 'cw-home-section')[0];
+  const blocks = [...walk(quick)].filter((node) => node.tagName === 'pre');
+  assert.equal(blocks.length, 1);
+  assert.deepEqual(byClass([...walk(blocks[0])], 'ec-line').map((line) => plain(line).trim()),
+    ['npm install -g @orbit-tools/canon', 'canon setup']);
+  assert.doesNotMatch(plain(quick), /toolchain|canon init|cargo install/);
   const index = byClass(home, 'cw-index')[0];
   assert.deepEqual([...walk(index)].filter((node) => node.tagName === 'a').map((node) => attr(node, 'href')),
     ['/usage/', '/format/']);

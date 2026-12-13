@@ -1,42 +1,38 @@
 ---
 type: guide
-summary: How shared engineering standards let independent agents build software that fits together.
+summary: How shared engineering standards give the work of many agents a shape you can recognize.
 ---
 
-# Built by strangers
+# Who tends the garden?
 
-I can buy a bolt from one manufacturer and a nut from another. If they’re made to the same thread standard, they fit. The people who made them may never meet. I think about that a lot when I watch my agents write software.
+I plant the seeds. An idea for a feature here, a better way to do something there. My coding agents take over, and soon I can see green shoots everywhere.
 
-## A common measure
+## Then I step back
 
-Imagine trying to build a computer if everyone involved had to agree from scratch on units of measurement, electrical specifications and how the components would communicate.
+For a while I look at each plant as it comes up. It’s doing exactly what I hoped it would. So I plant more.
 
-One of the remarkable things about modern society is how much work we can do independently because we’ve already agreed on a few things together.
+By the time I’ve planted a whole field, I can barely walk through it. Bushes have grown across the paths. Weeds have taken over the beds. I know what I wanted to grow in each spot. You’d have a hard time telling by looking at it.
 
-I took that for granted until I started building Orbit.
+That’s what it feels like to build a large piece of software with many agents. Each has its own habits. I can follow the reasoning behind every individual change and still lose my way in the codebase.
 
-## A thousand times slower
+## Where the paths go
 
-[Orbit](https://constellation-works.com/story/#orbit) let me give a whole fleet of coding agents work at once. Each had its own way of doing things. I could review two changes, like both of them, and still have a problem when I put them together.
+Take something as ordinary as finding out why we built a feature. One agent might put the explanation in a README. Another might tuck it into the design. A third might leave it in the conversation where we made the decision.
 
-Suppose one agent writes a command that reports how long a task took. Another builds a report from the results. The first records a duration of 250, in milliseconds. The second reads it as seconds.
+In Orbit, we give each feature a folder. The overview comes first. The design explains how it works. Decisions have a place of their own. Once you’ve found your way around one feature, you know where to look in the next.
 
-My quarter-second task now appears to take more than four minutes.
+A garden takes shape when you decide what belongs where, what needs room to grow and what to cut back. Those are engineering decisions too.
 
-One of our engineering standards says to put the unit in the field name. The next agent sees `duration_ms`. We can settle that question once for every command we build.
+## What I can hand over
 
-## Where the pieces meet
+With Canon, we keep our standards in Git. Each repository adopts a version and keeps a copy beside the code. An agent can look up the rules that apply to the files it’s about to change.
 
-I could keep catching variations of the same mistake in review. That would mean every new agent could work independently right up to the point where its work met somebody else’s. Then it would need me.
+A check can tell me whether the decisions file exists. Whether it explains the choice well enough for the next person takes judgment. I want to spend my review time on that question.
 
-With Canon, we keep our standards in Git. Each project adopts a version and keeps a copy alongside the code. Agents can look up the conventions that apply to their work, and we can turn the rules a machine can verify into checks.
+## Start with one path
 
-That’s what I want from standards in a society of agents. Two agents should be able to take very different approaches to their own problems and still build something that works together.
+Find two features that made you hunt for the same information in different places. Decide where you’d want to find it a third time.
 
-## Find one recurring disagreement
+[Start a canon](/#quick-start) and [adopt one standard](/usage/). On the next feature, see whether a [worker](https://constellation-works.com/glossary/#worker) can find its way without asking you.
 
-Look at the last few changes you reviewed. Where did one agent have to guess what another meant?
-
-[Start a canon](/#quick-start) and [adopt one standard](/usage/) for that point of contact. The next time two agents work on either side of it, see whether you still have to translate.
-
-[The Constellation story · When every change came back to me →](https://constellation-works.com/story/#fleet)
+[How we learned to delegate across projects →](https://constellation-works.com/#orchestrated)
