@@ -159,6 +159,17 @@ def build_analytics_index(root=None):
     (dest / "index.html").write_text(render_analytics_index(directory), encoding="utf-8")
     print(f"built analytics index -> {dest} from {directory.name}")
 
+def render_story():
+    return page(
+        "Constellation Works · How I learned to delegate to AI agents",
+        "A founder’s account of giving AI agents the night shift, what broke, "
+        "and the five tools we’re building to share the work.",
+        f"{SITE}/story/",
+        (ROOT / "website/story.html").read_text(encoding="utf-8"),
+        current="story", extra_css=("story.css",), extra_js=("story.js",),
+    )
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--drafts", action="store_true", help="include drafts, marked and noindex")
@@ -178,6 +189,7 @@ def main():
     build_feed(shown)
     skipped = len(notes) - len(shown)
     print(f"built {len(shown)} note(s) -> {OUT}" + (f"; skipped {skipped} draft(s)" if skipped else ""))
+    (ROOT / "website/public/story/index.html").write_text(render_story(), encoding="utf-8")
     build_analytics_index()
     build_ranking()
     analytics_page.build(ROOT)

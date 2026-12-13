@@ -809,6 +809,14 @@ class RankingPageTest(unittest.TestCase):
         self.assertIn('href="/ranking/" aria-current="page"', ranking)
         self.assertEqual(ranking.count('aria-current="page"'), 1)
 
+    def test_story_uses_global_navigation(self):
+        story = build.render_story()
+        self.assertIn(build.header_html("story"), story)
+        self.assertIn('href="/story/" aria-current="page"', story)
+        self.assertEqual(story.count("<nav"), 1)
+        self.assertIn('/assets/notes.css', story)
+        self.assertIn('/assets/theme.js', story)
+
     def test_nav_starts_with_story(self):
         index = (ROOT / "website" / "public" / "index.html").read_text(encoding="utf-8")
         for source in (build.HEADER, build.analytics_page.HEADER, index):
