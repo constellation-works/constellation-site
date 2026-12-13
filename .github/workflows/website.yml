@@ -95,6 +95,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Match the heading from this build so copy edits need no workflow changes.
+          headline="$(grep -o '<h1>.*</h1>' website/public/index.html)"
+          test -n "$headline"
           # Fetch a homepage and report one of: ok (marker found), challenged
           # (Cloudflare answered 403 with its own headers, i.e. the edge blocked
           # this runner rather than the site being missing), or miss.
@@ -108,7 +111,7 @@ jobs:
                       --user-agent "constellation-site-verify (github-actions)" \
                       --dump-header "$headers" --write-out '\n%{http_code}' "$url" || true)"
             status="${body##*$'\n'}"
-            if printf '%s' "$body" | grep -Fq 'one front door.'; then
+            if [[ "$status" == 200 && "$body" == *"$headline"* ]]; then
               echo ok
             elif [[ "$status" == 403 ]] && grep -Eiq '^(cf-mitigated|server: *cloudflare)' "$headers"; then
               echo challenged
