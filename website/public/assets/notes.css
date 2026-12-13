@@ -123,6 +123,7 @@ main.wrap { padding-top: 88px; padding-bottom: 112px; }
 
 /* ---------- type ---------- */
 h1 {
+  color: var(--fg);
   font-size: clamp(36px, 4.4vw, 54px); line-height: 1.06; letter-spacing: -.038em;
   font-weight: 600; margin: 0 0 26px; text-wrap: balance;
 }
@@ -131,11 +132,11 @@ h1 {
 /* Section headings sit in the margin, level with their first paragraph. */
 .note > h2 {
   grid-column: rail;
-  font-size: 17px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em;
+  font-size: 17px; line-height: 1.35; font-weight: 550; letter-spacing: -.01em;
   margin: 40px 0 0; padding-top: 2px;
 }
 .note > h2 + * { margin-top: 40px; }
-.note h3 { font-size: 17px; font-weight: 600; margin: 28px 0 8px; }
+.note h3 { font-size: 17px; font-weight: 550; margin: 28px 0 8px; }
 .note ul, .note ol { padding-left: 1.2em; margin: 0 0 1.1em; }
 .note li { margin: 0 0 .45em; padding-left: .2em; }
 .note li::marker { color: var(--muted); }
@@ -234,7 +235,7 @@ figcaption strong { color: var(--fg); }
   border-top: 1px solid var(--rule-strong); padding: 26px 0 34px;
 }
 .notes .when { font-size: 14px; color: var(--muted); margin: 5px 0 0; }
-.notes h2 { font-size: 24px; letter-spacing: -.02em; font-weight: 600; line-height: 1.25; margin: 0 0 10px; }
+.notes h2 { font-size: 24px; letter-spacing: -.02em; font-weight: 550; line-height: 1.25; margin: 0 0 10px; }
 .notes h2 a { color: var(--fg); text-decoration: none; }
 .notes h2 a:hover { color: var(--link); }
 .notes li p { margin: 0; color: var(--muted); }
@@ -318,7 +319,7 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
 .analytics .score-key { max-width: 100%; margin: 0 0 8px; }
 .analytics .board { margin: 0 0 64px; scroll-margin-top: 96px; }
 .analytics .board h2 {
-  font-size: 28px; letter-spacing: -.02em; font-weight: 600; line-height: 1.2; margin: 0 0 12px;
+  font-size: 28px; letter-spacing: -.02em; font-weight: 550; line-height: 1.2; margin: 0 0 12px;
 }
 .analytics .board h2 .board-label {
   display: inline-block; margin-left: 10px; padding: 2px 8px;
