@@ -1,36 +1,38 @@
 ---
 type: guide
-summary: How to turn a recurring review comment into a rule two repositories can share.
+summary: How shared engineering standards give the work of many agents a shape you can recognize.
 ---
 
-# Didn’t we fix this already?
+# Who tends the garden?
 
-Your command prints a progress message before its JSON output. It looks fine in a terminal. The script reading the output stops at the first word.
+I plant the seeds. An idea for a feature here, a better way to do something there. My coding agents take over, and soon I can see green shoots everywhere.
 
-## The second review
+## Then I step back
 
-Imagine you maintain two command-line tools. In the first, you ask the coding agent to send progress messages to the error stream. It moves the message, adds a test and hands you a working command.
+For a while I look at each plant as it comes up. It’s doing exactly what I hoped it would. So I plant more.
 
-A week later, the other tool breaks in exactly the same way. You find yourself searching old reviews for the explanation you gave the first agent.
+By the time I’ve planted a whole field, I can barely walk through it. Bushes have grown across the paths. Weeds have taken over the beds. I know what I wanted to grow in each spot. You’d have a hard time telling by looking at it.
 
-You could paste it into both repositories. The next time the rule changes, who remembers to edit both copies?
+That’s what it feels like to build a large piece of software with many agents. Each has its own habits. I can follow the reasoning behind every individual change and still lose my way in the codebase.
 
-## One rule, two projects
+## Where the paths go
 
-Try writing the correction once. In JSON mode, reserve standard output for one valid JSON value. Keep the reason beside the rule so the next person understands who depends on it.
+Take something as ordinary as finding out why we built a feature. One agent might put the explanation in a README. Another might tuck it into the design. A third might leave it in the conversation where we made the decision.
 
-Canon keeps that standard in Git. Each project adopts a particular version and keeps a copy with its code. Before editing a file, an agent can ask Canon which rules apply to it.
+In Orbit, we give each feature a folder. The overview comes first. The design explains how it works. Decisions have a place of their own. Once you’ve found your way around one feature, you know where to look in the next.
 
-Now add a check that runs the command with progress enabled and parses the output as JSON. You supply the test. Canon can run the checks you attach to the standard.
+A garden takes shape when you decide what belongs where, what needs room to grow and what to cut back. Those are engineering decisions too.
 
-## Who decides?
+## What I can hand over
 
-Suppose the second tool also streams a series of records. One JSON value would be the wrong requirement for that mode. The agent can flag the gap. You can narrow the rule or document a local exception.
+With Canon, we keep our standards in Git. Each repository adopts a version and keeps a copy beside the code. An agent can look up the rules that apply to the files it’s about to change.
 
-The useful part of the next review is deciding what the tool promises its users. A [worker](https://constellation-works.com/story/#worker) can look up the rule and run the check.
+A check can tell me whether the decisions file exists. Whether it explains the choice well enough for the next person takes judgment. I want to spend my review time on that question.
 
-## Try one correction
+## Start with one path
 
-Pick a review comment you’ve written twice. [Start a canon](/#quick-start), write down the reason for that correction and [adopt the standard in one repository](/usage/). Ask an agent which rule applies before it edits the file.
+Find two features that made you hunt for the same information in different places. Decide where you’d want to find it a third time.
 
-[How we handed over more of the review work →](https://constellation-works.com/story/#orchestrated)
+[Start a canon](/#quick-start) and [adopt one standard](/usage/). On the next feature, see whether a [worker](https://constellation-works.com/story/#worker) can find its way without asking you.
+
+[How we learned to delegate across projects →](https://constellation-works.com/story/#orchestrated)

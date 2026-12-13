@@ -1,36 +1,40 @@
 ---
 type: guide
-summary: How to give a new session the reason for an old decision without retelling the whole conversation.
+summary: What a new agent can learn from the conversations that came before the first design document.
 ---
 
-# Why is a number stored as text?
+# Before the first commit
 
-The change looks sensible. Your coding agent wants to turn a column of order numbers into integers. You remember deciding against it. You can’t remember why.
+Git can show me every version of a feature we’ve shipped. I can go back further and read the design. But the idea often starts much earlier, in a conversation with an agent, when I’m still trying to explain what I have in mind.
 
-## Somewhere in a chat
+## The idea we missed
 
-Imagine you’re reviewing an import tool. You check the code, then the tests. Every sample order number looks like a perfectly ordinary integer.
+I asked my [advisors](https://constellation-works.com/story/#advisor) to propose designs for a public Constellation [Hub](https://constellation-works.com/story/#hub), a place to coordinate work across projects.
 
-Halfway through searching old conversations, you remember the first file a supplier sent. Their labels start with zeros. Convert 0042 to a number and the warehouse can’t match it to the label on the box.
+We’d already worked through a design for Polity, our tool for governing those projects. We’d settled on using Constellation as the umbrella workspace for that work.
 
-The next person to open a fresh chat will see the same tempting cleanup.
+When the proposals came back, none explored what that meant for the Hub. For instance, how would two projects use it to work out a decision they had to make together?
 
-## Leave one sentence
+I’d carried that earlier discussion into the assignment without realizing it. The advisors hadn’t.
 
-Try a small experiment. The next time you settle a question like this, put `#scribe` on the sentence that explains why. Include the detail someone would search for, like order numbers and leading zeros.
+## What would you search for?
 
-With Scribe set up, the mark goes to your agent. When the agent records the decision, the entry keeps your original words alongside the agent’s summary. You can check for marks that still need an entry.
+I could have told them to look up Polity. But I wanted the advisors to bring me angles I hadn’t thought to ask about. How would a new agent know that a conversation about governance was worth reading before it designed a Hub?
 
-## Start fresh
+That’s the problem I want Scribe to solve.
 
-Open another session in the project and ask the agent to search Scribe for order numbers. Read the entry it finds. Does the reason still hold for this supplier?
+## Where the idea started
 
-If it does, you have a test case. Give the importer 0042 and check that all four characters reach the label. If the supplier has changed formats, revisit the decision.
+Today, I can choose which sessions Scribe catalogs. Once a session has been processed, an agent can search the record and read the exchange that led to a design.
 
-You’ve handed a [worker](https://constellation-works.com/story/#worker) the job of finding the old reasoning. You still decide what to do with it.
+A decision tells you where we landed. The conversation might show you the question that got us there, an alternative we set aside, or a thought I never quite finished.
 
-## Try the handoff
+The part I still have to supply is the connection between the two projects. My hope is that one day I can ask for a Hub design and the agent will think to look for that earlier conversation on its own.
 
-[Set up Scribe](/#quick-start) and [mark one decision](/guide/marks/) you expect to explain again. Check that it was recorded. Then start a new chat and see whether the agent can find it from the words you’d naturally use.
+## Try it on a fresh session
 
-[How we learned which reminders are worth keeping →](https://constellation-works.com/story/#orchestrated)
+[Set up Scribe](/#quick-start) and [turn on cataloging](/guide/sessions/) while you’re still exploring an idea. After the session is cataloged, start a new chat. Ask the agent to trace the idea back to the first problem you were trying to solve.
+
+What did it find? What did you still have to tell it?
+
+[Why a fresh session changes what we can delegate →](https://constellation-works.com/story/#orchestrated)

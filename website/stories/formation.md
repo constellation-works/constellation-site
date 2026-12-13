@@ -1,34 +1,38 @@
 ---
 type: guide
-summary: How to coordinate a live shift across two projects while keeping the release decision yourself.
+summary: How three independent design proposals become one plan that captains can carry out across projects.
 ---
 
-# Who told the other agent?
+# I wanted three answers.
 
-Imagine you have two coding agents working on a release. One has changed the way a file is written. The other is debugging the reader. You’re the only one who knows they’re working on the same problem.
+When we were designing our websites, I gave three advisors the same problem. I wanted to see where each would take it independently. By the time the work reached the captains, I wanted one plan.
 
-## Carrying the news
+## A seat beside me
 
-You copy the failing test into the writer’s chat. By the time you get back to the reader, that agent has already started a workaround. Now you need to stop one change and find out whether the other still works with yesterday’s files.
+I’m the [operator](https://constellation-works.com/story/#operator). I set the direction, but I rely on my [advisors](https://constellation-works.com/story/#advisor) to help me figure out what that direction should be. They can follow a hunch, challenge an assumption or show me a working design I wouldn’t have asked for.
 
-Both agents were busy. You spent the afternoon passing messages between them.
+The [chief](https://constellation-works.com/story/#chief) has a different view. The chief knows what’s happening across the projects, what’s blocked and what a change in direction would mean for the teams doing the work.
 
-## Give someone the shift
+I want both conversations.
 
-Try the same work with Formation. Start a live shift with a [chief](https://constellation-works.com/story/#chief) and a [captain](https://constellation-works.com/story/#captain) for each project. Give the chief the job of coordinating the fix. Keep the decision to publish for yourself.
+## From three designs to one
 
-Each captain has a named seat and a way to reach the others. Formation keeps the roster and carries messages between sessions. The chief can settle questions within the authority you gave it.
+I looked at the three proposals. The chief and I worked out the design we wanted to use. Once I’d made the call, the chief directed the work across the projects.
 
-## One question comes back
+Each [captain](https://constellation-works.com/story/#captain) is responsible for delivery in one workspace. When one team needs something from another, the chief can coordinate the two. When a decision falls outside the authority I’ve given them, it comes back to me.
 
-In this example, the chief asks the writer’s captain for a sample file and the reader’s captain for a test against both formats. The two captains can trade the evidence directly where their roles allow it.
+That leaves me free to keep exploring the next idea with an advisor while the captains carry out the last one.
 
-Suppose the new file passes and yesterday’s file fails. You need to decide whether to delay the release or accept a break for existing users. That’s a question worth interrupting you for.
+## Couldn’t I use subagents?
 
-The chief runs this shift on the [interactive plane](https://constellation-works.com/story/#interactive). Orbit keeps the task records when the conversations end.
+A captain could ask a subagent to reproduce a failure or write a test. At the top, I need an advisor who can question the plan and a chief who can carry it out. Both need a direct relationship with me.
 
-## Start with one project
+Formation gives that arrangement a structure for a live shift. The roster says who’s responsible for what. Each seat has a brief. I can grant a seat authority to make specific decisions. An advisor can propose a different direction without accidentally giving a team new orders.
 
-[Set up Formation](/#quick-start), then [run a solo shift](/usage/#running-a-shift) in one Orbit workspace. Give the chief a clear outcome and one decision to bring back to you. Ask for status before you open a second chat to check on the work.
+## Try one shift
 
-[How a chief took over our live coordination →](https://constellation-works.com/story/#commanded)
+[Set up Formation](/#quick-start) and [start with one workspace](/usage/#running-a-shift). Tell the chief what you want done, which calls it can make and one decision you want to keep. At the end of the shift, look at what came back to you.
+
+Were those the decisions you meant to keep?
+
+[How we put a chief in charge of the shift →](https://constellation-works.com/story/#commanded)

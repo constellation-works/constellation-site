@@ -61,7 +61,7 @@ Serve the output with the same preview command, changing only its directory.
 
 ## Preview a product story
 
-The kit looks for an optional editorial example in
+The kit looks for an optional founder’s note in
 [`website/stories/`](../website/stories/) named for the registered project,
 such as `canon.md`. A build with this file adds a Story link to the existing
 navigation and reserves `/story/`. Open that path on the same local server as
@@ -69,8 +69,8 @@ the project homepage. The kit includes the story in search and checks local
 links against the pages it actually built.
 
 Use guide frontmatter with a summary, a title, one opening paragraph and
-second-level headings for the sections. The kit labels the scenario as an
-example. Link to the project’s Quick start and appropriate guide for instructions.
+second-level headings for the sections. Make hypothetical examples clear in the prose.
+Link to the project’s Quick start and appropriate guide for instructions.
 The selected project ref still supplies the installation steps, documentation
 and release notes.
 

@@ -139,7 +139,7 @@ function storyBody(story, project, storyFile) {
   return `<div class="cw-landing cw-story">
 <div class="cw-hero">
 <div class="cw-hero-copy">
-<p class="cw-publisher">${escapeHtml(project.name)} · An example</p>
+<p class="cw-publisher">${escapeHtml(project.name)} · A founder’s note</p>
 <h1 id="_top">${escapeHtml(story.title)}</h1>
 
 ${renderMarkdown([lead])}
