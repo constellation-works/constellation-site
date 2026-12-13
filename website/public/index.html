@@ -329,10 +329,6 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
   .brand b span { display: none; }
   .brand svg { width: 26px; height: 26px; }
   .bar { height: 60px; }
-  nav { gap: 14px; font-size: 14px; }
-  /* The bar cannot seat the lockup, four links and a 44px toggle at 390px;
-     the hero CTAs already carry the Orbit and projects links. */
-  nav .nav-orbit { display: none; }
   .theme { width: 44px; height: 44px; margin-left: 0; }
   .install-group { width: 100%; margin-bottom: 26px; }
   .install { font-size: 13px; padding: 14px 16px; gap: 10px; }
@@ -344,8 +340,21 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
   .card h3 { font-size: 20px; }
   footer .sp { margin-left: 0; }
 }
+
+/* Keep the four internal links visible. External destinations also appear below. */
+@media (max-width: 860px) {
+  .bar .brand b span, .bar .nav-orbit { display: none; }
+  .bar nav { gap: 14px; font-size: 14px; }
+}
+@media (max-width: 600px) {
+  .bar nav a[href^="https://github.com"] { display: none; }
+}
+@media (max-width: 510px) {
+  .bar .brand b { display: none; }
+}
 @media (max-width: 400px) {
-  .brand b { display: none; }
+  .bar, .bar nav { gap: 8px; }
+  .bar nav { font-size: 13px; }
 }
 </style>
 </head>
@@ -353,7 +362,7 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="/">
+    <a class="brand" href="/" aria-label="Constellation Works home">
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <mask id="hm" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
           <rect width="100" height="100" fill="#fff"/>
@@ -372,6 +381,7 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
       <b>constellation<span> works</span></b>
     </a>
     <nav>
+      <a href="/story/">Story</a>
       <a href="/notes/">Notes</a>
       <a href="/ranking/">Ranking</a>
       <a href="/analytics/">Analytics</a>
