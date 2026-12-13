@@ -128,6 +128,33 @@ ${items.join('\n')}
 </div>`;
 }
 
+function storyBody(story, project, storyFile) {
+  const [lead, ...body] = story.children;
+  const sections = [];
+  for (const node of body) {
+    if (node.type === 'heading' && node.depth === 2) sections.push([]);
+    if (!sections.length) fail(storyFile, lineOf(node), 'expected a section heading after the opening');
+    sections.at(-1).push(node);
+  }
+  return `<div class="cw-landing cw-story">
+<div class="cw-hero">
+<div class="cw-hero-copy">
+<p class="cw-publisher">${escapeHtml(project.name)} · An example</p>
+<h1 id="_top">${escapeHtml(story.title)}</h1>
+
+${renderMarkdown([lead])}
+
+</div>
+<canvas class="cw-plate" width="1200" height="1000" data-project="${project.domain.split('.')[0]}" aria-hidden="true"></canvas>
+</div>
+<article>
+
+${sections.map((nodes) => `<section>\n\n${renderMarkdown(nodes)}\n\n</section>`).join('\n\n')}
+
+</article>
+</div>`;
+}
+
 function stageProject(root, checkout) {
   const declaration = readDeclaration(checkout);
   const name = declaration.domain.toLowerCase().split('.')[0];
@@ -139,6 +166,12 @@ function stageProject(root, checkout) {
   const home = readme(readmeSource);
   const releases = changelog('CHANGELOG.md', requiredFile(checkout, 'CHANGELOG.md').toString('utf8'));
   const routes = new Map([['README.md', '/'], ['CHANGELOG.md', '/changelog/']]);
+  // Optional editorial content lives beside the main site's Story. The release
+  // still owns the instructions and documentation linked from that story.
+  const storyFile = `stories/${name}.md`;
+  const storyPath = path.join(kit, '..', storyFile);
+  const hasStory = existsSync(storyPath);
+  if (hasStory) routes.set(storyFile, '/story/');
   const usedRoutes = new Set(routes.values());
   const pages = declaration.pages.map(({ source, line }) => {
     const segments = source.replace(/^docs\//, '').slice(0, -3).split('/').map((segment) =>
@@ -193,6 +226,7 @@ function stageProject(root, checkout) {
   const project = {
     name: home.name,
     tagline: home.tagline,
+    hasStory,
     domain: declaration.domain,
     repository,
     logo: logoPath,
@@ -211,6 +245,15 @@ function stageProject(root, checkout) {
     readFileSync(tokens, 'utf8'));
 
   writeFileSync(path.join(docsDir, 'index.md'), content(home.name, home.tagline, homeBody(home, pages, project), { template: 'splash' }));
+  if (hasStory) {
+    const source = readFileSync(storyPath, 'utf8');
+    checkText(storyFile, source);
+    const story = doc(storyFile, source);
+    if (story.children[0]?.type !== 'paragraph') fail(storyFile, 1, 'missing opening paragraph');
+    story.children = guard.rewrite(storyFile, story.children);
+    writeFileSync(path.join(docsDir, 'story.md'), content(story.title, story.description,
+      storyBody(story, project, storyFile), { template: 'splash' }));
+  }
   for (const page of pages) {
     const anchor = slug(page.title.toLowerCase());
     const body = guard.rewrite(page.source, page.children);

@@ -146,6 +146,21 @@ starlight-menu-button[aria-expanded='true'] button {
   }
 }
 
+/* Leave room for the Story tab and full product name at tablet widths. */
+@media (min-width: 50rem) and (max-width: 59rem) {
+  .header site-search button[data-open-modal] {
+    width: auto;
+  }
+
+  .header site-search button[data-open-modal] > kbd {
+    display: none;
+  }
+
+  .header .cw-topnav {
+    margin-inline-start: var(--cw-space-2);
+  }
+}
+
 /* ------------------------------------------------------------------------
    Sidebar and "On this page"
    ------------------------------------------------------------------------ */

@@ -97,7 +97,18 @@ test('builds the fixture home, ordered docs, pinned repository links and release
   assert.deepEqual(readFileSync(path.join(output, 'favicon.svg')), readFileSync(path.join(fixture, 'docs/assets/logo.svg')));
 
   const usage = elements(output, 'usage/index.html');
-  for (const page of [home, usage]) {
+  const story = elements(output, 'story/index.html');
+  assert.equal(story.filter((node) => node.tagName === 'h1').length, 1);
+  assert.ok(byClass(story, 'cw-story').length);
+  assert.ok(story.some((node) => attr(node, 'href') === '/#quick-start'));
+  assert.ok(story.some((node) => attr(node, 'href') === '/usage/'));
+  for (const page of [home, usage, story]) {
+    const top = byClass(page, 'cw-topnav')[0];
+    const link = [...walk(top)].find((node) => attr(node, 'href') === '/story/');
+    assert.equal(plain(link).trim(), 'Story');
+    assert.equal(attr(link, 'aria-current'), page === story ? 'true' : undefined);
+    const mobile = byClass(page, page === usage ? 'sidebar-content' : 'cw-home-menu-nav')[0];
+    assert.ok([...walk(mobile)].some((node) => attr(node, 'href') === '/story/'));
     assert.equal(attr(page.find((node) => node.tagName === 'html'), 'data-theme'), 'light');
   }
   assert.equal(plain(usage.find((node) => node.tagName === 'h1')), 'Using canon');
@@ -121,7 +132,7 @@ test('builds the fixture home, ordered docs, pinned repository links and release
   assert.ok(existsSync(path.join(output, 'pagefind/pagefind.js')));
 
   // Light on a first visit, even when the OS prefers dark; a saved dark choice is kept.
-  for (const file of ['index.html', 'usage/index.html']) {
+  for (const file of ['index.html', 'usage/index.html', 'story/index.html']) {
     assert.equal(firstTheme(output, file, null), 'light', `${file}: clean storage`);
     assert.equal(firstTheme(output, file, 'blocked'), 'light', `${file}: blocked storage`);
     assert.equal(firstTheme(output, file, 'dark'), 'dark', `${file}: saved dark`);
@@ -168,6 +179,8 @@ test('builds the chosen Git ref without reading working-tree docs and uses decla
 });
 
 const negativeFixtures = [
+  ['a page shadowing the story', 'site.toml', (text) => text + '\n[[page]]\nsource = "docs/story.md"\n',
+    /site\.toml:\d+: duplicate or reserved page route "\/story\/"/],
   ['private tracker ID', 'docs/usage.md', (text) => text + '\nTracked in ORB-12345.\n',
     /docs\/usage\.md:\d+: private tracker ID ORB-12345/, true],
   ['missing repo path', 'docs/usage.md', (text) => text + '\n[Missing file](missing.md)\n',
