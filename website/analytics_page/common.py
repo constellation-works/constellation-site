@@ -132,7 +132,6 @@ HEADER = """<header>
       <b>constellation<span> works</span></b>
     </a>
     <nav>
-      <a href="/story/">Story</a>
       <a href="/notes/">Notes</a>
       <a href="/analytics/" aria-current="page">Analytics</a>
       <a href="https://github.com/constellation-works">GitHub</a>
