@@ -68,8 +68,8 @@
 .cw-hero h1 {
   text-transform: capitalize;
   color: var(--cw-text);
-  font: 400 var(--cw-text-display) / 1 var(--cw-display);
-  letter-spacing: -0.019em;
+  font: 600 var(--cw-text-display) / 1.06 var(--sl-font);
+  letter-spacing: -0.045em;
   margin: var(--cw-space-4) 0 var(--cw-space-5);
 }
 
@@ -148,7 +148,7 @@
 }
 
 .cw-section-title h2 {
-  font: 400 clamp(2.6rem, 4vw, 3.5rem) / 1 var(--cw-display);
+  font: 550 clamp(1.75rem, 2.85vw, 2.5rem) / 1.15 var(--sl-font);
   letter-spacing: -0.012em;
 }
 
@@ -201,7 +201,7 @@
   }
 
   .cw-hero h1 {
-    font-size: clamp(4rem, 21vw, 7rem);
+    font-size: min(16vw, 5.5rem);
     margin-block: var(--cw-space-3) var(--cw-space-4);
   }
 

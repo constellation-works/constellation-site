@@ -97,9 +97,7 @@ def page(title, description, url, body, image=None, draft=False, kind="website",
 <meta property="og:url" content="{e(url)}">
 <meta property="og:image" content="{e(img)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="{asset('notes.css')}">
 {extra_links}<script src="{asset('theme-init.js')}"></script>
 </head>

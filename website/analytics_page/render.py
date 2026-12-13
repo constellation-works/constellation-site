@@ -276,9 +276,7 @@ def render_page(root, metrics, day, picker=None, banner="", archive_month=None, 
 <meta property="og:url" content="{e(page_url)}">
 <meta property="og:image" content="https://constellation-works.com/brand/png/cw-lockup-light-1520.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="{asset(root, 'notes.css')}">
 {stylesheets}
 <script src="{asset(root, 'theme-init.js')}"></script>
