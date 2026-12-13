@@ -16,17 +16,19 @@
 <a class="source" href="https://danieljhk.com/blog/orbit-optimistic-merging">Read my account of that night ↗</a>
 <p>That shift gets at the question behind Constellation Works.</p>
 <blockquote>How would we design a software organization if we started with the actual capabilities and limitations of AI agents?</blockquote>
-<p>Here’s how my own job changed. I call each change an <a href="/glossary/#echelon">echelon</a>. The easiest way to spot one is to ask who gets interrupted when something goes wrong.</p>
+<p>Each time I handed over part of my job, I found out what still depended on me. I call each step an <a href="/glossary/#echelon">echelon</a>. What could I trust the agents to take on next?</p>
 </section>
-<section id="paired"><div class="eyebrow">Echelon 01 &nbsp; / &nbsp; Paired</div><h2>I had help writing code.</h2>
-<p>With one agent I could describe a fix, try the patch and point out what it missed. We could work through a tricky problem together. I still had a list of unrelated fixes waiting for us to finish.</p>
-<p>Why should a typo in the manual wait for a failing test?</p></section>
-<section id="fleet"><div class="eyebrow">Echelon 02 &nbsp; / &nbsp; Fleet</div><h2>Every queue ended at me.</h2>
-<p>I could give each agent its own task. <a href="#orbit">Orbit</a> gave each one an isolated copy of the code to work in and kept a record of the result. The agents could finish ten changes in parallel. I could still only review one at a time.</p>
+<section id="paired"><div class="eyebrow">Echelon 01 &nbsp; / &nbsp; Paired</div><h2>I couldn’t write every fix myself.</h2>
+<p>I had more changes in mind than I had time to make. I could describe a bug to a coding agent and let it write the first patch and tests. I’d try the fix, point out what it missed and decide when it was ready.</p>
+<p>We still worked through my list one item at a time.</p></section>
+<section id="fleet"><div class="eyebrow">Echelon 02 &nbsp; / &nbsp; Fleet</div><h2>Why should a typo wait for a failing test?</h2>
+<p>One agent could fix the manual while another investigated the test. <a href="#orbit">Orbit</a> gave each one an isolated copy of the code and kept a record of the result.</p>
+<p>Now ten changes could move at once. I still assigned each task and reviewed the results one at a time.</p>
 <p>On Orbit, I tried letting changes land on an integration branch first. Agents could review the code afterward. When a check failed, Orbit filed a repair task. I could review in batches and decide when to ship.</p>
-<p>Now somebody had to sort the repair tasks, catch duplicates and work out which ones mattered. That somebody was still me.</p></section>
-<section id="orchestrated"><div class="eyebrow">Echelon 03 &nbsp; / &nbsp; Orchestrated</div><h2>Who takes the next call?</h2>
-<p>Once models like Astra and Opus could read a backlog and untangle conflicts, I could hand one agent the queue. That’s the job we now give a <a href="/glossary/#captain">captain</a>. A <a href="/glossary/#worker">worker</a> gets a task. The captain is responsible for getting the work through, even when a worker gets stuck.</p>
+<p>By morning I’d have another queue to manage.</p></section>
+<section id="orchestrated"><div class="eyebrow">Echelon 03 &nbsp; / &nbsp; Orchestrated</div><h2>I gave a captain the queue.</h2>
+<p>I was spending my time sorting repair tasks, spotting duplicates and deciding which agent to pull off a feature when a check failed. Every time a <a href="/glossary/#worker">worker</a> got stuck, the queue was mine again.</p>
+<p>Once models like Astra and Opus could read a backlog and untangle conflicts, I could give one agent responsibility for delivery in a <a href="/glossary/#workspace">workspace</a>. That <a href="/glossary/#captain">captain</a> could assign the work, change the order and get a stalled task moving again.</p>
 <p>The night shift showed me what that could buy. The harder part was making the same judgment available to a fresh session the next day.</p>
 <p>I can remember why I made an exception months ago. An agent can search an entire rulebook for the checks that apply to a patch, then start a new conversation with no idea we spoke yesterday.</p>
 <p>So we gave the two kinds of information different homes. <a href="#canon">Canon</a> pins a version of the engineering rules to each project. <a href="#scribe">Scribe</a> lets an agent look up a decision I recorded, including why I made it.</p>
@@ -35,21 +37,22 @@
 <p>I thought a crew would do better if it could read about its own mistakes before starting a task. We tried crew memory in Orbit across 419 tasks. The trial found no clear benefit, so we left it off.</p>
 <p>Now I ask a narrower question. When would this particular reminder change what the agent does?</p>
 <a class="source" href="/notes/which-mistakes-are-worth-remembering/">Read the trial results ↗</a></div>
-<p>One captain could run one <a href="/glossary/#workspace">workspace</a>. With several projects under way, I was carrying messages between captains.</p></section>
-<section id="commanded"><div class="eyebrow">Echelon 04 &nbsp; / &nbsp; Commanded &nbsp; · &nbsp; Today</div><h2>All I wanted was one more field.</h2>
-<p>I once worked on a large system made up of Java microservices. Adding a single field could mean getting several teams to agree on a change to a shared package. Once we published it, every team that needed the field still had to update its service to use the new version.</p>
-<p>I’m doing that again. In <a href="https://github.com/constellation-works/satellites">Satellites</a>, we fixed a bug where typing a long answer at a terminal prompt could leave part of it for the next prompt. Scribe, Formation and Canon all use that package. Each pins its own revision. Fixing the bug in one place didn’t put the fix in any of them.</p>
-<p>With <a href="#formation">Formation</a>, I can put a <a href="/glossary/#chief">chief</a> in charge of the rollout. In a live session on the <a href="/glossary/#interactive">interactive plane</a>, the chief can ask each captain to check whether the bug affects its tool, coordinate the upgrades and track which projects have shipped the fix.</p>
-<p>As the <a href="/glossary/#operator">operator</a>, I hear from the chief about work in progress and from <a href="/glossary/#advisor">advisors</a> about ideas worth trying. But who’s paying attention to a project I haven’t asked about lately?</p></section>
+</section>
+<section id="commanded"><div class="eyebrow">Echelon 04 &nbsp; / &nbsp; Commanded &nbsp; · &nbsp; Today</div><h2>I put a chief in charge of the shift.</h2>
+<p>One captain could run Orbit. Then Constellation grew to several projects, each with its own captain. I’d sit down to think through a design and spend the session answering captains instead. Could they switch to a manual repair? Which project got the next available agent? What could wait until tomorrow?</p>
+<p>Those are decisions I now delegate to a <a href="/glossary/#chief">chief</a>. In <a href="#formation">Formation</a>, the chief commands the captains during a live session on the <a href="/glossary/#interactive">interactive plane</a>. Captains bring operational questions to the chief first. The chief makes the call within the authority I’ve given and brings me the decisions I’ve kept, such as whether to publish a release.</p>
+<p>That also gives us someone to coordinate work across projects. I remember what it took to add one field to a shared Java package. Several teams had to agree on the change, then each had to upgrade its service.</p>
+<p>We face the same problem here. In <a href="https://github.com/constellation-works/satellites">Satellites</a>, we fixed a bug that could leave part of a long answer in the next terminal prompt. Scribe, Formation and Canon each pin their own version of that package. The chief can have the captains check which tools are affected, decide the rollout order and follow through until each one has the fix.</p>
+<p>That leaves me, the <a href="/glossary/#operator">operator</a>, free to weigh ideas with my <a href="/glossary/#advisor">advisors</a>. I still have to decide which improvements deserve our time.</p></section>
 <section id="governed"><div class="eyebrow">Echelon 05 &nbsp; / &nbsp; Governed &nbsp; · &nbsp; In design</div><h2>Who’s looking after each tool?</h2>
 <p>The more tools I build, the less time I spend with each one. I feel it most with the newer projects. I get the first version working, turn my attention elsewhere and never quite get around to asking what’s awkward to use or where the design is starting to strain.</p>
-<p>I want a <a href="/glossary/#governor">governor</a> to take ownership of one workspace and decide what to improve next. We’re building <a href="#polity">Polity</a> so that responsibility can carry across shifts, starting with a brief and notes for the next session.</p>
-<p>Orbit could schedule regular reviews on the <a href="/glossary/#automated">automated plane</a>. Suppose its governor notices agents taking longer to finish the same kinds of tasks. It could trace the slowdown to repeated retries, try a different approach and measure whether agents finish sooner without making more mistakes.</p>
-<p>I want it to spot the problem, design the experiment and decide whether the results justify reworking that part of Orbit. I shouldn’t have to put any of those steps on its list.</p>
+<p>I want to give each workspace a <a href="/glossary/#governor">governor</a> who decides what needs attention, sets priorities and follows up to see whether the work helped. We’re building <a href="#polity">Polity</a> to carry that responsibility across shifts, starting with a brief and notes for the next session.</p>
+<p>Imagine Orbit scheduling regular reviews on the <a href="/glossary/#automated">automated plane</a>. Its governor might notice agents taking longer to finish similar tasks, trace the slowdown to repeated retries and run an experiment. Can we cut the wait without increasing errors?</p>
+<p>Within the authority I’d given it, the governor could put that work ahead of a new feature. I wouldn’t have to spot the slowdown, design the experiment or remember to check the results.</p>
 <p>What if the change belongs in Satellites? The affected governors could discuss it in Formation. If I’d given them authority to decide together, they could cast sealed votes in a <a href="/glossary/#senate">Senate</a> convened by Polity for that question.</p></section>
 <section id="open"><div class="eyebrow">Echelon 06 &nbsp; / &nbsp; A hypothesis</div><h2>Would I still be the referee?</h2>
-<p>Imagine two ventures, each with its own <a href="/glossary/#hub">Hub</a> coordinating its projects. Both need the same machines tonight. If I have to divide up the time, putting another Hub above them changes little for me.</p>
-<p>Could I trust the two ventures to negotiate that trade themselves? That might be a sixth echelon. I don’t know yet.</p></section>
+<p>Imagine running two ventures, each with its own <a href="/glossary/#hub">Hub</a>. One needs the machines tonight to test a release. The other has a long experiment scheduled. If both come to me every time their plans overlap, I’m back to running the schedule.</p>
+<p>Could I set a budget and let the two ventures negotiate who gets the machines tonight and what the other gets in return? I don’t know yet whether that would be the next echelon.</p></section>
 </article>
 <section id="tools" class="columns stripe"><div><div class="eyebrow">The toolkit</div><h2>Five tools. <br>Five jobs.</h2><a class="source" href="/projects/">Explore projects →</a></div>
 <div class="catalog">
