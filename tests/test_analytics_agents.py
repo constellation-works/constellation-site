@@ -812,18 +812,31 @@ class RankingPageTest(unittest.TestCase):
     def test_story_uses_global_navigation(self):
         story = build.render_story()
         self.assertIn(build.header_html("story"), story)
-        self.assertIn('href="/story/" aria-current="page"', story)
+        self.assertIn(f'<link rel="canonical" href="{build.SITE}/">', story)
+        self.assertIn('href="/projects/"', story)
+        self.assertNotIn('id="principles"', story)
+        self.assertEqual(re.findall(r'class="eyebrow">Echelon (..)', story),
+                         ["01", "02", "03", "04", "05", "06"])
         self.assertEqual(story.count("<nav"), 1)
         self.assertIn('/assets/notes.css', story)
         self.assertIn('/assets/theme.js', story)
 
-    def test_nav_starts_with_story(self):
-        index = (ROOT / "website" / "public" / "index.html").read_text(encoding="utf-8")
+    def test_home_links_to_standalone_glossary(self):
+        story = build.render_story()
+        glossary = build.render_glossary()
+        self.assertNotIn("<dl>", story)
+        self.assertIn('href="/glossary/" aria-current="page"', glossary)
+        terms = re.findall(r'<div id="([^"]+)"><dt>', glossary)
+        self.assertEqual(len(terms), 12)
+        self.assertEqual(set(re.findall(r'href="/glossary/#([^"]+)"', story)), set(terms))
+
+    def test_nav_starts_with_glossary(self):
+        index = (ROOT / "website" / "public" / "projects" / "index.html").read_text(encoding="utf-8")
         for source in (build.HEADER, build.analytics_page.HEADER, index):
             nav = re.search(r"<nav>(.*?)</nav>", source, re.S).group(1)
             labels = re.findall(r"<a [^>]*>([^<]+)</a>", nav)
-            self.assertIn('href="/story/">Story</a>', nav)
-            self.assertEqual(labels, ["Story", "Notes", "Ranking", "Analytics", "Orbit", "GitHub"])
+            self.assertIn('href="/glossary/">Glossary</a>', nav)
+            self.assertEqual(labels, ["Glossary", "Notes", "Ranking", "Analytics", "Orbit", "GitHub"])
 
     def test_ranking_page_has_four_tabs_and_one_method_section(self):
         doc = build.render_ranking_page(scorecards(), "2026-11-08", rank_board(), weekly=())
