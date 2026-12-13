@@ -31,7 +31,7 @@ body {
    ------------------------------------------------------------------------ */
 .site-title,
 .header .site-title {
-  font-weight: 570;
+  font-weight: 600;
   text-transform: capitalize;
   letter-spacing: -0.035em;
   color: var(--cw-text);
@@ -394,19 +394,20 @@ site-search button[data-close-modal] {
   color: var(--sl-color-accent-high);
 }
 
-.sl-container > h1,
-.sl-container > .sl-markdown-content > .level-h2 h2 {
-  font-family: var(--cw-display);
-  font-weight: 400;
-  line-height: 1.1;
-}
-
 .sl-container > h1 {
-  font-size: clamp(2.65rem, 5vw, 4.2rem);
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.sl-markdown-content :is(h2, h3, h4, h5, h6) {
+  font-weight: 550;
 }
 
 .sl-container > .sl-markdown-content > .level-h2 h2 {
-  font-size: 2rem;
+  font-size: 1.625rem;
+  line-height: 1.2;
 }
 
 .sl-markdown-content .expressive-code .copy button {

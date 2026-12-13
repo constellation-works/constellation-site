@@ -45,7 +45,6 @@ export default defineConfig({
         PageTitle: './src/component/PageTitle.astro',
       },
       customCss: [
-        '@fontsource/instrument-serif/latin-400.css',
         '@fontsource-variable/geist',
         '@fontsource-variable/geist-mono',
         './src/styles/tokens.css',
