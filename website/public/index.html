@@ -129,11 +129,11 @@ nav a:hover { color: var(--fg); }
   grid-template-areas: "copy mark" "actions mark";
   column-gap: 64px; align-items: center;
 }
-.hero-copy { grid-area: copy; position: relative; align-self: end; }
+.hero-copy { container-type: inline-size; grid-area: copy; position: relative; align-self: end; }
 .hero-actions { grid-area: actions; position: relative; align-self: start; min-width: 0; }
 .hero .eyebrow { margin-bottom: 28px; }
 h1 {
-  font-size: clamp(42px, 6vw, 84px);
+  font-size: clamp(25px, 11cqi, 72px);
   line-height: 1.02; letter-spacing: -.045em;
   font-weight: 600; margin: 0 0 28px;
 }
@@ -396,7 +396,7 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
     <div class="glow" aria-hidden="true"></div>
     <div class="hero-copy">
       <p class="eyebrow">Local-first engineering for AI coding agents</p>
-      <h1>Separate repos,<br><span class="second">one front door.</span></h1>
+      <h1>Delegate the work.<br><span class="second">Keep the direction.</span></h1>
       <p class="lede">
         Orbit runs coding agents. Scribe records decisions, Formation coordinates
         sessions, and Canon checks each repository against its engineering standards.
