@@ -1,38 +1,42 @@
 ---
 type: guide
-summary: How shared engineering standards give the work of many agents a shape you can recognize.
+summary: How shared standards let agents who have never worked together find their way around the same codebase.
 ---
 
-# Who tends the garden?
+# A city needs addresses.
 
-I plant the seeds. An idea for a feature here, a better way to do something there. My coding agents take over, and soon I can see green shoots everywhere.
+Give me your address and I can send you a letter. I don’t have to know your neighborhood. You don’t have to meet the person who delivers it. A whole city of strangers can cooperate because we agree on how to find a front door.
 
-## Then I step back
+## I knew where everything was
 
-For a while I look at each plant as it comes up. It’s doing exactly what I hoped it would. So I plant more.
+When I worked with one coding agent, I could usually find the explanation for a change. I’d been there when we made it.
 
-By the time I’ve planted a whole field, I can barely walk through it. Bushes have grown across the paths. Weeds have taken over the beds. I know what I wanted to grow in each spot. You’d have a hard time telling by looking at it.
+Then I had a [fleet of agents](https://constellation-works.com/story/#fleet). Orbit gave each one its own copy of the code to work in. That solved the problem of agents getting in each other’s way. I began to notice another problem when the changes came together.
 
-That’s what it feels like to build a large piece of software with many agents. Each has its own habits. I can follow the reasoning behind every individual change and still lose my way in the codebase.
+Each agent had its own habits. One feature might have a careful explanation in the README. Another might have an equally good one tucked away in a design document. Sometimes the reason was still in a chat.
 
-## Where the paths go
+Each choice made sense on its own. Taken together, they left the next agent asking me for directions.
 
-Take something as ordinary as finding out why we built a feature. One agent might put the explanation in a README. Another might tuck it into the design. A third might leave it in the conversation where we made the decision.
+## An address for a decision
 
-In Orbit, we give each feature a folder. The overview comes first. The design explains how it works. Decisions have a place of their own. Once you’ve found your way around one feature, you know where to look in the next.
+In Orbit, we give each feature a folder. The overview tells you what the feature is for. The design explains how it works. The decisions file tells you why we chose one approach over another.
 
-A garden takes shape when you decide what belongs where, what needs room to grow and what to cut back. Those are engineering decisions too.
+Now imagine an agent picking up a feature six months later. It wants to change something that looks unnecessarily complicated. Before it starts, it knows exactly where to look for the alternative we tried and the trouble it caused.
 
-## What I can hand over
+That’s a small thing to agree on. It lets two agents work together six months apart.
 
-With Canon, we keep our standards in Git. Each repository adopts a version and keeps a copy beside the code. An agent can look up the rules that apply to the files it’s about to change.
+## What we agree to share
 
-A check can tell me whether the decisions file exists. Whether it explains the choice well enough for the next person takes judgment. I want to spend my review time on that question.
+That’s how I’ve come to think about building a society of agents. I want them to explore different solutions. I also want a stranger to be able to pick up the work tomorrow.
 
-## Start with one path
+With Canon, we keep our engineering standards in Git. Each project adopts a particular version and keeps a copy beside the code. A [worker](https://constellation-works.com/story/#worker) can look up the rules that apply to its assignment.
 
-Find two features that made you hunt for the same information in different places. Decide where you’d want to find it a third time.
+A check can tell me whether a file is in the right place. I’d rather spend my time asking whether the explanation inside would have changed the next agent’s mind.
 
-[Start a canon](/#quick-start) and [adopt one standard](/usage/). On the next feature, see whether a [worker](https://constellation-works.com/story/#worker) can find its way without asking you.
+## Try it with two features
 
-[How we learned to delegate across projects →](https://constellation-works.com/story/#orchestrated)
+Pick something you had to hunt for twice. Decide where it belongs. [Start a canon](/#quick-start) and [adopt one standard](/usage/).
+
+Give a fresh agent a third feature. Can it find what it needs without asking you for directions?
+
+[The Constellation story · How one agent became a fleet →](https://constellation-works.com/story/#fleet)

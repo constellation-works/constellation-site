@@ -1,40 +1,44 @@
 ---
 type: guide
-summary: What a new agent can learn from the conversations that came before the first design document.
+summary: How a society of agents can recover the thinking behind a design, including the ideas that never made it into the plans.
 ---
 
-# Before the first commit
+# Why does the road bend?
 
-Git can show me every version of a feature we’ve shipped. I can go back further and read the design. But the idea often starts much earlier, in a conversation with an agent, when I’m still trying to explain what I have in mind.
+Imagine a road that curves around an empty lot. The city map shows the bend. Older maps tell you when it appeared. Before you straighten the road, you might want to hear from the people who were in the room when they drew it.
 
-## The idea we missed
+## Before the first commit
 
-I asked my [advisors](https://constellation-works.com/story/#advisor) to propose designs for a public Constellation [Hub](https://constellation-works.com/story/#hub), a place to coordinate work across projects.
+Git gives me something like those maps. I can go back through the versions of a piece of software. [Canon](https://constellation-works.com/story/#canon) gives our design decisions a predictable place to live. But what about the ideas that never got that far?
 
-We’d already worked through a design for Polity, our tool for governing those projects. We’d settled on using Constellation as the umbrella workspace for that work.
+By the time I sit down to write a design, though, I’ve often spent hours talking with an agent. We’ve tried out an idea, found a hole in it and wandered into a much better question. Sometimes I’m still trying to put my finger on what bothers me.
 
-When the proposals came back, none explored what that meant for the Hub. For instance, how would two projects use it to work out a decision they had to make together?
+That’s the part of the story I most want to keep.
 
-I’d carried that earlier discussion into the assignment without realizing it. The advisors hadn’t.
+## The connection I took for granted
 
-## What would you search for?
+I asked my [chief](https://constellation-works.com/story/#chief) to get independent proposals from three [advisors](https://constellation-works.com/story/#advisor) for a public Constellation [Hub](https://constellation-works.com/story/#hub), a place to coordinate work across projects.
 
-I could have told them to look up Polity. But I wanted the advisors to bring me angles I hadn’t thought to ask about. How would a new agent know that a conversation about governance was worth reading before it designed a Hub?
+We’d already worked through a design for [Polity](https://constellation-works.com/story/#polity), our project on how agents might govern shared work. We’d settled on Constellation as the umbrella workspace for that effort.
 
-That’s the problem I want Scribe to solve.
+None of the proposals explored what that might mean for the Hub. How would two projects use it to make a decision together? What would each need to know about the other?
 
-## Where the idea started
+I’d carried the earlier conversation into the room with me. The advisors hadn’t.
 
-Today, I can choose which sessions Scribe catalogs. Once a session has been processed, an agent can search the record and read the exchange that led to a design.
+## A memory we can share
 
-A decision tells you where we landed. The conversation might show you the question that got us there, an alternative we set aside, or a thought I never quite finished.
+I could have told the advisors to look up Polity. But I ask for independent proposals because I want someone to see an angle I missed. How often will I know which conversation to point them to?
 
-The part I still have to supply is the connection between the two projects. My hope is that one day I can ask for a Hub design and the agent will think to look for that earlier conversation on its own.
+A society of agents has a peculiar problem. Every morning, the whole town can wake up with a new population. Even the agent that helped me draw the road can come back in a fresh session and wonder why it bends.
 
-## Try it on a fresh session
+Today I can choose which sessions Scribe catalogs. Once they’re processed, an agent can search the summaries and my stored messages, then follow a promising lead back to its source.
 
-[Set up Scribe](/#quick-start) and [turn on cataloging](/guide/sessions/) while you’re still exploring an idea. After the session is cataloged, start a new chat. Ask the agent to trace the idea back to the first problem you were trying to solve.
+What I want next is for an agent starting with the word *Hub* to find its way to that conversation about Polity. We’re still working on that part.
 
-What did it find? What did you still have to tell it?
+## Leave a trail for tomorrow
 
-[Why a fresh session changes what we can delegate →](https://constellation-works.com/story/#orchestrated)
+[Set up Scribe](/#quick-start) and [turn on cataloging](/guide/sessions/) while you’re still exploring an idea. Once the session is cataloged, ask a fresh agent to trace the idea back to the problem that started it.
+
+How far back did it get before it needed you?
+
+[The Constellation story · What a fresh session forgets →](https://constellation-works.com/story/#orchestrated)
