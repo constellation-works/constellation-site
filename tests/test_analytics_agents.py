@@ -805,15 +805,24 @@ class RankingPageTest(unittest.TestCase):
         self.assertEqual(build.header_html("notes"), build.HEADER)
         self.assertIn('href="/analytics/" aria-current="page"', build.header_html("analytics"))
         self.assertNotIn('href="/notes/" aria-current="page"', build.header_html("analytics"))
-        ranking = build.header_html("ranking")
-        self.assertIn('href="/ranking/" aria-current="page"', ranking)
-        self.assertEqual(ranking.count('aria-current="page"'), 1)
+        self.assertEqual(build.header_html("analytics").count('aria-current="page"'), 1)
+
+    def test_projects_are_home_and_story_has_its_own_route(self):
+        public = ROOT / "website" / "public"
+        home = (public / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="projects"', home)
+        self.assertIn(f'<link rel="canonical" href="{build.SITE}/">', home)
+        redirects = (public / "_redirects").read_text(encoding="utf-8").splitlines()
+        for suffix in ("", "/"):
+            self.assertIn(f"/projects{suffix} / 301", redirects)
+            self.assertNotIn(f"/story{suffix} / 301", redirects)
 
     def test_story_uses_global_navigation(self):
         story = build.render_story()
         self.assertIn(build.header_html("story"), story)
-        self.assertIn(f'<link rel="canonical" href="{build.SITE}/">', story)
-        self.assertIn('href="/projects/"', story)
+        self.assertIn(f'<link rel="canonical" href="{build.SITE}/story/">', story)
+        self.assertIn('href="/#projects"', story)
+        self.assertIn('href="/story/" aria-current="page"', story)
         self.assertNotIn('id="principles"', story)
         self.assertEqual(re.findall(r'class="eyebrow">Echelon (..)', story),
                          ["01", "02", "03", "04", "05", "06"])
@@ -821,7 +830,7 @@ class RankingPageTest(unittest.TestCase):
         self.assertIn('/assets/notes.css', story)
         self.assertIn('/assets/theme.js', story)
 
-    def test_home_links_to_standalone_glossary(self):
+    def test_story_links_to_standalone_glossary(self):
         story = build.render_story()
         glossary = build.render_glossary()
         self.assertNotIn("<dl>", story)
@@ -831,16 +840,16 @@ class RankingPageTest(unittest.TestCase):
         self.assertEqual(set(re.findall(r'href="/glossary/#([^"]+)"', story)), set(terms))
 
     def test_nav_ends_with_glossary(self):
-        index = (ROOT / "website" / "public" / "projects" / "index.html").read_text(encoding="utf-8")
+        index = (ROOT / "website" / "public" / "index.html").read_text(encoding="utf-8")
         for source in (build.HEADER, build.analytics_page.HEADER, index):
             nav = re.search(r"<nav>(.*?)</nav>", source, re.S).group(1)
             labels = re.findall(r"<a [^>]*>([^<]+)</a>", nav)
             self.assertIn('href="/glossary/">Glossary</a>', nav)
-            self.assertEqual(labels, ["Notes", "Ranking", "Analytics", "Orbit", "GitHub", "Glossary"])
+            self.assertEqual(labels, ["Story", "Notes", "Analytics", "GitHub", "Glossary"])
 
     def test_ranking_page_has_four_tabs_and_one_method_section(self):
         doc = build.render_ranking_page(scorecards(), "2026-11-08", rank_board(), weekly=())
-        self.assertIn('href="/ranking/" aria-current="page"', doc)
+        self.assertIn('href="/analytics/" aria-current="page"', doc)
         tabs = re.findall(r'data-tab="([a-z]+)"', doc)
         self.assertEqual(tabs, ["overall", "implementers", "reviewers", "pilots"])
         groups = re.findall(r'<div class="role-group" data-group="([a-z]+)" id="\1"', doc)

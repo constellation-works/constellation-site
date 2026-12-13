@@ -164,7 +164,7 @@ def render_story():
         "Constellation Works · How I learned to delegate to AI agents",
         "A founder’s account of giving AI agents the night shift, what broke, "
         "and the five tools we’re building to share the work.",
-        f"{SITE}/",
+        f"{SITE}/story/",
         (ROOT / "website/story.html").read_text(encoding="utf-8"),
         current="story", extra_css=("story.css",), extra_js=("story.js",),
     )
@@ -200,9 +200,8 @@ def main():
     skipped = len(notes) - len(shown)
     print(f"built {len(shown)} note(s) -> {OUT}" + (f"; skipped {skipped} draft(s)" if skipped else ""))
     public = ROOT / "website/public"
-    # Remove the former generated page so the redirect also works on incremental builds.
-    (public / "story/index.html").unlink(missing_ok=True)
-    (public / "index.html").write_text(render_story(), encoding="utf-8")
+    (public / "story").mkdir(exist_ok=True)
+    (public / "story/index.html").write_text(render_story(), encoding="utf-8")
     (public / "glossary").mkdir(exist_ok=True)
     (public / "glossary/index.html").write_text(render_glossary(), encoding="utf-8")
     build_analytics_index()

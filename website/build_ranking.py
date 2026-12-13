@@ -508,7 +508,7 @@ def render_ranking_page(scorecards, snapshot_date, rank=None, weekly=None, root=
         "Which models Orbit can trust with its own work, and how each crew does in its role, over the last 30 days.",
         f"{SITE}/ranking/",
         render_ranking_body(scorecards, snapshot_date, rank, weekly),
-        current="ranking",
+        current="analytics",
         extra_css=analytics_page.ANALYTICS_CSS, extra_js=("analytics.js",),
     )
 
