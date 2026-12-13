@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Constellation Works — local-first tools and research</title>
-<meta name="description" content="Constellation Works builds Orbit, a local-first runtime for coding agents, and the research tooling taking shape beside it.">
+<meta name="description" content="Constellation Works builds Orbit, Scribe, Formation and Canon, four local-first tools for working with AI coding agents.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/brand/png/cw-favicon-180.png">
 <meta property="og:title" content="Constellation Works">
-<meta property="og:description" content="Constellation Works builds Orbit, a local-first runtime for coding agents, and the research tooling taking shape beside it.">
+<meta property="og:description" content="Constellation Works builds Orbit, Scribe, Formation and Canon, four local-first tools for working with AI coding agents.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://constellation-works.com/">
 <meta property="og:image" content="https://constellation-works.com/brand/png/cw-lockup-light-1520.png">
@@ -266,13 +266,7 @@ h1 .second { color: var(--muted); }
 /* ---------- projects ---------- */
 .projects { position: relative; }
 .projects .wrap { padding-top: 78px; padding-bottom: 96px; }
-.projects .eyebrow { margin-bottom: 14px; }
-.projects .note { margin: 0 0 32px; color: var(--muted); font-size: 16px; max-width: 60ch; }
-/* Status tag for unreleased projects; the card is dimmed so the shipped one
-   reads first without a second visual system. */
-.tag.wip { color: var(--num); border-color: var(--num); }
-:root[data-theme="dark"] .tag.wip { color: var(--link); border-color: var(--rule-strong); }
-.card.wip { opacity: .82; }
+.projects .eyebrow { margin-bottom: 32px; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .card {
   background: var(--card); border: 1px solid var(--card-rule); border-radius: 14px;
@@ -496,8 +490,6 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
 <section class="projects" id="projects">
   <div class="wrap">
     <p class="eyebrow">Projects</p>
-    <p class="note">Orbit is the shipped project. The rest are public but still taking shape —
-    not yet ready to install or depend on.</p>
     <div class="grid">
 
       <article class="card">
@@ -511,8 +503,8 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
         </div>
       </article>
 
-      <article class="card wip">
-        <div class="top"><h3><img src="/assets/scribe.svg" width="32" height="32" alt="">scribe</h3><span class="tag wip">Work in progress</span></div>
+      <article class="card">
+        <div class="top"><h3><img src="/assets/scribe.svg" width="32" height="32" alt="">scribe</h3><span class="tag">Rust · released</span></div>
         <p>A local record of what you asked to remember. Mark a sentence in a chat or turn a
         session on, and scribe keeps it in plain files on your machine. Agents search those
         records, and every hit cites the record it came from.</p>
@@ -522,8 +514,8 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
         </div>
       </article>
 
-      <article class="card wip">
-        <div class="top"><h3><img src="/assets/formation.svg" width="32" height="32" alt="">formation</h3><span class="tag wip">Work in progress</span></div>
+      <article class="card">
+        <div class="top"><h3><img src="/assets/formation.svg" width="32" height="32" alt="">formation</h3><span class="tag">Rust · released</span></div>
         <p>Coordinate Claude, Codex, and Antigravity sessions by role and workspace. A chief staffs the
         shift, a captain commands each workspace, and seats exchange durable messages
         through a private local room.</p>
@@ -533,8 +525,8 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
         </div>
       </article>
 
-      <article class="card wip">
-        <div class="top"><h3><img src="/assets/canon.svg" width="32" height="32" alt="">canon</h3><span class="tag wip">Work in progress</span></div>
+      <article class="card">
+        <div class="top"><h3><img src="/assets/canon.svg" width="32" height="32" alt="">canon</h3><span class="tag">Rust · released</span></div>
         <p>Keep engineering standards in one place. Each repository pins the rules it
         follows, so agents can check their work against the same rules you review.
         When the standards change, you choose when to adopt them.</p>

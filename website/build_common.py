@@ -69,7 +69,7 @@ def header_html(current="notes"):
     if current == "notes":
         return HEADER
     header = HEADER.replace(' aria-current="page"', "", 1)
-    if current in ("ranking", "analytics"):
+    if current in ("story", "ranking", "analytics"):
         header = header.replace(f'href="/{current}/"', f'href="/{current}/" aria-current="page"', 1)
     return header
 
