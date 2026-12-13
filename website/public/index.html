@@ -280,8 +280,10 @@ h1 .second { color: var(--muted); }
   transition: transform .14s ease, border-color .14s ease;
 }
 .card:hover { transform: translateY(-2px); border-color: var(--muted); }
-.card .top { display: flex; align-items: baseline; gap: 12px; }
-.card h3 { margin: 0; font-size: 24px; letter-spacing: -.02em; font-weight: 600; }
+.card .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.card h3 img { border-radius: 22%; }
+:root[data-theme="dark"] .card h3 img { outline: 1px solid var(--card-rule); }
+.card h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 24px; letter-spacing: -.02em; font-weight: 600; }
 .tag {
   font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
   color: var(--muted); border: 1px solid var(--rule-strong); border-radius: 999px; padding: 3px 10px;
@@ -499,7 +501,7 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
     <div class="grid">
 
       <article class="card">
-        <div class="top"><h3>Orbit</h3><span class="tag">Rust · released</span></div>
+        <div class="top"><h3><img src="/brand/svg/orbit-favicon-dark.svg" width="32" height="32" alt="">Orbit</h3><span class="tag">Rust · released</span></div>
         <p>A local-first runtime for coding agents. A durable task for every change,
         structured audit of every tool call, conflict-aware parallel dispatch, and continuous
         review sweeps that file findings back into the backlog.</p>
@@ -510,7 +512,7 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
       </article>
 
       <article class="card wip">
-        <div class="top"><h3>scribe</h3><span class="tag wip">Work in progress</span></div>
+        <div class="top"><h3><img src="/assets/scribe.svg" width="32" height="32" alt="">scribe</h3><span class="tag wip">Work in progress</span></div>
         <p>A local record of what you asked to remember. Mark a sentence in a chat or turn a
         session on, and scribe keeps it in plain files on your machine. Agents search those
         records, and every hit cites the record it came from.</p>
@@ -521,7 +523,7 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
       </article>
 
       <article class="card wip">
-        <div class="top"><h3>formation</h3><span class="tag wip">Work in progress</span></div>
+        <div class="top"><h3><img src="/assets/formation.svg" width="32" height="32" alt="">formation</h3><span class="tag wip">Work in progress</span></div>
         <p>Coordinate Claude, Codex, and Antigravity sessions by role and workspace. A chief staffs the
         shift, a captain commands each workspace, and seats exchange durable messages
         through a private local room.</p>
@@ -532,7 +534,7 @@ footer .sp { margin-left: auto; display: flex; gap: 20px; }
       </article>
 
       <article class="card wip">
-        <div class="top"><h3>canon</h3><span class="tag wip">Work in progress</span></div>
+        <div class="top"><h3><img src="/assets/canon.svg" width="32" height="32" alt="">canon</h3><span class="tag wip">Work in progress</span></div>
         <p>Keep engineering standards in one place. Each repository pins the rules it
         follows, so agents can check their work against the same rules you review.
         When the standards change, you choose when to adopt them.</p>
