@@ -830,13 +830,13 @@ class RankingPageTest(unittest.TestCase):
         self.assertEqual(len(terms), 12)
         self.assertEqual(set(re.findall(r'href="/glossary/#([^"]+)"', story)), set(terms))
 
-    def test_nav_starts_with_glossary(self):
+    def test_nav_ends_with_glossary(self):
         index = (ROOT / "website" / "public" / "projects" / "index.html").read_text(encoding="utf-8")
         for source in (build.HEADER, build.analytics_page.HEADER, index):
             nav = re.search(r"<nav>(.*?)</nav>", source, re.S).group(1)
             labels = re.findall(r"<a [^>]*>([^<]+)</a>", nav)
             self.assertIn('href="/glossary/">Glossary</a>', nav)
-            self.assertEqual(labels, ["Glossary", "Notes", "Ranking", "Analytics", "Orbit", "GitHub"])
+            self.assertEqual(labels, ["Notes", "Ranking", "Analytics", "Orbit", "GitHub", "Glossary"])
 
     def test_ranking_page_has_four_tabs_and_one_method_section(self):
         doc = build.render_ranking_page(scorecards(), "2026-11-08", rank_board(), weekly=())
