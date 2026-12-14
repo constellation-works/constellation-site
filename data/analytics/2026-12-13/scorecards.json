@@ -4895,7 +4895,7 @@
   },
   "min_support_default": 10,
   "pilots": {
-    "fleet_average": 41.27,
+    "fleet_average": 51.18,
     "min_support": 10,
     "provisional": false,
     "role": "pilots",
@@ -4906,64 +4906,67 @@
           "confirmed_warnings": 151,
           "costly_misses": 1,
           "dismissed_warnings": 17,
-          "f1_lift": 257.9,
-          "lock_wait_hours": 0.0,
+          "f1_lift": 259.25,
           "missed_scope_blocks": 0,
-          "tier_calibration": 870
+          "tier_calibration": 871
         },
         "crew": "haiku@high",
         "effort_label": "high",
         "model": "claude-haiku-5-5",
         "per_100": {
-          "confirmed_warnings": 7.55,
+          "confirmed_warnings": 7.56,
           "costly_misses": 0.06,
           "dismissed_warnings": 0.85,
-          "f1_lift": 15.6,
-          "lock_wait_hours": 0.0,
+          "f1_lift": 15.59,
           "missed_scope_blocks": 0,
-          "tier_calibration": 76.32
+          "tier_calibration": 76.34
         },
         "provisional_terms": [],
         "rank": 1,
-        "raw": 56.43,
+        "raw": 56.45,
         "reasoning_effort": "high",
         "runs_without_model": 0,
-        "score": 56.16,
+        "score": 56.35,
         "stats": [
+          {
+            "key": "lock_wait_hours",
+            "label": "Lock-wait hours on unused selectors",
+            "value": 0.0
+          },
           {
             "key": "recall_percent",
             "label": "Recall (%)",
-            "value": 74.06
+            "value": 74.12
           },
           {
             "key": "precision_percent",
             "label": "Precision (%)",
-            "value": 87.21
+            "value": 87.26
           },
           {
             "key": "f1_percent",
             "label": "F1 (%)",
-            "value": 80.1
+            "value": 80.16
           },
           {
             "key": "filer_f1_percent",
             "label": "Filer's F1 (%)",
-            "value": 67.45
+            "value": 67.5
           },
           {
             "key": "missed_files",
             "label": "Landed files no pilot selector covered",
-            "value": 1473
+            "value": 1482
           },
           {
             "key": "unused_selectors",
             "label": "Pilot selectors that covered no landed file",
-            "value": 605
+            "value": 608
           },
           {
             "key": "selectors_per_task",
             "label": "Selectors per task",
-            "value": 2.86
+            "value": 2.87
           },
           {
             "key": "within_one_tier_percent",
@@ -4973,12 +4976,12 @@
           {
             "key": "cost_per_assessment",
             "label": "Cost per assessment (USD)",
-            "value": 0.0288579207683001
+            "value": 0.029081003980757702
           },
           {
             "key": "median_run_seconds",
             "label": "Median pilot run (seconds)",
-            "value": 95.92
+            "value": 96.08
           },
           {
             "key": "warning_precision_percent",
@@ -4988,17 +4991,17 @@
           {
             "key": "holds_per_100_assessments",
             "label": "Holds per 100 assessments",
-            "value": 11.03
+            "value": 10.95
           },
           {
             "key": "settled_assessments",
             "label": "Settled assessments",
-            "value": 1999
+            "value": 1997
           },
           {
             "key": "excluded_assessments",
             "label": "Excluded or pending assessments",
-            "value": 283
+            "value": 269
           },
           {
             "key": "missed_scope_block_count",
@@ -5007,13 +5010,13 @@
           }
         ],
         "term_units": {
-          "confirmed_warnings": 1999,
-          "dismissed_warnings": 1999,
-          "missed_scope_blocks": 1999,
-          "tier_calibration": 1140
+          "confirmed_warnings": 1997,
+          "dismissed_warnings": 1997,
+          "missed_scope_blocks": 1997,
+          "tier_calibration": 1141
         },
         "unit": "assessed tasks",
-        "units": 1653,
+        "units": 1663,
         "unjudged": false,
         "usage": {
           "duration_ms": 159547916,
@@ -5028,172 +5031,50 @@
       {
         "below_support": false,
         "counts": {
-          "confirmed_warnings": 37,
-          "costly_misses": 1,
-          "dismissed_warnings": 13,
-          "f1_lift": 118.55,
-          "lock_wait_hours": 0.67,
-          "missed_scope_blocks": 0,
-          "tier_calibration": 518
-        },
-        "crew": "muse-spark@high",
-        "effort_label": "high",
-        "model": "muse-spark-1.3-contributor",
-        "per_100": {
-          "confirmed_warnings": 2.95,
-          "costly_misses": 0.1,
-          "dismissed_warnings": 1.04,
-          "f1_lift": 11.94,
-          "lock_wait_hours": 0.07,
-          "missed_scope_blocks": 0,
-          "tier_calibration": 78.96
-        },
-        "provisional_terms": [],
-        "rank": 2,
-        "raw": 39.32,
-        "reasoning_effort": "high",
-        "runs_without_model": 0,
-        "score": 39.32,
-        "stats": [
-          {
-            "key": "recall_percent",
-            "label": "Recall (%)",
-            "value": 74.28
-          },
-          {
-            "key": "precision_percent",
-            "label": "Precision (%)",
-            "value": 84.2
-          },
-          {
-            "key": "f1_percent",
-            "label": "F1 (%)",
-            "value": 78.93
-          },
-          {
-            "key": "filer_f1_percent",
-            "label": "Filer's F1 (%)",
-            "value": 70.68
-          },
-          {
-            "key": "missed_files",
-            "label": "Landed files no pilot selector covered",
-            "value": 877
-          },
-          {
-            "key": "unused_selectors",
-            "label": "Pilot selectors that covered no landed file",
-            "value": 452
-          },
-          {
-            "key": "selectors_per_task",
-            "label": "Selectors per task",
-            "value": 2.88
-          },
-          {
-            "key": "within_one_tier_percent",
-            "label": "Assessed within one tier (%)",
-            "value": 100
-          },
-          {
-            "key": "cost_per_assessment",
-            "label": "Cost per assessment (USD)",
-            "value": null
-          },
-          {
-            "key": "median_run_seconds",
-            "label": "Median pilot run (seconds)",
-            "value": 89.23
-          },
-          {
-            "key": "warning_precision_percent",
-            "label": "Warning precision (%)",
-            "value": 74
-          },
-          {
-            "key": "holds_per_100_assessments",
-            "label": "Holds per 100 assessments",
-            "value": 6.06
-          },
-          {
-            "key": "settled_assessments",
-            "label": "Settled assessments",
-            "value": 1255
-          },
-          {
-            "key": "excluded_assessments",
-            "label": "Excluded or pending assessments",
-            "value": 167
-          },
-          {
-            "key": "missed_scope_block_count",
-            "label": "Missed scope blocks",
-            "value": 0
-          }
-        ],
-        "term_units": {
-          "confirmed_warnings": 1255,
-          "dismissed_warnings": 1255,
-          "missed_scope_blocks": 1255,
-          "tier_calibration": 656
-        },
-        "unit": "assessed tasks",
-        "units": 993,
-        "unjudged": false,
-        "usage": {
-          "duration_ms": 99249324,
-          "efforts": "high",
-          "input_tokens": 0,
-          "invocations": 1389,
-          "output_tokens": 0,
-          "provider_cost_count": 0,
-          "provider_cost_usd": 0.0
-        }
-      },
-      {
-        "below_support": false,
-        "counts": {
-          "confirmed_warnings": 125,
+          "confirmed_warnings": 124,
           "costly_misses": 2,
           "dismissed_warnings": 27,
-          "f1_lift": 249.39,
-          "lock_wait_hours": 418.62,
+          "f1_lift": 251.61,
           "missed_scope_blocks": 0,
-          "tier_calibration": 832
+          "tier_calibration": 836
         },
         "crew": "luna@high",
         "effort_label": "high",
         "model": "gpt-6-luna",
         "per_100": {
-          "confirmed_warnings": 6.46,
+          "confirmed_warnings": 6.41,
           "costly_misses": 0.13,
           "dismissed_warnings": 1.4,
-          "f1_lift": 16.1,
-          "lock_wait_hours": 27.03,
+          "f1_lift": 16.07,
           "missed_scope_blocks": 0,
-          "tier_calibration": 77.61
+          "tier_calibration": 77.62
         },
         "provisional_terms": [],
-        "rank": 3,
-        "raw": 26.33,
+        "rank": 2,
+        "raw": 53.19,
         "reasoning_effort": "high",
         "runs_without_model": 0,
-        "score": 26.33,
+        "score": 53.16,
         "stats": [
+          {
+            "key": "lock_wait_hours",
+            "label": "Lock-wait hours on unused selectors",
+            "value": 0
+          },
           {
             "key": "recall_percent",
             "label": "Recall (%)",
-            "value": 75.28
+            "value": 75.19
           },
           {
             "key": "precision_percent",
             "label": "Precision (%)",
-            "value": 87.56
+            "value": 87.62
           },
           {
             "key": "f1_percent",
             "label": "F1 (%)",
-            "value": 80.96
+            "value": 80.93
           },
           {
             "key": "filer_f1_percent",
@@ -5203,12 +5084,12 @@
           {
             "key": "missed_files",
             "label": "Landed files no pilot selector covered",
-            "value": 1275
+            "value": 1295
           },
           {
             "key": "unused_selectors",
             "label": "Pilot selectors that covered no landed file",
-            "value": 530
+            "value": 533
           },
           {
             "key": "selectors_per_task",
@@ -5223,32 +5104,32 @@
           {
             "key": "cost_per_assessment",
             "label": "Cost per assessment (USD)",
-            "value": 0.008991107178825048
+            "value": 0.00898054970625798
           },
           {
             "key": "median_run_seconds",
             "label": "Median pilot run (seconds)",
-            "value": 104.55
+            "value": 104.48
           },
           {
             "key": "warning_precision_percent",
             "label": "Warning precision (%)",
-            "value": 82.24
+            "value": 82.12
           },
           {
             "key": "holds_per_100_assessments",
             "label": "Holds per 100 assessments",
-            "value": 9.77
+            "value": 9.73
           },
           {
             "key": "settled_assessments",
             "label": "Settled assessments",
-            "value": 1935
+            "value": 1933
           },
           {
             "key": "excluded_assessments",
             "label": "Excluded or pending assessments",
-            "value": 265
+            "value": 254
           },
           {
             "key": "missed_scope_block_count",
@@ -5257,13 +5138,13 @@
           }
         ],
         "term_units": {
-          "confirmed_warnings": 1935,
-          "dismissed_warnings": 1935,
-          "missed_scope_blocks": 1935,
-          "tier_calibration": 1072
+          "confirmed_warnings": 1933,
+          "dismissed_warnings": 1933,
+          "missed_scope_blocks": 1933,
+          "tier_calibration": 1077
         },
         "unit": "assessed tasks",
-        "units": 1549,
+        "units": 1566,
         "unjudged": false,
         "usage": {
           "duration_ms": 180432730,
@@ -5274,11 +5155,139 @@
           "provider_cost_count": 0,
           "provider_cost_usd": 0.0
         }
+      },
+      {
+        "below_support": false,
+        "counts": {
+          "confirmed_warnings": 37,
+          "costly_misses": 1,
+          "dismissed_warnings": 13,
+          "f1_lift": 119.16,
+          "missed_scope_blocks": 0,
+          "tier_calibration": 519
+        },
+        "crew": "muse-spark@high",
+        "effort_label": "high",
+        "model": "muse-spark-1.3-contributor",
+        "per_100": {
+          "confirmed_warnings": 2.96,
+          "costly_misses": 0.1,
+          "dismissed_warnings": 1.04,
+          "f1_lift": 11.93,
+          "missed_scope_blocks": 0,
+          "tier_calibration": 79.0
+        },
+        "provisional_terms": [],
+        "rank": 3,
+        "raw": 39.4,
+        "reasoning_effort": "high",
+        "runs_without_model": 0,
+        "score": 39.4,
+        "stats": [
+          {
+            "key": "lock_wait_hours",
+            "label": "Lock-wait hours on unused selectors",
+            "value": 0
+          },
+          {
+            "key": "recall_percent",
+            "label": "Recall (%)",
+            "value": 74.37
+          },
+          {
+            "key": "precision_percent",
+            "label": "Precision (%)",
+            "value": 84.33
+          },
+          {
+            "key": "f1_percent",
+            "label": "F1 (%)",
+            "value": 79.04
+          },
+          {
+            "key": "filer_f1_percent",
+            "label": "Filer's F1 (%)",
+            "value": 70.81
+          },
+          {
+            "key": "missed_files",
+            "label": "Landed files no pilot selector covered",
+            "value": 881
+          },
+          {
+            "key": "unused_selectors",
+            "label": "Pilot selectors that covered no landed file",
+            "value": 452
+          },
+          {
+            "key": "selectors_per_task",
+            "label": "Selectors per task",
+            "value": 2.89
+          },
+          {
+            "key": "within_one_tier_percent",
+            "label": "Assessed within one tier (%)",
+            "value": 100
+          },
+          {
+            "key": "cost_per_assessment",
+            "label": "Cost per assessment (USD)",
+            "value": null
+          },
+          {
+            "key": "median_run_seconds",
+            "label": "Median pilot run (seconds)",
+            "value": 89.24
+          },
+          {
+            "key": "warning_precision_percent",
+            "label": "Warning precision (%)",
+            "value": 74
+          },
+          {
+            "key": "holds_per_100_assessments",
+            "label": "Holds per 100 assessments",
+            "value": 6.06
+          },
+          {
+            "key": "settled_assessments",
+            "label": "Settled assessments",
+            "value": 1252
+          },
+          {
+            "key": "excluded_assessments",
+            "label": "Excluded or pending assessments",
+            "value": 160
+          },
+          {
+            "key": "missed_scope_block_count",
+            "label": "Missed scope blocks",
+            "value": 0
+          }
+        ],
+        "term_units": {
+          "confirmed_warnings": 1252,
+          "dismissed_warnings": 1252,
+          "missed_scope_blocks": 1252,
+          "tier_calibration": 657
+        },
+        "unit": "assessed tasks",
+        "units": 999,
+        "unjudged": false,
+        "usage": {
+          "duration_ms": 99249324,
+          "efforts": "high",
+          "input_tokens": 0,
+          "invocations": 1389,
+          "output_tokens": 0,
+          "provider_cost_count": 0,
+          "provider_cost_usd": 0.0
+        }
       }
     ],
-    "score_key": "Score: per 100 assessed tasks, credit for f1 lift, tier calibration, confirmed warnings; debits for dismissed warnings, missed scope blocks, costly misses, lock-wait hours. The fleet average is 41.3.",
+    "score_key": "Score: per 100 assessed tasks, credit for f1 lift, tier calibration, confirmed warnings; debits for dismissed warnings, missed scope blocks, costly misses. The fleet average is 51.2.",
     "settled": false,
-    "tasks_scanned": 21394,
+    "tasks_scanned": 21742,
     "terms": [
       {
         "group": "credit",
@@ -5314,12 +5323,6 @@
         "group": "problem",
         "key": "costly_misses",
         "label": "Costly misses",
-        "weight": -1.0
-      },
-      {
-        "group": "problem",
-        "key": "lock_wait_hours",
-        "label": "Lock-wait hours",
         "weight": -1.0
       }
     ],
