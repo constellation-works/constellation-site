@@ -6,6 +6,7 @@ This repository builds the static site for constellation-works.com. `CLAUDE.md` 
 
 - Follow [docs/development.md](docs/development.md#layout) for repository layout and generated brand assets.
 - Follow [docs/notes.md](docs/notes.md) for note approval and publication.
+- Never commit secrets: not in code, docs, records, commit messages or filenames.
 
 ## Branching
 
