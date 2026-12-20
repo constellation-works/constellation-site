@@ -55,6 +55,12 @@ the monthly MVP, described under [Monthly MVP award](#monthly-mvp-award).
 
 ### Making a weekly note
 
+The `crew-rankings-weekly` Orbit auto-task in `ws_constellation-site` mints a draft task every
+Sunday at 21:00 on dk-server-2, which falls on Monday UTC. The task's UTC mint date is the
+note date for writer routing, frozen input, filenames and retries. A daily drain on that host
+routes the writer with `--writer-only` and ships the draft as a PR; that job is
+`operations/jobs/constellation-site-weekly-drain/` in the constellation umbrella.
+
 The generator runs on the Orbit owner host: the machine where Orbit runs and keeps its task
 records, so it can call the `orbit` command for the scorecards and the model rank.
 
