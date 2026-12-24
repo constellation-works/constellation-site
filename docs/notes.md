@@ -4,7 +4,7 @@ summary: How a note is drafted, approved and published, and how the weekly and m
 reader: whoever writes, approves or publishes a note, including the weekly Crew Ranking note
 question: how does a note get published, and how is a Crew Ranking note made?
 created_date: 2026-12-10
-updated_date: 2026-12-10
+updated_date: 2026-12-24
 ---
 
 # Notes
@@ -62,7 +62,8 @@ routes the writer with `--writer-only` and ships the draft as a PR; that job is
 `operations/jobs/constellation-site-weekly-drain/` in the constellation umbrella.
 
 The generator runs on the Orbit owner host: the machine where Orbit runs and keeps its task
-records, so it can call the `orbit` command for the scorecards and the model rank.
+records. It calls the `orbit` command for the scorecards and reads the model rank from the
+Orbit dashboard on loopback, so the dashboard must be running there.
 
 1. On the Orbit owner host, run the generator for the note's date:
 
@@ -82,7 +83,7 @@ window. It writes these files.
 | File | Holds |
 |---|---|
 | `data/crew-rankings/<date>/scorecards.json` | The frozen scorecards, projected as the analytics snapshot projects them |
-| `data/crew-rankings/<date>/rank.json` | The settled model rank for the same date (`orbit agents rank --until <date>`, never the live board) |
+| `data/crew-rankings/<date>/rank.json` | The settled model rank for the same date (`GET /api/agents/rank` with `until=<date>`, never the live board) |
 | `data/crew-rankings/<date>/facts.json` | The windows, the MVP band and the writer |
 | `data/notes/crew-rankings-<date>/` | The draft `index.md` and its CSVs: `all-tiers.csv`, `by-tier.csv`, `reviewers.csv`, `pilots.csv` |
 
@@ -101,6 +102,7 @@ Each option comes from `operations/crew_rankings.py`; the command forms are its 
 | `--crews a,b,...` | The crews configured in the workspace; an MVP crew outside it hands the note to the fallback |
 | `--force` | Overwrites an existing note's `index.md`; the writer's address is lost |
 | `--workspace <name>` | The Orbit workspace to read; default `orbit` |
+| `--dashboard-url <url>` | The dashboard that serves the model rank, loopback only; default `ORBIT_DASHBOARD_URL`, else `http://127.0.0.1:7878` |
 
 ```sh
 python3 operations/crew_rankings.py <date> --from data/crew-rankings/<date>
