@@ -23,18 +23,18 @@ It writes:
 On the first Monday UTC each month the weekly note awards the MVP. Other weeks publish
 the boards with a plain byline. The MVP is the top tie band of the settled model rank: the
 models whose rank is the lowest in the board (``1=`` when shared). A shared band
-gives co-MVPs. The rank is read with ``orbit agents rank --until <D>``, so its
-ranked window ends at the settle lag (14 days) before the note's date. Only a
-qualified board whose noise scales are a calibrated season (``scales_source``
-``season``) names an MVP. Otherwise the note names none, says why, and the
-fallback crew writes it.
+gives co-MVPs. The rank is read from the Orbit dashboard on loopback
+(``GET /api/agents/rank`` with ``until=<D>``), so its ranked window ends at the
+settle lag (14 days) before the note's date. Only a qualified board whose
+noise scales are a calibrated season (``scales_source`` ``season``) names an MVP.
+Otherwise the note names none, says why, and the fallback crew writes it.
 
 The band's first model, in Orbit's own band order (cheapest first), writes the
 victory address, through its crew with the most implemented tasks in the window.
 The crew boards stay in the note for the record and earn nothing. website/build.py
 refuses to publish a note while the placeholder remains.
 
-Usage, on the Orbit owner host:
+Usage, on the Orbit owner host, where the Orbit dashboard serves on loopback:
 
     python3 operations/crew_rankings.py [<date>] [--workspace orbit]
         # <date> is YYYY-MM-DD, default today (UTC)
@@ -50,6 +50,7 @@ import argparse
 import csv
 import datetime
 import json
+import os
 import pathlib
 import sys
 
@@ -94,13 +95,15 @@ def fetch(workspace, until, settled_until):
     return scorecards
 
 
-def fetch_rank(workspace, until):
+def fetch_rank(workspace, until, dashboard):
     """The settled 30d model rank ending at the settle lag before `until`, projected like the snapshot's rank.json.
 
     Not a live board: the request has no live flag, and the projection refuses a provisional board, so the MVP never comes from one.
     """
     patterns = snap.forbidden_patterns(snap.host_names())
-    payload = snap.orbit_json(["agents", "rank", "--window", WINDOW, "--until", until], workspace)
+    payload = snap.http_json(dashboard, "/api/agents/rank", {
+        "window": WINDOW, "until": until, "execution": snap.RANK_EXECUTION,
+        "workspace": snap.workspace_id(workspace)})
     rank = snap.project_rank(payload, snap.empty_dropped(), patterns, [0])
     snap.scan(rank, patterns)
     return rank
@@ -337,6 +340,9 @@ def main():
     ap.add_argument("date", nargs="?", help="the note's date, YYYY-MM-DD (default today, UTC)")
     ap.add_argument("--workspace", default="orbit")
     ap.add_argument("--from", dest="source", help="read a frozen data/crew-rankings/<date>/ instead of orbit")
+    ap.add_argument("--dashboard-url", default=os.environ.get("ORBIT_DASHBOARD_URL", "http://127.0.0.1:7878"),
+                    help="loopback dashboard origin the model rank is read from "
+                    "(default http://127.0.0.1:7878 or ORBIT_DASHBOARD_URL)")
     ap.add_argument("--notes-dir", default=str(ROOT / "data" / "notes"))
     ap.add_argument("--data-dir", default=str(ROOT / "data" / "crew-rankings"))
     ap.add_argument("--fallback-crew", default="opus",
@@ -364,8 +370,9 @@ def main():
         rank_file = source / "rank.json"
         rank = json.loads(rank_file.read_text(encoding="utf-8")) if rank_file.is_file() else None
     else:
+        dashboard = snap.check_dashboard(a.dashboard_url)
+        rank = fetch_rank(a.workspace, day_start(day), dashboard)
         scorecards = fetch(a.workspace, day_start(day), day_start(day - datetime.timedelta(days=30)))
-        rank = fetch_rank(a.workspace, day_start(day))
     band, why = mvp_band(rank) if period else ([], None)
     who = choose_writer(band, crews, a.fallback_crew) if band else no_writer(a.fallback_crew)
     if a.writer_only:

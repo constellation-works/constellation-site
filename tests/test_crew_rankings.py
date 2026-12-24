@@ -10,12 +10,14 @@ import sys
 import tempfile
 import unittest
 from unittest import mock
+import urllib.error
 
 import site_paths  # noqa: F401  (puts website/ and the repo root on sys.path)
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "operations" / "crew_rankings.py"
+DASHBOARD = "http://127.0.0.1:7878"
 
 
 def load(name, path):
@@ -238,7 +240,7 @@ class CrewRankingScript(unittest.TestCase):
         source = SCRIPT.read_text(encoding="utf-8")
         for gone in ("crown", "pool_models", "shrink", "K_SENSITIVITY", "CROWN_K", "--live"):
             self.assertNotIn(gone, source)
-        self.assertIn('"--until"', source)
+        self.assertIn('"until": until', source)
 
 
 class FetchRank(unittest.TestCase):
@@ -246,19 +248,43 @@ class FetchRank(unittest.TestCase):
         return {**rank_board(HAIKU_ROW, LUNA_ROW), "window": "30d", "since": "2026-09-25T00:00:00Z",
                 "until": "2026-10-25T00:00:00Z", "computed_at": "2026-11-09T00:00:00Z", **overrides}
 
-    def test_fetch_asks_orbit_for_the_settled_board_at_the_note_date(self):
-        with mock.patch.object(crew_rankings.snap, "orbit_json", return_value=self.raw()) as orbit:
-            rank = crew_rankings.fetch_rank("orbit", "2026-11-09T00:00:00Z")
-        self.assertEqual(orbit.call_args.args[0], ["agents", "rank", "--window", "30d", "--until", "2026-11-09T00:00:00Z"])
-        self.assertEqual(orbit.call_args.args[1], "orbit")
+    def fetch(self, payload):
+        with mock.patch.object(crew_rankings.snap, "workspace_id", return_value="ws_orbit") as ident, \
+                mock.patch.object(crew_rankings.snap, "http_json", return_value=payload) as http:
+            rank = crew_rankings.fetch_rank("orbit", "2026-11-09T00:00:00Z", DASHBOARD)
+        ident.assert_called_once_with("orbit")
+        return rank, http
+
+    def test_fetch_asks_the_dashboard_for_the_settled_board_at_the_note_date(self):
+        rank, http = self.fetch(self.raw())
+        http.assert_called_once_with(DASHBOARD, "/api/agents/rank", {
+            "window": "30d", "until": "2026-11-09T00:00:00Z", "execution": "managed", "workspace": "ws_orbit"})
         self.assertEqual((rank["live"], rank["provisional"], rank["qualified"], rank["scales_source"]),
                          (False, False, True, "season"))
         self.assertEqual(rank["rows"][0]["rank"], 1)
 
     def test_fetch_refuses_a_live_board(self):
-        with mock.patch.object(crew_rankings.snap, "orbit_json", return_value=self.raw(live=True, provisional=True)):
-            with self.assertRaises(SystemExit):
-                crew_rankings.fetch_rank("orbit", "2026-11-09T00:00:00Z")
+        with self.assertRaises(SystemExit):
+            self.fetch(self.raw(live=True, provisional=True))
+
+    def test_a_dashboard_that_cannot_be_read_stops_the_script_and_writes_nothing(self):
+        cases = (
+            ("http://dashboard.example:7878", None, "dashboard URL must be loopback http"),
+            (DASHBOARD, urllib.error.URLError("refused"), "dashboard /api/agents/rank was unreachable (refused)"),
+            (DASHBOARD, TimeoutError(), "dashboard /api/agents/rank did not answer in time"),
+        )
+        for url, failure, message in cases:
+            with self.subTest(message=message), tempfile.TemporaryDirectory() as tmp:
+                argv = ["crew_rankings.py", "2026-12-21", "--dashboard-url", url,
+                        "--notes-dir", f"{tmp}/notes", "--data-dir", f"{tmp}/data"]
+                with mock.patch.object(sys, "argv", argv), \
+                        mock.patch.object(crew_rankings.snap, "workspace_id", return_value="ws_orbit"), \
+                        mock.patch("urllib.request.urlopen", side_effect=failure) as urlopen, \
+                        self.assertRaises(SystemExit) as stopped:
+                    crew_rankings.main()
+                self.assertIn(message, str(stopped.exception))
+                self.assertEqual(urlopen.called, failure is not None)
+                self.assertEqual(list(Path(tmp).iterdir()), [])
 
 
 class CrewRankingBuild(unittest.TestCase):

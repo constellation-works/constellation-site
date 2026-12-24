@@ -120,7 +120,7 @@ is December 7. Earlier weekly awards remain in their original notes.
 
 The **MVP** is the top tie band of Orbit's settled model rank for the note's date, the same
 board the Ranking page's podium follows. The note freezes that board beside its scorecards,
-in `rank.json`, read with `orbit agents rank --until <date>`, so its ranked 30 days end 14
+in `rank.json`, read from Orbit's dashboard as of that date, so its ranked 30 days end 14
 days before the note's date and no live board is read. The MVP is the models whose rank is
 the lowest on that board (`1=` when the band is shared), each named with its score and
 p10–p90 interval as the board gives them. A shared band is published as co-MVPs. Reviewer
