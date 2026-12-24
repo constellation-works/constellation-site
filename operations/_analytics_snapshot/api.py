@@ -77,6 +77,9 @@ def http_json(base, path, query):
         raise SystemExit(f"dashboard {path} returned HTTP {exc.code}") from exc
     except urllib.error.URLError as exc:
         raise SystemExit(f"dashboard {path} was unreachable ({exc.reason})") from exc
+    except TimeoutError as exc:
+        # A read timeout, unlike a connect timeout, is not wrapped in URLError.
+        raise SystemExit(f"dashboard {path} did not answer in time") from exc
     try:
         return json.loads(body)
     except json.JSONDecodeError as exc:
