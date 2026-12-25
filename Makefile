@@ -27,8 +27,9 @@ snapshot: ## Write the analytics snapshot: make snapshot DATE=YYYY-MM-DD
 kit-test: ## Test the project-site kit
 	npm test --prefix website/kit
 
-# Destructive with CONFIRM=1: discards in-progress task branches and worktrees (uncommitted work is saved as patches first).
-cleanup-branches: ## List every worktree and local branch except the primary and invoking checkouts, main, agent-main and their checked-out branches; CONFIRM=1 force-removes them; do not run on a host where an Orbit drain is in progress (DESTRUCTIVE)
+# Destructive with CONFIRM=1: discards in-progress task branches and worktrees. Uncommitted and ignored files are
+# saved first, and unmerged commits are pinned (docs/development.md#branch-cleanup).
+cleanup-branches: ## List every worktree and local branch except the primary and invoking checkouts, main, agent-main and their checked-out branches; CONFIRM=1 force-removes them, saving uncommitted changes and ignored files (not tagged build output) and pinning unmerged commits first; keeps a worktree that cannot be saved or whose submodules hold unsaved work; do not run on a host where an Orbit drain is in progress (DESTRUCTIVE)
 ifeq ($(CONFIRM),1)
 	./operations/cleanup-branches.sh --confirm
 else
