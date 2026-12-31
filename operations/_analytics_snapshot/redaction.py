@@ -7,6 +7,8 @@ from .common import (
     ABS_PATH,
     FILE_URI,
     HOME_PATH,
+    HUMAN_CREW_LABEL,
+    HUMAN_NAME_REPLACEMENT,
     RANK_EXECUTION,
     RELATIVE_PATH,
     ROLES,
@@ -43,14 +45,50 @@ def forbidden_patterns(hosts):
     return patterns
 
 
-def sanitize(text, patterns, redactions):
+def human_name_patterns(human_crews):
+    """Compile case-insensitive word-boundary patterns for human crew names."""
+    patterns = []
+    seen = set()
+    for name in human_crews or ():
+        if not isinstance(name, str):
+            continue
+        cleaned = name.strip()
+        lower = cleaned.lower()
+        if not cleaned or lower == HUMAN_CREW_LABEL or lower in seen:
+            continue
+        seen.add(lower)
+        patterns.append(re.compile(r"\b" + re.escape(cleaned) + r"\b", re.IGNORECASE))
+    return patterns
+
+
+def sanitize(text, patterns, redactions, human_crews=()):
     if not isinstance(text, str) or not text:
         return text
     out = text
     for pattern in patterns:
         out, count = pattern.subn("[redacted]", out)
         redactions[0] += count
+    for pattern in human_name_patterns(human_crews):
+        out, count = pattern.subn(HUMAN_NAME_REPLACEMENT, out)
+        redactions[0] += count
     return out
+
+
+def scan_human_names(obj, patterns, path="$"):
+    """Reject any surviving human crew name without printing the name itself."""
+    if not patterns:
+        return
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            scan_human_names(key, patterns, path + "." + str(key))
+            scan_human_names(value, patterns, path + "." + str(key))
+    elif isinstance(obj, list):
+        for index, value in enumerate(obj):
+            scan_human_names(value, patterns, f"{path}[{index}]")
+    elif isinstance(obj, str):
+        for pattern in patterns:
+            if pattern.search(obj):
+                raise SystemExit(f"human crew name survived in output at {path}")
 
 
 def scan(obj, patterns, path="$"):
@@ -111,9 +149,10 @@ def assert_unique_rows(scorecards):
             seen.add(key)
 
 
-def guard(docs, hosts=None):
+def guard(docs, hosts=None, human_crews=()):
     patterns = forbidden_patterns(hosts if hosts is not None else host_names())
     scan(docs, patterns)
+    scan_human_names(docs, human_name_patterns(human_crews))
     assert_no_gap_values(docs)
     assert_unique_rows(docs["scorecards"])
     roles = docs["scorecards"]["roles"]

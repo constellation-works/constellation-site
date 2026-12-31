@@ -20,6 +20,9 @@ from .common import (
     is_gap_crew,
     is_gap_model,
     is_number,
+    merge_crew_counts,
+    normalize_actor,
+    normalize_crew,
     numeric_map,
     whole,
 )
@@ -53,13 +56,14 @@ def duration_stats(obj):
     return out or None
 
 
-def project_actor(row, dropped, board):
+def project_actor(row, dropped, board, human_crews=()):
     if not isinstance(row, dict):
         return None
     actor = row.get("actor")
     if is_gap_actor(actor):
         dropped[board] += 1
         return None
+    actor = normalize_actor(actor, human_crews)
     if not isinstance(actor, str) or not re.fullmatch(r"[A-Za-z0-9_@ .+/-]{1,120}", actor):
         return None
     projected = duration_stats(row) or {}
@@ -82,7 +86,7 @@ def project_duration_series(obj):
     return out
 
 
-def project_durations(payload, dropped):
+def project_durations(payload, dropped, human_crews=()):
     buckets = []
     for bucket in payload.get("buckets") or []:
         if not isinstance(bucket, dict):
@@ -98,7 +102,7 @@ def project_durations(payload, dropped):
         buckets.append(item)
     actors = []
     for row in payload.get("actors") or []:
-        projected = project_actor(row, dropped, "metrics_durations")
+        projected = project_actor(row, dropped, "metrics_durations", human_crews)
         if projected is not None:
             actors.append(projected)
     by_complexity = []
@@ -110,7 +114,7 @@ def project_durations(payload, dropped):
             continue
         group_actors = []
         for row in group.get("actors") or []:
-            projected = project_actor(row, dropped, "metrics_durations")
+            projected = project_actor(row, dropped, "metrics_durations", human_crews)
             if projected is not None:
                 group_actors.append(projected)
         by_complexity.append({
@@ -311,7 +315,7 @@ def project_diff_cell(obj):
     }
 
 
-def project_diff_series(series, dropped):
+def project_diff_series(series, dropped, human_crews=()):
     if not isinstance(series, dict):
         return None
     key = series.get("key")
@@ -321,9 +325,16 @@ def project_diff_series(series, dropped):
     if is_gap_crew(key):
         dropped["metrics_diff"] += 1
         return None
+    key = normalize_crew(key, human_crews)
     if not isinstance(key, str) or not SAFE_TOKEN.fullmatch(key):
         return None
-    kept = [crew for crew in names if isinstance(crew, str) and SAFE_TOKEN.fullmatch(crew) and not is_gap_crew(crew)]
+    kept = []
+    for crew in names:
+        if is_gap_crew(crew):
+            continue
+        mapped = normalize_crew(crew, human_crews)
+        if SAFE_TOKEN.fullmatch(mapped) and mapped not in kept:
+            kept.append(mapped)
     return {
         "crews": kept,
         "key": key,
@@ -333,7 +344,7 @@ def project_diff_series(series, dropped):
     }
 
 
-def project_diff(payload, dropped):
+def project_diff(payload, dropped, human_crews=()):
     complexities = []
     for row in payload.get("available_complexities") or []:
         if not isinstance(row, dict):
@@ -344,10 +355,10 @@ def project_diff(payload, dropped):
     return {
         "available_complexities": complexities,
         "bucket_starts": [item for item in payload.get("bucket_starts") or [] if isinstance(item, str)],
-        "crews": [item for item in (project_diff_series(series, dropped) for series in payload.get("crews") or []) if item],
+        "crews": [item for item in (project_diff_series(series, dropped, human_crews) for series in payload.get("crews") or []) if item],
         "measures": [item for item in payload.get("measures") or [] if item in DIFF_MEASURES],
         "min_deliveries": whole(payload.get("min_deliveries")),
-        "overall": project_diff_series(payload.get("overall"), dropped),
+        "overall": project_diff_series(payload.get("overall"), dropped, human_crews),
         "source": "GET /api/diagnostics/diff_stats?since=30d",
         "window": trend_window(payload.get("window")),
     }
@@ -369,7 +380,7 @@ def project_friction_cell(obj):
     return projected
 
 
-def project_friction(payload, dropped):
+def project_friction(payload, dropped, human_crews=()):
     families = []
     for family in payload.get("families") or []:
         if not isinstance(family, dict) or family.get("family") not in FRICTION_FAMILIES:
@@ -393,8 +404,10 @@ def project_friction(payload, dropped):
         if is_gap_crew(crew):
             dropped["metrics_friction"] += 1
             continue
+        crew = normalize_crew(crew, human_crews)
         if isinstance(crew, str) and SAFE_TOKEN.fullmatch(crew) and is_number(tasks):
             crews.append({"crew": crew, "tasks": tasks})
+    crews = merge_crew_counts(crews)
     complexities = []
     for row in payload.get("available_complexities") or []:
         if not isinstance(row, dict):

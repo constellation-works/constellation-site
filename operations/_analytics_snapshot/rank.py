@@ -16,6 +16,8 @@ from .common import (
     is_gap_model,
     is_number,
     is_rank_dropped_crew,
+    merge_crew_counts,
+    normalize_crew,
     numeric_map,
     whole,
     window_of,
@@ -25,14 +27,14 @@ from .redaction import (
 )
 
 
-def rank_text(value, patterns, redactions):
+def rank_text(value, patterns, redactions, human_crews=()):
     """Free text from the rank board, sanitized; anything not a string is dropped."""
     if not isinstance(value, str) or not value.strip():
         return None
-    return sanitize(" ".join(value.split()), patterns, redactions)
+    return sanitize(" ".join(value.split()), patterns, redactions, human_crews)
 
 
-def project_rank_measure(measure, patterns, redactions):
+def project_rank_measure(measure, patterns, redactions, human_crews=()):
     if not isinstance(measure, dict):
         return None
     key, label = measure.get("key"), measure.get("label")
@@ -48,12 +50,12 @@ def project_rank_measure(measure, patterns, redactions):
         item[field] = value if isinstance(value, str) and SAFE_KEY.fullmatch(value) else None
     units = measure.get("units")
     item["units"] = units if isinstance(units, str) and SAFE_LABEL.fullmatch(units) else None
-    item["definition"] = rank_text(measure.get("definition"), patterns, redactions)
-    item["reason"] = rank_text(measure.get("reason"), patterns, redactions)
+    item["definition"] = rank_text(measure.get("definition"), patterns, redactions, human_crews)
+    item["reason"] = rank_text(measure.get("reason"), patterns, redactions, human_crews)
     return item
 
 
-def project_rank_row_measures(measures, keys, patterns, redactions):
+def project_rank_row_measures(measures, keys, patterns, redactions, human_crews=()):
     out = {}
     if not isinstance(measures, dict):
         return out
@@ -66,12 +68,12 @@ def project_rank_row_measures(measures, keys, patterns, redactions):
         item["status"] = status if isinstance(status, str) and SAFE_KEY.fullmatch(status) else None
         unit = entry.get("unit")
         item["unit"] = unit if isinstance(unit, str) and SAFE_LABEL.fullmatch(unit) else None
-        item["reason"] = rank_text(entry.get("reason"), patterns, redactions)
+        item["reason"] = rank_text(entry.get("reason"), patterns, redactions, human_crews)
         out[key] = item
     return out
 
 
-def project_rank_row(row, measure_keys, dropped, patterns, redactions):
+def project_rank_row(row, measure_keys, dropped, patterns, redactions, human_crews=()):
     if not isinstance(row, dict):
         return None
     model = row.get("model")
@@ -95,7 +97,7 @@ def project_rank_row(row, measure_keys, dropped, patterns, redactions):
         "rank": rank,
         "rank_label": label if rank is not None and isinstance(label, str) and re.fullmatch(r"[0-9]{1,3}=?", label) else None,
         "band_size": band if rank is not None and isinstance(band, int) and not isinstance(band, bool) else None,
-        "ineligible_reason": None if eligible else rank_text(row.get("ineligible_reason"), patterns, redactions),
+        "ineligible_reason": None if eligible else rank_text(row.get("ineligible_reason"), patterns, redactions, human_crews),
         "units": units,
         "tasks_by_tier": {
             tier: count for tier, count in (numeric_map(row.get("tasks_by_tier")) or {}).items()
@@ -123,7 +125,7 @@ def project_rank_row(row, measure_keys, dropped, patterns, redactions):
         }
     else:
         projected["cost"] = None
-    projected["measures"] = project_rank_row_measures(row.get("measures"), measure_keys, patterns, redactions)
+    projected["measures"] = project_rank_row_measures(row.get("measures"), measure_keys, patterns, redactions, human_crews)
     crews = []
     for entry in row.get("crews") or []:
         if not isinstance(entry, dict):
@@ -132,9 +134,10 @@ def project_rank_row(row, measure_keys, dropped, patterns, redactions):
         if is_rank_dropped_crew(crew):
             dropped["rank"] += 1
             continue
+        crew = normalize_crew(crew, human_crews)
         if isinstance(crew, str) and SAFE_TOKEN.fullmatch(crew) and is_number(tasks):
             crews.append({"crew": crew, "tasks": tasks})
-    projected["crews"] = crews
+    projected["crews"] = merge_crew_counts(crews)
     tiers = []
     for entry in row.get("tiers") or []:
         if not isinstance(entry, dict) or entry.get("tier") not in RANK_TIERS:
@@ -169,7 +172,7 @@ def single_tier(value):
     return None
 
 
-def eligibility_rule(payload, rules, patterns, redactions):
+def eligibility_rule(payload, rules, patterns, redactions, human_crews=()):
     """Orbit's eligibility rule as one sentence.
 
     Orbit's own text wins when the board carries one (``eligibility_rule``, or
@@ -178,7 +181,7 @@ def eligibility_rule(payload, rules, patterns, redactions):
     """
     rules_in = payload.get("rules") if isinstance(payload.get("rules"), dict) else {}
     for text in (payload.get("eligibility_rule"), rules_in.get("eligibility")):
-        stated = rank_text(text, patterns, redactions)
+        stated = rank_text(text, patterns, redactions, human_crews)
         if stated is not None:
             return stated
     tasks, tiers, per_tier = rules.get("min_tasks"), rules.get("min_tiers"), rules.get("min_tier_tasks")
@@ -196,7 +199,7 @@ def eligibility_rule(payload, rules, patterns, redactions):
     return sentence
 
 
-def project_rank(payload, dropped, patterns, redactions):
+def project_rank(payload, dropped, patterns, redactions, human_crews=()):
     """The settled 30d managed implementer-model rank board, public fields only.
 
     The ranked window ends at the settled cutoff, ``settle_lag`` before the
@@ -223,13 +226,13 @@ def project_rank(payload, dropped, patterns, redactions):
         raise SystemExit(f"rank board must be a {WINDOW} window")
     measures = []
     for measure in payload.get("measures") or []:
-        projected = project_rank_measure(measure, patterns, redactions)
+        projected = project_rank_measure(measure, patterns, redactions, human_crews)
         if projected is not None:
             measures.append(projected)
     keys = [measure["key"] for measure in measures]
     rows = []
     for row in payload.get("rows") or []:
-        projected = project_rank_row(row, keys, dropped, patterns, redactions)
+        projected = project_rank_row(row, keys, dropped, patterns, redactions, human_crews)
         if projected is not None:
             rows.append(projected)
     rules_in = payload.get("rules") if isinstance(payload.get("rules"), dict) else {}
@@ -246,7 +249,7 @@ def project_rank(payload, dropped, patterns, redactions):
     return {
         "computed_at": payload.get("computed_at") if isinstance(payload.get("computed_at"), str) else None,
         "eligible_models": whole(payload.get("eligible_models")),
-        "eligibility_rule": eligibility_rule(payload, rules, patterns, redactions),
+        "eligibility_rule": eligibility_rule(payload, rules, patterns, redactions, human_crews),
         "execution": RANK_EXECUTION,
         "live": False,
         "measures": measures,
