@@ -12,6 +12,8 @@ from .common import (
     is_gap_crew,
     is_gap_model,
     is_number,
+    merge_crew_counts,
+    normalize_crew,
     number_list,
     numeric_map,
     project_usage,
@@ -110,7 +112,7 @@ def project_metric(metric):
     }
 
 
-def project_experiment(definition, readout, dropped, patterns, redactions):
+def project_experiment(definition, readout, dropped, patterns, redactions, human_crews=()):
     if not isinstance(definition, dict):
         return None
     if experiment_omitted(definition) or definition.get("status") != "concluded":
@@ -125,8 +127,8 @@ def project_experiment(definition, readout, dropped, patterns, redactions):
     if not isinstance(ident, str) or not SAFE_ID.fullmatch(ident):
         return None
     info = readout.get("experiment") if isinstance(readout.get("experiment"), dict) else {}
-    name = sanitize(definition.get("name") or "", patterns, redactions)
-    hypothesis = sanitize(definition.get("hypothesis") or "", patterns, redactions)
+    name = sanitize(definition.get("name") or "", patterns, redactions, human_crews)
+    hypothesis = sanitize(definition.get("hypothesis") or "", patterns, redactions, human_crews)
     arms = []
     for arm in readout.get("arms") or []:
         if not isinstance(arm, dict):
@@ -142,8 +144,10 @@ def project_experiment(definition, readout, dropped, patterns, redactions):
             if is_gap_crew(crew) or is_gap_model(crew_row.get("model")):
                 dropped["experiments"] += 1
                 continue
+            crew = normalize_crew(crew, human_crews)
             if isinstance(crew, str) and SAFE_TOKEN.fullmatch(crew) and is_number(tasks):
                 mix.append({"crew": crew, "tasks": tasks})
+        mix = merge_crew_counts(mix)
         segments = []
         for segment in arm.get("segments") or []:
             if isinstance(segment, dict) and is_number(segment.get("segment")) and is_number(segment.get("n")):
@@ -171,7 +175,7 @@ def project_experiment(definition, readout, dropped, patterns, redactions):
             warnings[warning["kind"]] += 1
     verdict = readout.get("verdict") if isinstance(readout.get("verdict"), dict) else {}
     reasons = [
-        sanitize(reason, patterns, redactions)
+        sanitize(reason, patterns, redactions, human_crews)
         for reason in verdict.get("reasons") or []
         if isinstance(reason, str)
     ]
@@ -233,7 +237,7 @@ def project_experiment(definition, readout, dropped, patterns, redactions):
         "mode": definition.get("mode") if isinstance(definition.get("mode"), str) and SAFE_KEY.fullmatch(definition["mode"]) else None,
         "name": name,
         "per_protocol": None if per_protocol is None else {
-            "label": sanitize(per_protocol.get("label") or "", patterns, redactions)
+            "label": sanitize(per_protocol.get("label") or "", patterns, redactions, human_crews)
             if isinstance(per_protocol.get("label"), str) else None,
             "metric": project_metric(per_protocol.get("metric")),
         },
@@ -261,7 +265,7 @@ def project_experiment(definition, readout, dropped, patterns, redactions):
             "arm": verdict.get("arm") if verdict.get("arm") is None
             or (isinstance(verdict.get("arm"), str) and SAFE_TOKEN.fullmatch(verdict["arm"])) else None,
             "horizon_reached": bool(verdict.get("horizon_reached")),
-            "label": sanitize(verdict.get("label") or "", patterns, redactions)
+            "label": sanitize(verdict.get("label") or "", patterns, redactions, human_crews)
             if isinstance(verdict.get("label"), str) else None,
             "reasons": reasons,
             "state": verdict.get("state") if isinstance(verdict.get("state"), str) and SAFE_KEY.fullmatch(verdict["state"]) else None,
@@ -270,10 +274,10 @@ def project_experiment(definition, readout, dropped, patterns, redactions):
     }
 
 
-def project_experiments(pairs, dropped, patterns, redactions):
+def project_experiments(pairs, dropped, patterns, redactions, human_crews=()):
     projected = []
     for definition, readout in pairs:
-        item = project_experiment(definition, readout, dropped, patterns, redactions)
+        item = project_experiment(definition, readout, dropped, patterns, redactions, human_crews)
         if item is not None:
             projected.append(item)
     projected.sort(key=lambda item: (item.get("name") or "", item["id"]))

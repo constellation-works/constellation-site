@@ -23,7 +23,13 @@ Each public file is assembled by copying the field lists below. Rows whose
 model is ``model unknown`` or whose crew is ``crew unknown`` or
 ``crew unavailable`` are dropped. Diff and friction use the sentinel crew
 ``unknown`` for a missing crew; those rows are dropped the same way. The
-dropped count for each board is ``meta.json``'s ``dropped`` object.
+dropped count for each board is ``meta.json``'s ``dropped`` object. Crews
+whose effective Orbit ``kind`` is ``human`` (read from ``[crews]`` in the
+config files named by ``orbit config show --json``) are written as
+``operator``, and standalone occurrences of their names in copied free text
+(experiment name, hypothesis, verdict reasons and labels, rank free text) are
+replaced with ``the operator`` after path/id/host redaction and before the
+bundle is written, so a replay matches byte for byte.
 
 Sources, by public field
 ------------------------
@@ -162,6 +168,8 @@ from _analytics_snapshot.common import (
     GAP_CREWS,
     GAP_MODELS,
     HOME_PATH,
+    HUMAN_CREW_LABEL,
+    HUMAN_NAME_REPLACEMENT,
     MIN_CONFIDENT_SAMPLE,
     MIN_SUPPORT_DEFAULT,
     OPTIONAL_KEYS,
@@ -201,6 +209,9 @@ from _analytics_snapshot.common import (
     is_gap_model,
     is_number,
     is_rank_dropped_crew,
+    merge_crew_counts,
+    normalize_actor,
+    normalize_crew,
     number_list,
     numeric_map,
     project_usage,
@@ -213,12 +224,15 @@ from _analytics_snapshot.redaction import (
     forbidden_patterns,
     guard,
     host_names,
+    human_name_patterns,
     sanitize,
     scan,
+    scan_human_names,
 )
 from _analytics_snapshot.api import (
     check_dashboard,
     http_json,
+    load_human_crews,
     orbit_json,
     orbit_version,
     scorecard_supports_until,
@@ -315,8 +329,9 @@ def main():
         replay(args.source, args.out)
         return
     dashboard = check_dashboard(args.dashboard_url)
-    docs = collect(args.workspace, dashboard, generated_now(), orbit_version())
-    guard(docs)
+    owners = load_human_crews(args.workspace)
+    docs = collect(args.workspace, dashboard, generated_now(), orbit_version(), human_crews=owners)
+    guard(docs, human_crews=owners)
     write_snapshot(pathlib.Path(args.out), docs)
 
 

@@ -7,6 +7,7 @@ import sys
 
 from .api import (
     http_json,
+    load_human_crews,
     orbit_json,
     scorecard_supports_until,
     workspace_id,
@@ -88,8 +89,10 @@ def assemble_meta(docs_without_meta, generated_at, version, workspace, until_sup
     }
 
 
-def collect(workspace, dashboard, generated_at, version):
+def collect(workspace, dashboard, generated_at, version, human_crews=None):
     print("scorecards", file=sys.stderr)
+    if human_crews is None:
+        human_crews = load_human_crews(workspace)
     until_supported = scorecard_supports_until()
     ident = workspace_id(workspace)
     cards = {
@@ -169,22 +172,24 @@ def collect(workspace, dashboard, generated_at, version):
         generated_at=generated_at,
         version=version,
         workspace=workspace,
+        human_crews=human_crews,
     )
 
 
 def project_all(cards, until_supported, durations, completions, defects, tokens, turns, diff,
-                friction, outcome_mix, reliability, experiments, generated_at, version, workspace, rank=None):
+                friction, outcome_mix, reliability, experiments, generated_at, version, workspace,
+                rank=None, human_crews=()):
     dropped = empty_dropped()
     patterns = forbidden_patterns(host_names())
     redactions = [0]
-    scorecards = assemble_scorecards(cards, until_supported, dropped)
+    scorecards = assemble_scorecards(cards, until_supported, dropped, human_crews=human_crews)
     metrics = {
         "completion_by_complexity": project_outcome_mix(outcome_mix),
         "completions": project_completions(completions),
         "defects": project_defects(defects),
-        "diff": project_diff(diff, dropped),
-        "durations": project_durations(durations, dropped),
-        "friction": project_friction(friction, dropped),
+        "diff": project_diff(diff, dropped, human_crews),
+        "durations": project_durations(durations, dropped, human_crews),
+        "friction": project_friction(friction, dropped, human_crews),
         "outcome": "succeeded",
         "schema_version": SCHEMA_VERSION,
         "tokens": project_tokens(tokens, dropped),
@@ -194,7 +199,7 @@ def project_all(cards, until_supported, durations, completions, defects, tokens,
     }
     reliability_doc = project_reliability(reliability, dropped)
     reliability_doc["schema_version"] = SCHEMA_VERSION
-    projected_experiments = project_experiments(experiments, dropped, patterns, redactions)
+    projected_experiments = project_experiments(experiments, dropped, patterns, redactions, human_crews)
     experiments_doc = {
         "experiments": projected_experiments,
         "schema_version": SCHEMA_VERSION,
@@ -207,7 +212,7 @@ def project_all(cards, until_supported, durations, completions, defects, tokens,
         "scorecards": scorecards,
     }
     if rank is not None:
-        docs["rank"] = project_rank(rank, dropped, patterns, redactions)
+        docs["rank"] = project_rank(rank, dropped, patterns, redactions, human_crews)
     docs["meta"] = assemble_meta(docs, generated_at, version, workspace, until_supported, dropped, redactions[0])
     return docs
 

@@ -13,6 +13,7 @@ from .common import (
     is_gap_crew,
     is_gap_model,
     is_number,
+    normalize_crew,
     numeric_map,
     project_usage,
     window_of,
@@ -99,13 +100,14 @@ def project_effort(obj):
     return out
 
 
-def project_row(row, min_support, unit, dropped, board):
+def project_row(row, min_support, unit, dropped, board, human_crews=()):
     if not isinstance(row, dict):
         return None
     crew, model = row.get("crew"), row.get("model")
     if is_gap_crew(crew) or is_gap_model(model):
         dropped[board] += 1
         return None
+    crew = normalize_crew(crew, human_crews)
     if not isinstance(crew, str) or not SAFE_TOKEN.fullmatch(crew):
         return None
     if not isinstance(model, str) or not SAFE_TOKEN.fullmatch(model):
@@ -155,7 +157,7 @@ def project_row(row, min_support, unit, dropped, board):
     return projected
 
 
-def project_board(card, provisional, dropped, board, settled=False):
+def project_board(card, provisional, dropped, board, settled=False, human_crews=()):
     min_support = card.get("min_support")
     if isinstance(min_support, bool) or not isinstance(min_support, int):
         min_support = MIN_SUPPORT_DEFAULT
@@ -164,7 +166,7 @@ def project_board(card, provisional, dropped, board, settled=False):
     terms = project_terms(card.get("terms"))
     rows = []
     for row in card.get("rows") or []:
-        projected = project_row(row, min_support, unit, dropped, board)
+        projected = project_row(row, min_support, unit, dropped, board, human_crews)
         if projected is not None:
             rows.append(projected)
     role = card.get("role") if card.get("role") in ROLES else board.split("_", 1)[0]
@@ -193,7 +195,7 @@ def effort_sort_key(item):
     return (item.get("reasoning_effort") or "", item.get("effort_label") or "")
 
 
-def project_cells(card, dropped):
+def project_cells(card, dropped, human_crews=()):
     min_support = card.get("min_support")
     if isinstance(min_support, bool) or not isinstance(min_support, int):
         min_support = MIN_SUPPORT_DEFAULT
@@ -210,6 +212,7 @@ def project_cells(card, dropped):
         tier, kind = cell.get("tier"), cell.get("type")
         if tier not in TIER_ORDER or not isinstance(kind, str) or not SAFE_KEY.fullmatch(kind):
             continue
+        crew = normalize_crew(crew, human_crews)
         if not isinstance(crew, str) or not SAFE_TOKEN.fullmatch(crew):
             continue
         if not isinstance(model, str) or not SAFE_TOKEN.fullmatch(model):
@@ -260,17 +263,17 @@ def project_cells(card, dropped):
     }
 
 
-def assemble_scorecards(cards, until_supported, dropped):
+def assemble_scorecards(cards, until_supported, dropped, human_crews=()):
     reviewers = {
-        "provisional": project_board(cards["reviewers"], True, dropped, "reviewers_provisional", settled=False),
-        "settled": project_board(cards["reviewers_settled"], False, dropped, "reviewers_settled", settled=True)
+        "provisional": project_board(cards["reviewers"], True, dropped, "reviewers_provisional", settled=False, human_crews=human_crews),
+        "settled": project_board(cards["reviewers_settled"], False, dropped, "reviewers_settled", settled=True, human_crews=human_crews)
         if until_supported else None,
     }
     return {
-        "implementers": project_board(cards["implementers"], False, dropped, "implementers"),
-        "implementers_by_tier": project_cells(cards["implementers_by_type"], dropped),
+        "implementers": project_board(cards["implementers"], False, dropped, "implementers", human_crews=human_crews),
+        "implementers_by_tier": project_cells(cards["implementers_by_type"], dropped, human_crews=human_crews),
         "min_support_default": MIN_SUPPORT_DEFAULT,
-        "pilots": project_board(cards["pilots"], False, dropped, "pilots"),
+        "pilots": project_board(cards["pilots"], False, dropped, "pilots", human_crews=human_crews),
         "reviewers": reviewers,
         "roles": list(ROLES),
         "roles_omitted": ["orchestrators"],

@@ -30,6 +30,10 @@ RANK_RULES = (
 RANK_TIERS = ("low", "medium", "hard", "xhard", "unassessed")
 ROLES = ("implementers", "reviewers", "pilots")
 GAP_CREWS = {"crew unknown", "crew unavailable", "unknown"}
+# Public replacement for any Orbit crew whose kind is ``human``.
+HUMAN_CREW_LABEL = "operator"
+# Public replacement for a human crew name appearing in copied free text.
+HUMAN_NAME_REPLACEMENT = "the operator"
 # Orbit attributes system-run work to this name. It is not a configured crew
 # (`orbit config get crews.system.model` is null). Rank crew lists drop it
 # and count it with the other dropped gap crews. It is not in GAP_CREWS:
@@ -198,6 +202,44 @@ def is_gap_actor(actor):
         crew, model = actor.split(" / ", 1)
         return is_gap_crew(crew) or is_gap_model(model)
     return False
+
+
+def normalize_crew(crew, human_crews=()):
+    """Replace any human-kind crew name with the public crew label."""
+    if not isinstance(crew, str) or not human_crews:
+        return crew
+    names = {name.strip().lower() for name in human_crews if isinstance(name, str) and name.strip()}
+    if not names:
+        return crew
+    if crew.lower() in names:
+        return HUMAN_CREW_LABEL
+    if "@" in crew:
+        base, effort = crew.split("@", 1)
+        if base.lower() in names:
+            return f"{HUMAN_CREW_LABEL}@{effort}"
+    return crew
+
+
+def normalize_actor(actor, human_crews=()):
+    """Replace a human-kind crew prefix in ``crew / model`` (or bare) actors."""
+    if not isinstance(actor, str) or not human_crews:
+        return actor
+    if " / " in actor:
+        crew, model = actor.split(" / ", 1)
+        return f"{normalize_crew(crew, human_crews)} / {model}"
+    return normalize_crew(actor, human_crews)
+
+
+def merge_crew_counts(entries):
+    """Sum task counts when distinct source crews map to the same public name."""
+    merged = {}
+    for entry in entries:
+        crew, tasks = entry["crew"], entry["tasks"]
+        if crew in merged:
+            merged[crew]["tasks"] += tasks
+        else:
+            merged[crew] = {"crew": crew, "tasks": tasks}
+    return list(merged.values())
 
 
 def numeric_map(obj):
